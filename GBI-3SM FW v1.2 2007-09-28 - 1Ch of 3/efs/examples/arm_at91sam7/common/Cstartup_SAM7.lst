@@ -1,0 +1,199 @@
+   1              		.file	"Cstartup_SAM7.c"
+   9              	.Ltext0:
+  10              		.section	.text.AT91F_LowLevelInit,"ax",%progbits
+  11              		.align	2
+  12              		.global	AT91F_LowLevelInit
+  14              	AT91F_LowLevelInit:
+  15              	.LFB290:
+  16              		.file 1 "common/Cstartup_SAM7.c"
+   1:common/Cstartup_SAM7.c **** //*----------------------------------------------------------------------------
+   2:common/Cstartup_SAM7.c **** //*         ATMEL Microcontroller Software Support  -  ROUSSET  -
+   3:common/Cstartup_SAM7.c **** //*----------------------------------------------------------------------------
+   4:common/Cstartup_SAM7.c **** //* The software is delivered "AS IS" without warranty or condition of any
+   5:common/Cstartup_SAM7.c **** //* kind, either express, implied or statutory. This includes without
+   6:common/Cstartup_SAM7.c **** //* limitation any warranty or condition with respect to merchantability or
+   7:common/Cstartup_SAM7.c **** //* fitness for any particular purpose, or against the infringements of
+   8:common/Cstartup_SAM7.c **** //* intellectual property rights of others.
+   9:common/Cstartup_SAM7.c **** //*----------------------------------------------------------------------------
+  10:common/Cstartup_SAM7.c **** //* File Name           : Cstartup_SAM7.c
+  11:common/Cstartup_SAM7.c **** //* Object              : Low level initializations written in C for Tools
+  12:common/Cstartup_SAM7.c **** //* Creation            : 12/Jun/04
+  13:common/Cstartup_SAM7.c **** //* 1.2   28/Feb/05 JPP : LIB change AT91C_WDTC_WDDIS & PLL
+  14:common/Cstartup_SAM7.c **** //* 1.3   21/Mar/05 JPP : Change PLL Wait time
+  15:common/Cstartup_SAM7.c **** //* 1.4   21/Aug/05 JPP : Change MC_FMR Setting
+  16:common/Cstartup_SAM7.c **** //* 1.5   29/Aug/05 JPP : Change PLL error
+  17:common/Cstartup_SAM7.c **** //* 1.6   13/oct/05 JPP : Change comment
+  18:common/Cstartup_SAM7.c **** //*----------------------------------------------------------------------------
+  19:common/Cstartup_SAM7.c **** 
+  20:common/Cstartup_SAM7.c **** // Include the board file description
+  21:common/Cstartup_SAM7.c **** #include "Board.h"
+  22:common/Cstartup_SAM7.c **** 
+  23:common/Cstartup_SAM7.c **** // The following functions must be write in ARM mode this function called directly
+  24:common/Cstartup_SAM7.c **** // by exception vector
+  25:common/Cstartup_SAM7.c **** extern void AT91F_Spurious_handler(void);
+  26:common/Cstartup_SAM7.c **** extern void AT91F_Default_IRQ_handler(void);
+  27:common/Cstartup_SAM7.c **** extern void AT91F_Default_FIQ_handler(void);
+  28:common/Cstartup_SAM7.c **** 
+  29:common/Cstartup_SAM7.c **** //*----------------------------------------------------------------------------
+  30:common/Cstartup_SAM7.c **** //* \fn    AT91F_LowLevelInit
+  31:common/Cstartup_SAM7.c **** //* \brief This function performs very low level HW initialization
+  32:common/Cstartup_SAM7.c **** //*        this function can be use a Stack, depending the compilation
+  33:common/Cstartup_SAM7.c **** //*        optimization mode
+  34:common/Cstartup_SAM7.c **** //*----------------------------------------------------------------------------
+  35:common/Cstartup_SAM7.c **** void AT91F_LowLevelInit( void)
+  36:common/Cstartup_SAM7.c **** {
+  17              	Function supports interworking.
+  18              		@ args = 0, pretend = 0, frame = 0
+  19              		@ frame_needed = 0, uses_anonymous_args = 0
+  20              		@ link register save eliminated.
+  21              	.LVL0:
+  22              		.loc 1 41 0
+  37:common/Cstartup_SAM7.c ****  int            i;
+  38:common/Cstartup_SAM7.c ****  AT91PS_PMC     pPMC = AT91C_BASE_PMC;
+  39:common/Cstartup_SAM7.c ****     //* Set Flash Waite sate
+  40:common/Cstartup_SAM7.c **** 	//  Single Cycle Access at Up to 30 MHz, or 40
+  41:common/Cstartup_SAM7.c **** 	    AT91C_BASE_MC->MC_FMR = AT91C_MC_FWS_1FWS ;
+  23              	2, #256
+  24 0000 012CA0E3 		mvn	r3, #255
+  25 0004 FF30E0E3 		str	r2, [r3, #96]
+  26 0008 602083E5 		.loc 1 44 0
+  42:common/Cstartup_SAM7.c **** 
+  43:common/Cstartup_SAM7.c ****     //* Watchdog Disable
+  44:common/Cstartup_SAM7.c ****         AT91C_BASE_WDTC->WDTC_WDMR= AT91C_WDTC_WDDIS;
+  27              		r2, r2, #32512
+  28 000c 7F2C82E2 		sub	r3, r3, #448
+  29 0010 073D43E2 		str	r2, [r3, #4]
+  30 0014 042083E5 		.loc 1 51 0
+  45:common/Cstartup_SAM7.c **** 
+  46:common/Cstartup_SAM7.c **** 	//* Set MCK at 48 054 850
+  47:common/Cstartup_SAM7.c ****     // 1 Enabling the Main Oscillator:
+  48:common/Cstartup_SAM7.c ****         // SCK = 1/32768 = 30.51 uSecond
+  49:common/Cstartup_SAM7.c ****     	// Start up time = 8 * 6 / SCK = 56 * 30.51 = 1,46484375 ms
+  50:common/Cstartup_SAM7.c ****        // mthomas-avoid warning pPMC->PMC_MOR = (( AT91C_CKGR_OSCOUNT & (0x06 <<8) | AT91C_CKGR_MOS
+  51:common/Cstartup_SAM7.c **** 	   pPMC->PMC_MOR = ( (( AT91C_CKGR_OSCOUNT & (0x06 <<8)) | AT91C_CKGR_MOSCEN ));
+  31              		r2, .L26
+  32 0018 A8209FE5 		sub	r3, r3, #320
+  33 001c 053D43E2 		str	r2, [r3, #32]
+  34 0020 202083E5 		.loc 1 36 0
+  35              		@ lr needed for prologue
+  36              	.L2:
+  37              		.loc 1 53 0
+  52:common/Cstartup_SAM7.c ****         // Wait the startup time
+  53:common/Cstartup_SAM7.c ****         while(!(pPMC->PMC_SR & AT91C_PMC_MOSCS));
+  38              	, .L26+4
+  39 0024 A0209FE5 		ldr	r3, [r2, #104]
+  40 0028 683092E5 		tst	r3, #1
+  41 002c 010013E3 		beq	.L2
+  42 0030 FBFFFF0A 		.loc 1 62 0
+  54:common/Cstartup_SAM7.c **** 	// 2 Checking the Main Oscillator Frequency (Optional)
+  55:common/Cstartup_SAM7.c **** 	// 3 Setting PLL and divider:
+  56:common/Cstartup_SAM7.c **** 		// - div by 14 Fin = 1.3165 =(18,432 / 14)
+  57:common/Cstartup_SAM7.c **** 		// - Mul 72+1: Fout =	96.1097 =(3,6864 *73)
+  58:common/Cstartup_SAM7.c **** 		// for 96 MHz the erroe is 0.11%
+  59:common/Cstartup_SAM7.c **** 		// Field out NOT USED = 0
+  60:common/Cstartup_SAM7.c **** 		// PLLCOUNT pll startup time estimate at : 0.844 ms
+  61:common/Cstartup_SAM7.c **** 		// PLLCOUNT 28 = 0.000844 /(1/32768)
+  62:common/Cstartup_SAM7.c ****        pPMC->PMC_PLLR = ((AT91C_CKGR_DIV & 14 ) |
+  43              	r3, .L26+8
+  44 0034 94309FE5 		str	r3, [r2, #44]
+  45 0038 2C3082E5 	.L4:
+  46              		.loc 1 68 0
+  63:common/Cstartup_SAM7.c ****                          (AT91C_CKGR_PLLCOUNT & (28<<8)) |
+  64:common/Cstartup_SAM7.c ****                          (AT91C_CKGR_MUL & (72<<16)));
+  65:common/Cstartup_SAM7.c **** 
+  66:common/Cstartup_SAM7.c **** 
+  67:common/Cstartup_SAM7.c ****         // Wait the startup time
+  68:common/Cstartup_SAM7.c ****         while(!(pPMC->PMC_SR & AT91C_PMC_LOCK));
+  47              		r3, .L26+4
+  48 003c 88309FE5 		ldr	r3, [r3, #104]
+  49 0040 683093E5 		tst	r3, #4
+  50 0044 040013E3 		beq	.L4
+  51 0048 FBFFFF0A 	.L14:
+  52              		.loc 1 69 0
+  69:common/Cstartup_SAM7.c ****         while(!(pPMC->PMC_SR & AT91C_PMC_MCKRDY));
+  53              	2, .L26+4
+  54 004c 78209FE5 		ldr	r3, [r2, #104]
+  55 0050 683092E5 		tst	r3, #8
+  56 0054 080013E3 		beq	.L14
+  57 0058 FBFFFF0A 		.loc 1 72 0
+  70:common/Cstartup_SAM7.c ****  	// 4. Selection of Master Clock and Processor Clock
+  71:common/Cstartup_SAM7.c ****  	// select the PLL clock divided by 2
+  72:common/Cstartup_SAM7.c ****  	    pPMC->PMC_MCKR =  AT91C_PMC_PRES_CLK_2 ;
+  58              	r3, #4
+  59 005c 0430A0E3 		str	r3, [r2, #48]
+  60 0060 303082E5 	.L7:
+  61              		.loc 1 73 0
+  73:common/Cstartup_SAM7.c ****  	    while(!(pPMC->PMC_SR & AT91C_PMC_MCKRDY));
+  62              		r2, .L26+4
+  63 0064 60209FE5 		ldr	r3, [r2, #104]
+  64 0068 683092E5 		tst	r3, #8
+  65 006c 080013E3 		beq	.L7
+  66 0070 FBFFFF0A 		.loc 1 75 0
+  74:common/Cstartup_SAM7.c **** 
+  75:common/Cstartup_SAM7.c ****  	    pPMC->PMC_MCKR |= AT91C_PMC_CSS_PLL_CLK  ;
+  67              	r3, [r2, #48]
+  68 0074 303092E5 		orr	r3, r3, #3
+  69 0078 033083E3 		str	r3, [r2, #48]
+  70 007c 303082E5 	.L9:
+  71              		.loc 1 76 0
+  76:common/Cstartup_SAM7.c ****  	    while(!(pPMC->PMC_SR & AT91C_PMC_MCKRDY));
+  72              	r3, .L26+4
+  73 0080 44309FE5 		ldr	r3, [r3, #104]
+  74 0084 683093E5 		tst	r3, #8
+  75 0088 080013E3 		beq	.L9
+  76 008c FBFFFF0A 		.loc 1 79 0
+  77:common/Cstartup_SAM7.c **** 
+  78:common/Cstartup_SAM7.c **** 	// Set up the default interrupts handler vectors
+  79:common/Cstartup_SAM7.c **** 	AT91C_BASE_AIC->AIC_SVR[0] = (int) AT91F_Default_FIQ_handler ;
+  77              	r2, .L26+12
+  78 0090 3C209FE5 		ldr	r3, .L26+16
+  79 0094 3C309FE5 		str	r2, [r3, #128]
+  80 0098 802083E5 		mov	r1, #1
+  81 009c 0110A0E3 	.LVL1:
+  82              	.L11:
+  83              		.loc 1 82 0
+  80:common/Cstartup_SAM7.c **** 	for (i=1;i < 31; i++)
+  81:common/Cstartup_SAM7.c **** 	{
+  82:common/Cstartup_SAM7.c **** 	    AT91C_BASE_AIC->AIC_SVR[i] = (int) AT91F_Default_IRQ_handler ;
+  84              	, r1, asl #2
+  85 00a0 0121A0E1 		ldr	r3, .L26+20
+  86 00a4 30309FE5 		.loc 1 80 0
+  87              		add	r1, r1, #1
+  88 00a8 011081E2 		cmp	r1, #31
+  89 00ac 1F0051E3 		.loc 1 82 0
+  90              		str	r3, [r2, #-3968]
+  91 00b0 803F02E5 		.loc 1 80 0
+  92              		bne	.L11
+  93 00b4 F9FFFF1A 		.loc 1 84 0
+  83:common/Cstartup_SAM7.c **** 	}
+  84:common/Cstartup_SAM7.c **** 	AT91C_BASE_AIC->AIC_SPU  = (int) AT91F_Spurious_handler ;
+  94              	L26+24
+  95 00b8 20209FE5 		ldr	r3, .L26+16
+  96 00bc 14309FE5 		str	r2, [r3, #308]
+  97 00c0 342183E5 		.loc 1 86 0
+  85:common/Cstartup_SAM7.c **** 
+  86:common/Cstartup_SAM7.c **** }
+  98              	lr
+  99 00c4 1EFF2FE1 	.L27:
+ 100              		.align	2
+ 101              	.L26:
+ 102              		.word	1537
+ 103 00c8 01060000 		.word	-1024
+ 104 00cc 00FCFFFF 		.word	4725774
+ 105 00d0 0E1C4800 		.word	AT91F_Default_FIQ_handler
+ 106 00d4 00000000 		.word	-4096
+ 107 00d8 00F0FFFF 		.word	AT91F_Default_IRQ_handler
+ 108 00dc 00000000 		.word	AT91F_Spurious_handler
+ 109 00e0 00000000 	.LFE290:
+ 111              		.section	.debug_frame,"",%progbits
+ 137              		.section	.debug_info
+DEFINED SYMBOLS
+                            *ABS*:00000000 Cstartup_SAM7.c
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccegaaaa.s:14     .text.AT91F_LowLevelInit:00000000 AT91F_LowLevelInit
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccegaaaa.s:24     .text.AT91F_LowLevelInit:00000000 $a
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccegaaaa.s:103    .text.AT91F_LowLevelInit:000000c8 $d
+
+UNDEFINED SYMBOLS
+AT91F_Default_FIQ_handler
+AT91F_Default_IRQ_handler
+AT91F_Spurious_handler

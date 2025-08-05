@@ -1,0 +1,28 @@
+*manejar SD_ON
+*Adquisiscion de senial, con interfaz de configuracion.
+*Filtrado de senial [optimizar]
+
+*Ejecucion de secuencias de buzzer, tiempo, freq y pausa.
+*Botones con rate controlable y programable, para cambio de valores.
+*Bootloader por USB http://svnweb.openpcd.org
+*optimizar tiempos de proceso
+*revisar bug RTC_GetSeconds + Beep
+*Salida de muestras rapidas para marcapasos.
+
+
+*Manejo de TEST pin [ok] (probar)
+*Manejo de RTC_POW [ok] (probar)
+*Lectura de tensiones secundarias de diagnostico [ok] (probar)
+*Power Fail [ok] (probar) (hacer por int?)
+*optimizar consumo [ok] (verificar)
+*Power managment [ok] (verificar)
+*Escritura y lectura a flash [ok] (probar)
+*conversion de segundos a full date. [ok] (probar)
+
+*Rotar display 180 grados [ok]
+*Implementacion y verificacion de libreria de escritura a SD con FAT[ok]
+*Manejo del RTC[ok]
+*Manejo del Buzzer, (frec y tiempo)[ok]
+*Manejo de botones con antibouncing, y combinacion.[ok]
+*Scheduler 10ms[ok]
+*Libreria grafica con BMPs, Win32BMPs, Line, Box, Fonts, Contrast [ok]

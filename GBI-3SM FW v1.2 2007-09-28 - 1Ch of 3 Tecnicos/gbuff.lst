@@ -1,0 +1,2338 @@
+   1              		.file	"gbuff.c"
+   3              		.text
+   4              	.Ltext0:
+ 166              		.align	2
+ 172              		.global	RegModZone
+ 174              	RegModZone:
+   1:gbuff.c       **** 
+   2:gbuff.c       **** #include <inttypes.h>
+   3:gbuff.c       **** #include <stdlib.h>
+   4:gbuff.c       **** #include <string.h>
+   5:gbuff.c       **** 
+   6:gbuff.c       **** #include "AT91SAM7S256.h"
+   7:gbuff.c       **** #define __inline extern inline
+   8:gbuff.c       **** #include "lib_AT91SAM7S64.h"
+   9:gbuff.c       **** 
+  10:gbuff.c       **** #include "gbuff.h"
+  11:gbuff.c       **** 
+  12:gbuff.c       **** #define ROWS	(BUFF_HEIGTH / 8)
+  13:gbuff.c       **** #define COLUMNS BUFF_WITH
+  14:gbuff.c       **** 
+  15:gbuff.c       **** uint8_t gbuff[ROWS*COLUMNS];
+  16:gbuff.c       **** uint8_t *buffPtr;
+  17:gbuff.c       **** uint16_t mod_x0 = BUFF_WITH - 1;
+  18:gbuff.c       **** uint16_t mod_y0 = BUFF_HEIGTH - 1;
+  19:gbuff.c       **** uint16_t mod_x1 = 0;
+  20:gbuff.c       **** uint16_t mod_y1 = 0;
+  21:gbuff.c       **** 
+  22:gbuff.c       **** void GLCD_CopyFromBuff(uint8_t * buff, uint16_t x, uint16_t y, uint16_t w, uint16_t h); //Tiene que
+  23:gbuff.c       **** 
+  24:gbuff.c       **** void GBUFF_CopyToDisplay(uint16_t x, uint16_t y, uint16_t w, uint16_t h)
+  25:gbuff.c       **** {
+  26:gbuff.c       **** 	GLCD_CopyFromBuff((uint8_t*)gbuff, x, y, w, h);
+  27:gbuff.c       **** }
+  28:gbuff.c       **** 
+  29:gbuff.c       **** void RegModZone(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1)
+  30:gbuff.c       **** {
+ 175              	30,.LM0-RegModZone
+ 176              	.LM0:
+ 177              		@ Function supports interworking.
+ 178              		@ args = 0, pretend = 0, frame = 0
+ 179              		@ frame_needed = 0, uses_anonymous_args = 0
+ 180 0000 F0452DE9 		stmfd	sp!, {r4, r5, r6, r7, r8, sl, lr}
+  31:gbuff.c       **** 	if(x0 < mod_x0) mod_x0 = x0;
+ 181              	n	68,0,31,.LM1-RegModZone
+ 182              	.LM1:
+ 183 0004 60609FE5 		ldr	r6, .L11
+  32:gbuff.c       **** 	if(y0 < mod_y0) mod_y0 = y0;
+ 184              	tabn	68,0,32,.LM2-RegModZone
+ 185              	.LM2:
+ 186 0008 60709FE5 		ldr	r7, .L11+4
+  33:gbuff.c       **** 	if(x1 > mod_x1) mod_x1 = x1;
+ 187              	tabn	68,0,33,.LM3-RegModZone
+ 188              	.LM3:
+ 189 000c 60809FE5 		ldr	r8, .L11+8
+ 191              	.LM4:
+ 192 0010 B0C0D6E1 		ldrh	ip, [r6, #0]
+ 194              	.LM5:
+ 195 0014 0008A0E1 		mov	r0, r0, asl #16
+  34:gbuff.c       **** 	if(y1 > mod_y1) mod_y1 = y1;
+ 196              	8,0,34,.LM6-RegModZone
+ 197              	.LM6:
+ 198 0018 58A09FE5 		ldr	sl, .L11+12
+ 200              	.LM7:
+ 201 001c B0E0D7E1 		ldrh	lr, [r7, #0]
+ 203              	.LM8:
+ 204 0020 2008A0E1 		mov	r0, r0, lsr #16
+ 205 0024 0118A0E1 		mov	r1, r1, asl #16
+ 207              	.LM9:
+ 208 0028 B040D8E1 		ldrh	r4, [r8, #0]
+ 210              	.LM10:
+ 211 002c 00005CE1 		cmp	ip, r0
+ 213              	.LM11:
+ 214 0030 2118A0E1 		mov	r1, r1, lsr #16
+ 215 0034 0228A0E1 		mov	r2, r2, asl #16
+ 217              	.LM12:
+ 218 0038 B050DAE1 		ldrh	r5, [sl, #0]
+ 220              	.LM13:
+ 221 003c 2228A0E1 		mov	r2, r2, lsr #16
+ 222 0040 0338A0E1 		mov	r3, r3, asl #16
+ 224              	.LM14:
+ 225 0044 B000C681 		strhih	r0, [r6, #0]	@ movhi
+ 227              	.LM15:
+ 228 0048 01005EE1 		cmp	lr, r1
+ 230              	.LM16:
+ 231 004c 2338A0E1 		mov	r3, r3, lsr #16
+ 233              	.LM17:
+ 234 0050 B010C781 		strhih	r1, [r7, #0]	@ movhi
+ 236              	.LM18:
+ 237 0054 020054E1 		cmp	r4, r2
+ 238 0058 B020C831 		strcch	r2, [r8, #0]	@ movhi
+ 240              	.LM19:
+ 241 005c 030055E1 		cmp	r5, r3
+ 242 0060 B030CA31 		strcch	r3, [sl, #0]	@ movhi
+  35:gbuff.c       **** }
+ 243              	sp!, {r4, r5, r6, r7, r8, sl, lr}
+ 244              		bx	lr
+ 245 0064 F045BDE8 	.L12:
+ 246 0068 1EFF2FE1 		.align	2
+ 247              	.L11:
+ 248              		.word	mod_x0
+ 249              		.word	mod_y0
+ 250 006c 00000000 		.word	mod_x1
+ 251 0070 00000000 		.word	mod_y1
+ 253 0078 00000000 	.Lscope0:
+ 254              		.align	2
+ 258              		.global	GBUFF_Set_xy
+ 260              	GBUFF_Set_xy:
+ 262              	.LM21:
+  36:gbuff.c       **** 
+  37:gbuff.c       **** void GBUFF_ActDisplay(void)
+  38:gbuff.c       **** {
+  39:gbuff.c       **** 	if(mod_x0 <= mod_x1 &&  mod_y0 <= mod_y1)
+  40:gbuff.c       **** 		GBUFF_CopyToDisplay(mod_x0, mod_y0, mod_x1 - mod_x0 + 1, mod_y1 - mod_y0 + 1);
+  41:gbuff.c       **** 	mod_x0 = BUFF_WITH - 1;
+  42:gbuff.c       **** 	mod_y0 = BUFF_HEIGTH - 1;
+  43:gbuff.c       **** 	mod_x1 = 0;
+  44:gbuff.c       **** 	mod_y1 = 0;
+  45:gbuff.c       **** }
+  46:gbuff.c       **** 
+  47:gbuff.c       **** 
+  48:gbuff.c       **** //------------------------------------------------------------------------
+  49:gbuff.c       **** // BMP FUNCTIONS
+  50:gbuff.c       **** uint8_t shift, rshift, imask, emask, bmpBH, rem, bmpYi, bmpW, rep;
+  51:gbuff.c       **** uint16_t bi;
+  52:gbuff.c       **** uint8_t writeMode = 0, textAlign = 0;
+  53:gbuff.c       **** uint8_t * pCurrFont;
+  54:gbuff.c       **** uint16_t x, y, tw, th, minX = 0, maxX = BUFF_WITH - 1, W, H;
+  55:gbuff.c       **** 
+  56:gbuff.c       **** void GBUFF_Set_xy(uint16_t sx, uint16_t sy)
+  57:gbuff.c       **** {
+ 263              	 interworking.
+ 264              		@ args = 0, pretend = 0, frame = 0
+ 265              		@ frame_needed = 0, uses_anonymous_args = 0
+ 266              		@ link register save eliminated.
+ 268              	.LM22:
+  58:gbuff.c       **** 	x = sx;
+ 269              	3, .L15
+ 270              		strh	r0, [r3, #0]	@ movhi
+ 272 0080 B000C3E1 	.LM23:
+  59:gbuff.c       **** 	y = sy;
+ 273              		r3, .L15+4
+ 275 0084 08309FE5 	.LM24:
+ 276              		@ lr needed for prologue
+ 278              	.LM25:
+ 279              		strh	r1, [r3, #0]	@ movhi
+ 281 0088 B010C3E1 	.LM26:
+  60:gbuff.c       **** }
+ 282              	16:
+ 283              		.align	2
+ 284 008c 1EFF2FE1 	.L15:
+ 285              		.word	x
+ 286              		.word	y
+ 288 0090 00000000 	.Lscope1:
+ 289 0094 00000000 		.align	2
+ 295              		.global	GBUFF_IniPutBmp
+ 297              	GBUFF_IniPutBmp:
+ 299              	.LM27:
+ 300              		@ Function supports interworking.
+  61:gbuff.c       **** 
+  62:gbuff.c       **** void GBUFF_FillScr(uint8_t data)
+  63:gbuff.c       **** {
+  64:gbuff.c       **** 	memset(gbuff, data, sizeof(gbuff));
+  65:gbuff.c       **** 	RegModZone(0, 0, BUFF_WITH - 1, BUFF_HEIGTH - 1);
+  66:gbuff.c       **** }
+  67:gbuff.c       **** 
+  68:gbuff.c       **** void GBUFF_ClrScr(void)
+  69:gbuff.c       **** {
+  70:gbuff.c       **** 	GBUFF_FillScr(0);
+  71:gbuff.c       **** 	GBUFF_Set_xy(0,0);
+  72:gbuff.c       **** }
+  73:gbuff.c       **** 
+  74:gbuff.c       **** void GBUFF_IniPutBmp(uint16_t lx, uint16_t ly, uint16_t w, uint16_t h)
+  75:gbuff.c       **** {
+ 301              	d = 0, frame = 0
+ 302              		@ frame_needed = 0, uses_anonymous_args = 0
+ 303              		mov	r1, r1, asl #16
+ 304              		stmfd	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+ 306 0098 0118A0E1 	.LM28:
+ 307 009c F04F2DE9 		mov	r8, r1, lsr #16
+ 309              	.LM29:
+ 310 00a0 2188A0E1 		and	lr, r8, #7
+  76:gbuff.c       **** 	shift = ly % 8;
+ 311              	,0,80,.LM30-GBUFF_IniPutBmp
+ 312              	.LM30:
+ 313 00a4 07E008E2 		mov	ip, #255
+  77:gbuff.c       **** 	rshift = 8 - shift;
+  78:gbuff.c       **** 	bi = ly / 8 + lx * ROWS;
+  79:gbuff.c       **** 	buffPtr = (uint8_t*)gbuff + bi;
+  80:gbuff.c       **** 	imask = ~(0xFF >> shift);
+ 314              	n	r4, ip, asr lr
+ 316 00a8 FFC0A0E3 	.LM31:
+ 317 00ac 5C4EE0E1 		mov	r3, r3, asl #16
+ 318              		mov	r7, r3, lsr #16
+ 320 00b0 0338A0E1 	.LM32:
+ 321 00b4 2378A0E1 		add	r9, r8, r7
+  81:gbuff.c       **** 	emask = 0xFF >> ((ly + h - 1) % 8 + 1);
+ 322              	 r9, #1
+ 324 00b8 079088E0 	.LM33:
+ 325 00bc 016049E2 		mov	r0, r0, asl #16
+ 327              	.LM34:
+ 328 00c0 0008A0E1 		ands	r5, r6, #-2147483641
+ 330              	.LM35:
+ 331 00c4 1E5116E2 		mov	sl, r0, lsr #16
+ 333              	.LM36:
+ 334 00c8 20A8A0E1 		mov	fp, r1, lsr #19
+ 336              	.LM37:
+ 337 00cc A1B9A0E1 		submi	r5, r5, #1
+ 339              	.LM38:
+ 340 00d0 01504542 		add	r0, fp, sl, asl #3
+ 342              	.LM39:
+ 343 00d4 8A018BE0 		ldr	r3, .L24
+ 345              	.LM40:
+ 346 00d8 E4309FE5 		mvnmi	r5, r5, asl #29
+ 348              	.LM41:
+ 349 00dc 855EE041 		rsb	ip, lr, #8
+ 351              	.LM42:
+ 352 00e0 08C06EE2 		mov	r0, r0, asl #16
+ 354              	.LM43:
+ 355 00e4 0008A0E1 		ldr	r1, .L24+4
+ 357              	.LM44:
+ 358 00e8 D8109FE5 		mvnmi	r5, r5, lsr #29
+ 360              	.LM45:
+ 361 00ec A55EE041 		mov	r0, r0, lsr #16
+ 363              	.LM46:
+ 364 00f0 2008A0E1 		strb	ip, [r3, #0]
+ 366              	.LM47:
+ 367 00f4 00C0C3E5 		ldr	r3, .L24+8
+ 368              		add	r1, r0, r1
+ 370 00f8 CC309FE5 	.LM48:
+ 371 00fc 011080E0 		addmi	r5, r5, #1
+ 373              	.LM49:
+ 374 0100 01508542 		str	r1, [r3, #0]
+ 376              	.LM50:
+ 377 0104 001083E5 		mov	ip, #255
+ 378              		add	r1, r5, #1
+ 379              		mov	r1, ip, asr r1
+ 381 010c 011085E2 	.LM51:
+ 382 0110 5C11A0E1 		ldr	r3, .L24+12
+ 383              		strb	r4, [r3, #0]
+ 385 0114 B4309FE5 	.LM52:
+ 386 0118 0040C3E5 		ldr	r3, .L24+16
+ 387              		strb	lr, [r3, #0]
+ 389 011c B0309FE5 	.LM53:
+ 390 0120 00E0C3E5 		ldr	r3, .L24+20
+ 392              	.LM54:
+ 393 0124 AC309FE5 		cmp	r6, #0
+  82:gbuff.c       **** 	bmpYi = bmpBH = (ly + h - 1) / 8 - ly / 8 + 1;
+ 395              	.LM56:
+ 396 0128 000056E3 		movge	r3, r6
+ 397              		addlt	r3, r9, #6
+ 399 012c B000C3E1 	.LM57:
+ 400              		mov	r2, r2, asl #16
+ 402 0130 0630A0A1 	.LM58:
+ 403 0134 063089B2 		rsb	r3, fp, r3, asr #3
+ 405              	.LM59:
+ 406 0138 0228A0E1 		mov	r0, r2, lsr #16
+ 408              	.LM60:
+ 409 013c C3316BE0 		add	r3, r3, #1
+ 411              	.LM61:
+ 412 0140 2208A0E1 		adds	r2, r7, #7
+ 414              	.LM62:
+ 415 0144 013083E2 		and	r3, r3, ip
+  83:gbuff.c       **** 	rem = 0;
+  84:gbuff.c       **** 	bmpW = w;
+  85:gbuff.c       **** 	if(bmpBH > ((h + 7) / 8))rep = 1;
+ 416              	GBUFF_IniPutBmp
+ 417              	.LM63:
+ 418 0148 072097E2 		addmi	r2, r7, #14
+ 419              		cmp	r3, r2, lsr #3
+ 421 014c 0C3003E0 	.LM64:
+ 422              		ldr	r2, .L24+24
+ 423              		strb	r1, [r2, #0]
+ 425 0154 A20153E1 	.LM65:
+ 426              		ldr	r2, .L24+28
+ 427              		strb	r3, [r2, #0]
+ 428 0158 7C209FE5 		ldr	r2, .L24+32
+ 429 015c 0010C2E5 		strb	r3, [r2, #0]
+ 431              	.LM66:
+ 432 0160 78209FE5 		ldr	r3, .L24+36
+ 433 0164 0030C2E5 		mov	r2, #0
+ 434 0168 74209FE5 		strb	r2, [r3, #0]
+ 436              	.LM67:
+ 437              		ldr	r3, .L24+40
+ 438 0170 70309FE5 		ldr	r2, .L24+44
+ 439 0174 0020A0E3 		strb	r0, [r3, #0]
+ 441              	.LM68:
+ 442              		movgt	r3, #1
+ 444 0180 68209FE5 	.LM69:
+ 445 0184 0000C3E5 		movle	r3, #0
+ 446              		strb	r3, [r2, #0]
+ 448 0188 0130A0C3 	.LM70:
+  86:gbuff.c       **** 	else rep = 0;
+ 449              	sub	r2, r2, #1
+ 450              		sub	r3, r3, #1
+ 451 018c 0030A0D3 		mov	r2, r2, asl #16
+ 452 0190 0030C2E5 		mov	r3, r3, asl #16
+  87:gbuff.c       **** 	RegModZone(lx, ly, lx + w - 1, ly + h - 1);
+ 453              		r0, sl
+ 454              		mov	r1, r8
+ 455 0194 00208AE0 		mov	r2, r2, lsr #16
+ 456 0198 073088E0 		mov	r3, r3, lsr #16
+ 458 01a0 013043E2 	.LM71:
+ 459 01a4 0228A0E1 		ldmfd	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+ 461 01ac 0A00A0E1 	.LM72:
+ 462 01b0 0810A0E1 		b	RegModZone
+ 463 01b4 2228A0E1 	.L25:
+ 464 01b8 2338A0E1 		.align	2
+  88:gbuff.c       **** }
+ 465              		rshift
+ 466              		.word	gbuff
+ 467 01bc F04FBDE8 		.word	buffPtr
+ 468              		.word	imask
+ 469              		.word	shift
+ 470 01c0 FEFFFFEA 		.word	bi
+ 471              		.word	emask
+ 472              		.word	bmpBH
+ 473              		.word	bmpYi
+ 474 01c4 00000000 		.word	rem
+ 475 01c8 00000000 		.word	bmpW
+ 476 01cc 00000000 		.word	rep
+ 478 01d4 00000000 	.Lscope2:
+ 479 01d8 00000000 		.align	2
+ 482 01e4 00000000 		.global	PutByteBmp
+ 484 01ec 00000000 	PutByteBmp:
+ 486              	.LM73:
+ 487              		@ Function supports interworking.
+ 488              		@ args = 0, pretend = 0, frame = 0
+ 489              		@ frame_needed = 0, uses_anonymous_args = 0
+ 490              		stmfd	sp!, {r4, r5, lr}
+ 491              		and	lr, r0, #255
+ 492              	.L28:
+  89:gbuff.c       **** 
+  90:gbuff.c       **** 
+  91:gbuff.c       **** 
+  92:gbuff.c       **** uint8_t PutByteBmp(uint8_t d)
+  93:gbuff.c       **** {
+ 494              	3, [r2, #0]
+ 495              		cmp	r3, #0
+ 496              		mvnlt	r3, lr
+ 497              		andlt	lr, r3, #255
+ 499 01f4 30402DE9 	.LM75:
+ 500 01f8 FFE000E2 		ldr	ip, .L51+4
+ 501              		ldr	r3, .L51+8
+  94:gbuff.c       **** 	uint8_t out, mask;
+  95:gbuff.c       **** 	
+  96:gbuff.c       **** 	do{
+  97:gbuff.c       **** 		if(writeMode & 0x80) d = ~d;
+ 502              	, [ip, #0]	@ zero_extendqisi2
+ 503              		ldrb	r0, [r3, #0]	@ zero_extendqisi2
+ 504 01fc 78219FE5 		orr	r1, r1, lr, asr r0
+ 506 0204 000053E3 	.LM76:
+ 507 0208 0E30E0B1 		ldr	r3, .L51+12
+  98:gbuff.c       **** 		out = rem | (d >> shift);
+ 509              		ldrb	r4, [r2, #0]	@ zero_extendqisi2
+ 511 0210 68C19FE5 	.LM78:
+ 512 0214 68319FE5 		ldrb	r2, [r3, #0]	@ zero_extendqisi2
+ 513 0218 0010DCE5 		mov	r2, lr, asl r2
+ 515 0220 5E1081E1 	.LM79:
+  99:gbuff.c       **** 		rem = d << rshift;
+ 516              	, .L51+16
+ 517              		ldrb	lr, [r3, #0]	@ zero_extendqisi2
+ 518 0224 5C319FE5 		ldr	r3, .L51+20
+ 519              		ldrb	r3, [r3, #0]	@ zero_extendqisi2
+ 520              		cmp	r3, lr
+ 521 0228 0040D2E5 		ldreq	r3, .L51+24
+ 523              	.LM80:
+ 524 022c 0020D3E5 		and	r0, r1, #255
+ 100:gbuff.c       **** 		
+ 101:gbuff.c       **** 		mask = 0;
+ 102:gbuff.c       **** 		if(bmpYi == bmpBH) mask = imask;
+ 526              	reqb	r1, [r3, #0]	@ zero_extendqisi2
+ 527              		movne	r1, #0
+ 529 0238 00E0D3E5 	.LM82:
+ 530 023c 4C319FE5 		cmp	lr, #1
+ 531 0240 0030D3E5 		ldreq	r3, .L51+28
+ 532 0244 0E0053E1 		ldreqb	r3, [r3, #0]	@ zero_extendqisi2
+ 533 0248 44319F05 		orreq	r1, r1, r3
+ 535              	.LM83:
+ 536 024c FF0001E2 		ldr	r3, .L51+32
+ 538              	.LM84:
+ 539 0250 0010D305 		strb	r2, [ip, #0]
+ 103:gbuff.c       **** 		if(bmpYi == 1) mask |= emask;
+ 541              	 [r3, #0]
+ 543 0258 01005EE3 	.LM86:
+ 544 025c 34319F05 		and	r3, r4, #3
+ 546 0264 03108101 	.LM87:
+ 104:gbuff.c       **** 
+ 105:gbuff.c       **** 		d = *buffPtr;
+ 547              	ip, [lr, #0]	@ zero_extendqisi2
+ 549 0268 2C319FE5 	.LM88:
+ 550              		cmp	r3, #3
+ 551              		ldrls	pc, [pc, r3, asl #2]
+ 552 026c 0020CCE5 		b	.L36
+ 553              		.p2align 2
+ 554              	.L41:
+ 555 0270 00E093E5 		.word	.L37
+ 106:gbuff.c       **** 		
+ 107:gbuff.c       **** 		switch(writeMode & 0x03)
+ 556              	38
+ 557              		.word	.L39
+ 558 0274 033004E2 		.word	.L40
+ 559              	.L37:
+ 561 0278 00C0DEE5 	.LM89:
+ 562              		bic	r2, r0, r1
+ 563              		and	r3, ip, r1
+ 564 027c 030053E3 		orr	r0, r3, r2
+ 565 0280 03F19F97 		b	.L36
+ 566 0284 100000EA 	.L38:
+ 568              	.LM90:
+ 569 0288 98020000 		bic	r3, r0, r1
+ 570 028c A8020000 		orr	r0, r3, ip
+ 571 0290 B4020000 		b	.L36
+ 572 0294 C0020000 	.L39:
+ 108:gbuff.c       **** 		{
+ 109:gbuff.c       **** 		case WM_OP_EQU:
+ 110:gbuff.c       **** 			out = (d & mask) | (out & ~mask);
+ 574              	, r1
+ 575              		and	r0, ip, r3
+ 576 0298 0120C0E1 		b	.L36
+ 577 029c 01300CE0 	.L40:
+ 579 02a4 080000EA 	.LM92:
+ 580              		bic	r3, r0, r1
+ 111:gbuff.c       **** 			break;
+ 112:gbuff.c       **** 		case WM_OP_OR:
+ 113:gbuff.c       **** 			out = d | (out & ~mask);
+ 581              	, ip, r3
+ 582              		and	r0, r3, #255
+ 583 02a8 0130C0E1 	.L36:
+ 585 02b0 050000EA 	.LM93:
+ 586              		strb	r0, [lr], #1
+ 114:gbuff.c       **** 			break;
+ 115:gbuff.c       **** 		case WM_OP_AND:
+ 116:gbuff.c       **** 			out = d & (out | mask);
+ 587              	n	68,0,125,.LM94-PutByteBmp
+ 588              	.LM94:
+ 589 02b4 013080E1 		ldr	r4, .L51+16
+ 590 02b8 03000CE0 		ldrb	r3, [r4, #0]	@ zero_extendqisi2
+ 591 02bc 020000EA 		sub	r3, r3, #1
+ 592              		and	ip, r3, #255
+ 117:gbuff.c       **** 			break;
+ 118:gbuff.c       **** 		case WM_OP_XOR:
+ 119:gbuff.c       **** 			out = d ^ (out & ~mask);
+ 593              	n	68,0,123,.LM95-PutByteBmp
+ 594              	.LM95:
+ 595 02c0 0130C0E1 		ldr	r5, .L51+32
+ 597 02c8 FF0003E2 	.LM96:
+ 598              		cmp	ip, #0
+ 120:gbuff.c       **** 			break;
+ 121:gbuff.c       **** 		}
+ 122:gbuff.c       **** 
+ 123:gbuff.c       **** 		*buffPtr++ = out;
+ 599              	n	68,0,123,.LM97-PutByteBmp
+ 600              	.LM97:
+ 601 02cc 0100CEE4 		str	lr, [r5, #0]
+ 124:gbuff.c       **** 		
+ 125:gbuff.c       **** 		if(--bmpYi == 0)
+ 602              	tabn	68,0,125,.LM98-PutByteBmp
+ 603              	.LM98:
+ 604 02d0 B4409FE5 		strb	ip, [r4, #0]
+ 605 02d4 0030D4E5 		bne	.L42
+ 607 02dc FFC003E2 	.LM99:
+ 608              		ldr	r2, .L51+36
+ 609              		ldrb	r3, [r2, #0]	@ zero_extendqisi2
+ 610 02e0 B4509FE5 		sub	r3, r3, #1
+ 611              		and	r3, r3, #255
+ 612              		cmp	r3, #0
+ 613 02e4 00005CE3 		strb	r3, [r2, #0]
+ 614              		moveq	r0, ip
+ 615              		beq	.L46
+ 616 02e8 00E085E5 	.L44:
+ 618              	.LM100:
+ 619 02ec 00C0C4E5 		ldr	r0, .L51+40
+ 620 02f0 1500001A 		ldrh	r2, [r0, #0]
+ 126:gbuff.c       **** 		{
+ 127:gbuff.c       **** 			if(--bmpW == 0) return 0;
+ 621              	M101-PutByteBmp
+ 622              	.LM101:
+ 623 02f4 A4209FE5 		ldr	r3, .L51+20
+ 625 02fc 013043E2 	.LM102:
+ 626 0300 FF3003E2 		add	r2, r2, #8
+ 628 0308 0030C2E5 	.LM103:
+ 629 030c 0C00A001 		ldrb	r1, [r3, #0]	@ zero_extendqisi2
+ 631              	.LM104:
+ 128:gbuff.c       **** 			bi += ROWS;
+ 632              	, asl #16
+ 634 0314 88009FE5 	.LM105:
+ 635 0318 B020D0E1 		ldr	r3, .L51+44
+ 129:gbuff.c       **** 			buffPtr = (uint8_t*)gbuff + bi;
+ 130:gbuff.c       **** 			rem = 0;	
+ 131:gbuff.c       **** 			bmpYi = bmpBH;
+ 636              	abn	68,0,128,.LM106-PutByteBmp
+ 637              	.LM106:
+ 638 031c 6C309FE5 		mov	r2, r2, lsr #16
+ 640              	.LM107:
+ 641 0320 082082E2 		add	r3, r2, r3
+ 642              		str	r3, [r5, #0]
+ 644 0324 0010D3E5 	.LM108:
+ 645              		ldr	r3, .L51+4
+ 647 0328 0228A0E1 	.LM109:
+ 648              		strb	r1, [r4, #0]
+ 650 032c 74309FE5 	.LM110:
+ 651              		strb	ip, [r3, #0]
+ 653 0330 2228A0E1 	.LM111:
+ 654              		strh	r2, [r0, #0]	@ movhi
+ 655              	.L42:
+ 657 0338 003085E5 	.LM112:
+ 658              		ldr	r3, .L51+48
+ 659              		ldrb	r3, [r3, #0]	@ zero_extendqisi2
+ 660 033c 3C309FE5 		cmp	r3, #0
+ 661              		beq	.L47
+ 662              		ldr	r3, .L51+16
+ 663 0340 0010C4E5 		ldrb	r3, [r3, #0]	@ zero_extendqisi2
+ 664              		cmp	r3, #1
+ 665              		mov	lr, #0
+ 666 0344 00C0C3E5 		beq	.L28
+ 667              	.L47:
+ 668              		mov	r0, #1
+ 669 0348 B020C0E1 	.L46:
+ 132:gbuff.c       **** 		}
+ 133:gbuff.c       **** 		
+ 134:gbuff.c       **** 		d = 0;
+ 135:gbuff.c       **** 	}while(rep && bmpYi == 1);
+ 671              	x	lr
+ 672              	.L52:
+ 673 034c 58309FE5 		.align	2
+ 674 0350 0030D3E5 	.L51:
+ 675 0354 000053E3 		.word	writeMode
+ 676 0358 0400000A 		.word	rem
+ 677 035c 28309FE5 		.word	shift
+ 678 0360 0030D3E5 		.word	rshift
+ 679 0364 010053E3 		.word	bmpYi
+ 680 0368 00E0A0E3 		.word	bmpBH
+ 681 036c A2FFFF0A 		.word	imask
+ 682              		.word	emask
+ 683 0370 0100A0E3 		.word	buffPtr
+ 684              		.word	bmpW
+ 136:gbuff.c       **** 	
+ 137:gbuff.c       **** 	return 1;
+ 138:gbuff.c       **** }
+ 685              	rd	gbuff
+ 686              		.word	rep
+ 692 037c 00000000 	.Lscope3:
+ 693 0380 00000000 		.align	2
+ 700 039c 00000000 		.global	GBUFF_PutBmp
+ 702 03a4 00000000 	GBUFF_PutBmp:
+ 704 03ac 00000000 	.LM114:
+ 705              		@ Function supports interworking.
+ 706              		@ args = 4, pretend = 0, frame = 0
+ 707              		@ frame_needed = 0, uses_anonymous_args = 0
+ 708              		stmfd	sp!, {r4, lr}
+ 710              	.LM115:
+ 711              		mov	ip, r1, asl #16
+ 712              		mov	r2, r2, asl #16
+ 713              		mov	r3, r3, asl #16
+ 714              		mov	r4, r0
+ 716              	.LM116:
+ 717              		mov	r1, r2, lsr #16
+ 718              		mov	r0, ip, lsr #16
+ 719              		mov	r2, r3, lsr #16
+ 720              		ldrh	r3, [sp, #8]
+ 139:gbuff.c       **** 
+ 140:gbuff.c       **** 
+ 141:gbuff.c       **** void GBUFF_PutWin32Bmp(const uint8_t *bmp, uint16_t lx, uint16_t ly)
+ 142:gbuff.c       **** {
+ 143:gbuff.c       **** 	uint16_t w, h;
+ 144:gbuff.c       **** 	uint8_t inv;
+ 145:gbuff.c       **** 	uint8_t *ptr;
+ 146:gbuff.c       **** 	uint8_t BH, col_off;
+ 147:gbuff.c       **** 	
+ 148:gbuff.c       **** 	memcpy(&h, bmp+18, 2);
+ 149:gbuff.c       **** 	memcpy(&w, bmp+22, 2);
+ 150:gbuff.c       **** 	if(bmp[54] == 0) inv = 0xFF;
+ 151:gbuff.c       **** 	else inv = 0;
+ 152:gbuff.c       **** 	GBUFF_IniPutBmp(lx, ly, w, h);
+ 153:gbuff.c       **** 	
+ 154:gbuff.c       **** 	BH = (h + 7) / 8;
+ 155:gbuff.c       **** 	col_off = ((h + 31) / 32) * 4;
+ 156:gbuff.c       **** 	bmp += 62;
+ 157:gbuff.c       **** 	for(; w; w--){
+ 158:gbuff.c       **** 		ptr = bmp;
+ 159:gbuff.c       **** 		for(uint8_t i = BH; i; i--)
+ 160:gbuff.c       **** 			if(PutByteBmp((*ptr++) ^ inv) == 0) return;
+ 161:gbuff.c       **** 		bmp += col_off;
+ 162:gbuff.c       **** 	}
+ 163:gbuff.c       **** }
+ 164:gbuff.c       **** 
+ 165:gbuff.c       **** 
+ 166:gbuff.c       **** 
+ 167:gbuff.c       **** void GBUFF_PutBmp(const uint8_t *bmp, uint16_t lx, uint16_t ly, uint16_t w, uint16_t h)
+ 168:gbuff.c       **** {
+ 721              	,0,170,.LM117-GBUFF_PutBmp
+ 722              	.LM117:
+ 723              		ldrb	r0, [r4], #1	@ zero_extendqisi2
+ 724              		bl	PutByteBmp
+ 725              		cmp	r0, #0
+ 726 03b0 10402DE9 		bne	.L54
+ 728              	.LM118:
+ 729 03b4 01C8A0E1 		ldmfd	sp!, {r4, lr}
+ 730 03b8 0228A0E1 		bx	lr
+ 732 03c0 0040A0E1 	.Lscope4:
+ 169:gbuff.c       **** 	GBUFF_IniPutBmp(lx, ly, w, h);
+ 733              	stabs	"GBUFF_FillRec:F(0,15)",36,0,0,GBUFF_FillRec
+ 739 03d4 FEFFFFEB 		.global	GBUFF_FillRec
+ 170:gbuff.c       **** 	while(PutByteBmp(*bmp++));
+ 741              	llRec:
+ 743 03d8 0100D4E4 	.LM119:
+ 744 03dc FEFFFFEB 		@ Function supports interworking.
+ 745 03e0 000050E3 		@ args = 4, pretend = 0, frame = 0
+ 746 03e4 FBFFFF1A 		@ frame_needed = 0, uses_anonymous_args = 0
+ 171:gbuff.c       **** }
+ 747              		sp!, {r4, lr}
+ 749 03e8 1040BDE8 	.LM120:
+ 750 03ec 1EFF2FE1 		mov	ip, r1, asl #16
+ 751              		mov	r2, r2, asl #16
+ 752              		mov	r3, r3, asl #16
+ 753              		mov	lr, r0
+ 755              	.LM121:
+ 756              		mov	r1, r2, lsr #16
+ 757              		mov	r0, ip, lsr #16
+ 758              		mov	r2, r3, lsr #16
+ 759              		ldrh	r3, [sp, #8]
+ 761              	.LM122:
+ 762              		and	r4, lr, #255
+ 172:gbuff.c       **** 
+ 173:gbuff.c       **** 
+ 174:gbuff.c       **** void GBUFF_FillRec(uint8_t pat, uint16_t lx, uint16_t ly, uint16_t w, uint16_t h)
+ 175:gbuff.c       **** {
+ 763              	,.LM123-GBUFF_FillRec
+ 764              	.LM123:
+ 765              		bl	GBUFF_IniPutBmp
+ 766              	.L60:
+ 768 03f0 10402DE9 	.LM124:
+ 769              		mov	r0, r4
+ 770              		bl	PutByteBmp
+ 771 03f4 01C8A0E1 		cmp	r0, #0
+ 772 03f8 0228A0E1 		bne	.L60
+ 774 0400 00E0A0E1 	.LM125:
+ 176:gbuff.c       **** 	GBUFF_IniPutBmp(lx, ly, w, h);
+ 775              	{r4, lr}
+ 776              		bx	lr
+ 778 0408 2C08A0E1 	.Lscope5:
+ 779 040c 2328A0E1 		.align	2
+ 782              		.global	GBUFF_SetWriteMode
+ 784              	GBUFF_SetWriteMode:
+ 786 0418 FEFFFFEB 	.LM126:
+ 787              		@ Function supports interworking.
+ 177:gbuff.c       **** 	while(PutByteBmp(pat));
+ 788              	pretend = 0, frame = 0
+ 789              		@ frame_needed = 0, uses_anonymous_args = 0
+ 790 041c 0400A0E1 		@ link register save eliminated.
+ 792 0424 000050E3 	.LM127:
+ 793 0428 FBFFFF1A 		ldr	r3, .L67
+ 178:gbuff.c       **** }
+ 794              	n	68,0,278,.LM128-GBUFF_SetWriteMode
+ 795              	.LM128:
+ 796 042c 1040BDE8 		@ lr needed for prologue
+ 798              	.LM129:
+ 799              		strb	r0, [r3, #0]
+ 801              	.LM130:
+ 802              		bx	lr
+ 803              	.L68:
+ 804              		.align	2
+ 805              	.L67:
+ 179:gbuff.c       **** 
+ 180:gbuff.c       **** int8_t GBUFF_PutChar(uint8_t c)
+ 181:gbuff.c       **** {
+ 182:gbuff.c       **** 	uint8_t w, h;
+ 183:gbuff.c       **** 	uint8_t *glyphAdd;
+ 184:gbuff.c       **** 	uint16_t off;
+ 185:gbuff.c       **** 	
+ 186:gbuff.c       **** 	memcpy(&off, pCurrFont + c * 2, 2);
+ 187:gbuff.c       **** 	//off = pgm_read_word(pCurrFont + c * 2);
+ 188:gbuff.c       **** 	if(off != 0xFFFF)
+ 189:gbuff.c       **** 	{
+ 190:gbuff.c       **** 		glyphAdd = pCurrFont + off + 512;
+ 191:gbuff.c       **** 		w = *glyphAdd++;
+ 192:gbuff.c       **** 		if(x < minX || (x + w - 1) > maxX){
+ 193:gbuff.c       **** 			x += w;
+ 194:gbuff.c       **** 			return -1;
+ 195:gbuff.c       **** 		}
+ 196:gbuff.c       **** 		h = *glyphAdd++;
+ 197:gbuff.c       **** 		GBUFF_PutBmp(glyphAdd, x, y, w, h);
+ 198:gbuff.c       **** 		x += w;
+ 199:gbuff.c       **** 	}
+ 200:gbuff.c       **** 	return 0;
+ 201:gbuff.c       **** }
+ 202:gbuff.c       **** 
+ 203:gbuff.c       **** void AcumCharSize(uint8_t c)
+ 204:gbuff.c       **** {
+ 205:gbuff.c       **** 	uint8_t* glyphAdd;
+ 206:gbuff.c       **** 	uint16_t off;
+ 207:gbuff.c       **** 	
+ 208:gbuff.c       **** 	memcpy(&off, pCurrFont + c * 2, 2);
+ 209:gbuff.c       **** 	//off = pgm_read_word(pCurrFont + c * 2);
+ 210:gbuff.c       **** 	if(off != 0xFFFF)
+ 211:gbuff.c       **** 	{
+ 212:gbuff.c       **** 		glyphAdd = pCurrFont + off + 512;
+ 213:gbuff.c       **** 		tw += *glyphAdd++;
+ 214:gbuff.c       **** 		th = *glyphAdd++;
+ 215:gbuff.c       **** 	}
+ 216:gbuff.c       **** }
+ 217:gbuff.c       **** 
+ 218:gbuff.c       **** void AcumCharSize_2(char *str)
+ 219:gbuff.c       **** {
+ 220:gbuff.c       **** 	char *glyphAdd;
+ 221:gbuff.c       **** 	uint16_t off;
+ 222:gbuff.c       **** 	
+ 223:gbuff.c       **** 	char *aux = str;
+ 224:gbuff.c       **** 	W = H = 0;
+ 225:gbuff.c       **** 	while( *aux++ != 0 )
+ 226:gbuff.c       **** 	{	
+ 227:gbuff.c       **** 		memcpy(&off, pCurrFont + (*aux) * 2, 2);
+ 228:gbuff.c       **** 		//off = pgm_read_word(pCurrFont + c * 2);
+ 229:gbuff.c       **** 		if(off != 0xFFFF)
+ 230:gbuff.c       **** 		{
+ 231:gbuff.c       **** 			glyphAdd = pCurrFont + off + 512;
+ 232:gbuff.c       **** 			W+= *glyphAdd++;
+ 233:gbuff.c       **** 			H = *glyphAdd++;
+ 234:gbuff.c       **** 		}
+ 235:gbuff.c       **** 	}
+ 236:gbuff.c       **** 	//Test_ScreenNum("W",W);	
+ 237:gbuff.c       **** 	//Test_ScreenNum("H",H);	
+ 238:gbuff.c       **** }
+ 239:gbuff.c       **** 
+ 240:gbuff.c       **** int8_t GBUFF_PutText_xy(char *str, uint16_t lx, uint16_t ly)
+ 241:gbuff.c       **** {
+ 242:gbuff.c       **** 	uint8_t c;
+ 243:gbuff.c       **** 
+ 244:gbuff.c       **** 	int8_t res = 0;
+ 245:gbuff.c       **** 	GBUFF_Set_xy(lx, ly);
+ 246:gbuff.c       **** 	while((c = *str++) != 0)
+ 247:gbuff.c       **** 		if(GBUFF_PutChar(c) < 0) res--;
+ 248:gbuff.c       **** 	
+ 249:gbuff.c       **** 	return res;
+ 250:gbuff.c       **** }
+ 251:gbuff.c       **** 
+ 252:gbuff.c       **** 
+ 253:gbuff.c       **** void GBUFF_PutText_xy_2(char *str, uint16_t lx, uint16_t ly)
+ 254:gbuff.c       **** {
+ 255:gbuff.c       **** 	uint8_t c;
+ 256:gbuff.c       **** 	
+ 257:gbuff.c       **** 	if(textAlign != 0)
+ 258:gbuff.c       **** 	{	char *aux = str;
+ 259:gbuff.c       **** 		tw = th = 0;
+ 260:gbuff.c       **** 		while((c = *aux++) != 0)
+ 261:gbuff.c       **** 			AcumCharSize(c);
+ 262:gbuff.c       **** 		if(textAlign & TA_V_MID) ly -= (th + 1) / 2;
+ 263:gbuff.c       **** 		else if(textAlign & TA_V_BOT) ly -= th;
+ 264:gbuff.c       **** 		else if(textAlign & TA_V_TOP) ly += th;
+ 265:gbuff.c       **** 		if(textAlign & TA_H_MID) lx -= (tw + 1) / 2;
+ 266:gbuff.c       **** 		else if(textAlign & TA_H_LEFT) lx -= tw;
+ 267:gbuff.c       **** 	}
+ 268:gbuff.c       **** 	
+ 269:gbuff.c       **** 	int8_t res = 0;
+ 270:gbuff.c       **** 	GBUFF_Set_xy(lx, ly);
+ 271:gbuff.c       **** 	while((c = *str++) != 0)
+ 272:gbuff.c       **** 		if(GBUFF_PutChar(c) < 0) res--;
+ 273:gbuff.c       **** 
+ 274:gbuff.c       **** 	//return res;
+ 275:gbuff.c       **** }
+ 276:gbuff.c       **** 
+ 277:gbuff.c       **** void GBUFF_SetWriteMode(uint8_t mode)
+ 278:gbuff.c       **** {
+ 806              	Mode
+ 808              	.Lscope6:
+ 809              		.align	2
+ 279:gbuff.c       **** 	writeMode = mode;
+ 812              	al	GBUFF_SetFont
+ 814 0434 04309FE5 	GBUFF_SetFont:
+ 816              	.LM131:
+ 817              		@ Function supports interworking.
+ 818              		@ args = 0, pretend = 0, frame = 0
+ 819              		@ frame_needed = 0, uses_anonymous_args = 0
+ 820 0438 0000C3E5 		@ link register save eliminated.
+ 280:gbuff.c       **** }
+ 821              	8,0,284,.LM132-GBUFF_SetFont
+ 822              	.LM132:
+ 823 043c 1EFF2FE1 		ldr	r3, .L71
+ 825              	.LM133:
+ 826              		@ lr needed for prologue
+ 828              	.LM134:
+ 829              		str	r0, [r3, #0]
+ 831              	.LM135:
+ 832              		bx	lr
+ 833              	.L72:
+ 834              		.align	2
+ 835              	.L71:
+ 281:gbuff.c       **** 
+ 282:gbuff.c       **** void GBUFF_SetFont(const uint8_t * pFont)
+ 283:gbuff.c       **** {
+ 836              	t
+ 838              	.Lscope7:
+ 839              		.align	2
+ 284:gbuff.c       **** 	pCurrFont = pFont;
+ 842              	al	GBUFF_SetTextAlign
+ 844 0444 04309FE5 	GBUFF_SetTextAlign:
+ 846              	.LM136:
+ 847              		@ Function supports interworking.
+ 848              		@ args = 0, pretend = 0, frame = 0
+ 849              		@ frame_needed = 0, uses_anonymous_args = 0
+ 850 0448 000083E5 		@ link register save eliminated.
+ 285:gbuff.c       **** }
+ 851              	8,0,289,.LM137-GBUFF_SetTextAlign
+ 852              	.LM137:
+ 853 044c 1EFF2FE1 		ldr	r3, .L75
+ 855              	.LM138:
+ 856              		@ lr needed for prologue
+ 858              	.LM139:
+ 859              		strb	r0, [r3, #0]
+ 861              	.LM140:
+ 862              		bx	lr
+ 863              	.L76:
+ 864              		.align	2
+ 865              	.L75:
+ 286:gbuff.c       **** 
+ 287:gbuff.c       **** void GBUFF_SetTextAlign(uint8_t align)
+ 288:gbuff.c       **** {
+ 866              	n
+ 868              	.Lscope8:
+ 869              		.align	2
+ 289:gbuff.c       **** 	textAlign = align;
+ 872              	s	"x1:P(2,6)",64,0,0,1
+ 873              		.global	GBUFF_SetTextLimits
+ 875              	GBUFF_SetTextLimits:
+ 877              	.LM141:
+ 878              		@ Function supports interworking.
+ 879              		@ args = 0, pretend = 0, frame = 0
+ 880 0458 0000C3E5 		@ frame_needed = 0, uses_anonymous_args = 0
+ 290:gbuff.c       **** }
+ 881              	egister save eliminated.
+ 883 045c 1EFF2FE1 	.LM142:
+ 884              		ldr	r3, .L79
+ 885              		strh	r0, [r3, #0]	@ movhi
+ 887 0460 00000000 	.LM143:
+ 888              		ldr	r3, .L79+4
+ 890              	.LM144:
+ 891              		@ lr needed for prologue
+ 893              	.LM145:
+ 894              		strh	r1, [r3, #0]	@ movhi
+ 896              	.LM146:
+ 291:gbuff.c       **** 
+ 292:gbuff.c       **** void GBUFF_SetTextLimits(uint16_t x0, uint16_t x1)
+ 293:gbuff.c       **** {
+ 897              	lign	2
+ 898              	.L79:
+ 899              		.word	minX
+ 900              		.word	maxX
+ 902              	.Lscope9:
+ 294:gbuff.c       **** 	minX = x0;
+ 903              	n	2
+ 295:gbuff.c       **** 	maxX = x1;
+ 907              	obal	GBUFF_SetPixel
+ 909 046c 08309FE5 	GBUFF_SetPixel:
+ 911              	.LM147:
+ 912              		@ Function supports interworking.
+ 913              		@ args = 0, pretend = 0, frame = 0
+ 914              		@ frame_needed = 0, uses_anonymous_args = 0
+ 915 0470 B010C3E1 		and	r0, r0, #255
+ 296:gbuff.c       **** }
+ 916              	r1, #255
+ 917              		stmfd	sp!, {r4, lr}
+ 919              	.LM148:
+ 920              		mov	ip, r0, asl #3
+ 921              		ldr	r4, .L83
+ 922 0478 00000000 		add	ip, ip, r2, lsr #3
+ 923 047c 00000000 		ldrb	lr, [ip, r4]	@ zero_extendqisi2
+ 924              		and	r1, r1, #7
+ 925              		mov	r3, #128
+ 926              		orr	lr, lr, r3, asr r1
+ 928              	.LM149:
+ 929              		mov	r1, r2
+ 930              		mov	r3, r1
+ 931              		mov	r2, r0
+ 297:gbuff.c       **** 
+ 298:gbuff.c       **** //Drawing Functions
+ 299:gbuff.c       **** void GBUFF_SetPixel(uint8_t lx, uint8_t ly)
+ 300:gbuff.c       **** {
+ 933              	 [ip, r4]
+ 935              	.LM151:
+ 936              		ldmfd	sp!, {r4, lr}
+ 938 0480 FF0000E2 	.LM152:
+ 939 0484 FF2001E2 		b	RegModZone
+ 940 0488 10402DE9 	.L84:
+ 301:gbuff.c       **** 	*(gbuff + ly / 8 + lx * ROWS) |= 0x80 >> (ly % 8);	
+ 941              	2
+ 942              	.L83:
+ 943 048c 80C1A0E1 		.word	gbuff
+ 945 0494 A2C18CE0 	.Lscope10:
+ 946 0498 04E0DCE7 		.align	2
+ 949 04a4 53E18EE1 		.global	Abs
+ 302:gbuff.c       **** 	RegModZone(lx, ly, lx, ly);
+ 950              	s, %function
+ 951              	Abs:
+ 953 04ac 0130A0E1 	.LM153:
+ 954 04b0 0020A0E1 		@ Function supports interworking.
+ 955              		@ args = 0, pretend = 0, frame = 0
+ 956              		@ frame_needed = 0, uses_anonymous_args = 0
+ 957 04b4 04E0CCE7 		@ link register save eliminated.
+ 303:gbuff.c       **** }
+ 958              	68,0,308,.LM154-Abs
+ 959              	.LM154:
+ 960 04b8 1040BDE8 		cmp	r0, #0
+ 961              		rsblt	r0, r0, #0
+ 963 04bc FEFFFFEA 	.LM155:
+ 964              		@ lr needed for prologue
+ 966              	.LM156:
+ 967 04c0 00000000 		bx	lr
+ 969              	.Lscope11:
+ 970              		.align	2
+ 974              		.global	GBUFF_LineTo
+ 304:gbuff.c       **** 
+ 305:gbuff.c       **** int Abs(int d)
+ 306:gbuff.c       **** {
+ 976              	abn	68,0,311,.LM157-GBUFF_LineTo
+ 977              	.LM157:
+ 978              		@ Function supports interworking.
+ 979              		@ args = 0, pretend = 0, frame = 8
+ 980              		@ frame_needed = 0, uses_anonymous_args = 0
+ 307:gbuff.c       **** 	return d >= 0 ? d : -d;
+ 308:gbuff.c       **** }
+ 982              	:
+ 983              		ldr	r3, .L106
+ 985 04c8 000060B2 	.LM159:
+ 986              		stmfd	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+ 988              	.LM160:
+ 989              		ldrh	ip, [r3, #0]
+ 991 04cc 1EFF2FE1 	.LM161:
+ 992              		ldr	r3, .L106+4
+ 994              	.LM162:
+ 995              		mov	sl, r1
+ 997              	.LM163:
+ 998              		ldrh	r1, [r3, #0]
+ 1000              	.LM164:
+ 309:gbuff.c       **** 
+ 310:gbuff.c       **** void GBUFF_LineTo(int lx, int ly)
+ 311:gbuff.c       **** {
+ 1001              	ovpl	r2, #1
+ 1002              		mvnmi	r2, #0
+ 1003              	.LBB8:
+ 1004              	.LBB9:
+ 312:gbuff.c       **** 	int dy = ly - y;
+ 1006              	5:
+ 1007              		eor	r7, r3, r3, asr #31
+ 1008 04d0 70319FE5 		sub	r7, r7, r3, asr #31
+ 1009              	.LBE9:
+ 1010              	.LBE8:
+ 1012              	.LM166:
+ 1013              		subs	r3, r0, r1
+ 1014 04d8 B0C0D3E1 		movpl	lr, #1
+ 313:gbuff.c       **** 	int incy = dy >= 0 ? 1 : -1;
+ 314:gbuff.c       **** 	dy = Abs(dy);
+ 315:gbuff.c       **** 	int dx = lx - x;
+ 1015              	, #0
+ 1017 04dc 68319FE5 	.LM167:
+ 1018              		sub	sp, sp, #8
+ 1019              	.LBB10:
+ 1020 04e0 01A0A0E1 	.LBB11:
+ 1022              	.LM168:
+ 1023 04e4 B010D3E1 		eor	r6, r3, r3, asr #31
+ 1024              		sub	r6, r6, r3, asr #31
+ 1025              	.LBE11:
+ 1026 04e8 0C305AE0 	.LBE10:
+ 1028 04f0 0020E043 	.LM169:
+ 1029              		and	ip, ip, #255
+ 1031              	.LM170:
+ 1032              		str	r2, [sp, #0]
+ 1034 04f8 C37F47E0 	.LM171:
+ 1035              		and	r1, r1, #255
+ 316:gbuff.c       **** 	int incx = dx >= 0 ? 1 : -1;
+ 1037              	1
+ 1039 04fc 013050E0 	.LM173:
+ 1040 0500 01E0A053 		add	r2, r7, #1
+ 1042              	.LM174:
+ 1043              		add	r3, r3, r3, lsr #31
+ 1045              	.LM175:
+ 1046              		add	r2, r2, r2, lsr #31
+ 1048              	.LM176:
+ 1049 050c C36F23E0 		mov	r8, r0
+ 1051              	.LM177:
+ 1052              		mov	r0, r1
+ 317:gbuff.c       **** 	dx = Abs(dx);
+ 318:gbuff.c       **** 	int accy = 0;
+ 319:gbuff.c       **** 	int accx = 0;
+ 320:gbuff.c       **** 	int dx_2 = (dx + 1) / 2;
+ 321:gbuff.c       **** 	int dy_2 = (dy + 1) / 2;
+ 322:gbuff.c       **** 	int i;
+ 323:gbuff.c       **** 
+ 324:gbuff.c       **** 	GBUFF_SetPixel(x, y);
+ 1053              	abn	68,0,316,.LM178-GBUFF_LineTo
+ 1054              	.LM178:
+ 1055 0514 FFC00CE2 		str	lr, [sp, #4]
+ 1057              	.LM179:
+ 1058 0518 00208DE5 		mov	fp, r3, asr #1
+ 1060              	.LM180:
+ 1061 051c FF1001E2 		mov	r9, r2, asr #1
+ 1063              	.LM181:
+ 1064 0520 013086E2 		bl	GBUFF_SetPixel
+ 1066              	.LM182:
+ 1067 0524 012087E2 		and	r0, r8, #255
+ 1068              		and	r1, sl, #255
+ 1069              		bl	GBUFF_SetPixel
+ 1071              	.LM183:
+ 1072              		cmp	r6, r7
+ 1073 052c A22F82E0 		movge	r4, r6
+ 1074              		movge	r5, #0
+ 1075              		bge	.L96
+ 1076 0530 0080A0E1 		b	.L94
+ 1077              	.L97:
+ 1079 0534 0100A0E1 	.LM184:
+ 1080 0538 0C10A0E1 		ldrh	r3, [ip, #0]
+ 1081              		ldr	r2, [sp, #4]
+ 1082              		add	r3, r3, r2
+ 1083 053c 04E08DE5 		mov	r3, r3, asl #16
+ 1085              	.LM185:
+ 1086 0540 C3B0A0E1 		cmp	r5, fp
+ 1088              	.LM186:
+ 1089 0544 C290A0E1 		mov	r2, r3, lsr #16
+ 1091              	.LM187:
+ 1092 0548 FEFFFFEB 		ldrge	lr, [sp, #0]
+ 325:gbuff.c       **** 	GBUFF_SetPixel(lx, ly);
+ 1093              	strgeh	r3, [r1, #0]	@ movhi
+ 1095 054c FF0008E2 	.LM188:
+ 1096 0550 FF100AE2 		ldr	r3, .L106
+ 1097 0554 FEFFFFEB 		and	r0, r2, #255
+ 326:gbuff.c       **** 
+ 327:gbuff.c       **** 	if(dx >= dy){
+ 1098              		r1, [r3, #0]	@ zero_extendqisi2
+ 1100 0558 070056E1 	.LM189:
+ 1101 055c 0640A0A1 		strh	r2, [ip, #0]	@ movhi
+ 1103 0564 100000AA 	.LM190:
+ 1104 0568 160000EA 		rsbge	r5, r6, r5
+ 328:gbuff.c       **** 		for(i = dx - 1; i; i--){
+ 329:gbuff.c       **** 			accy += dy;
+ 330:gbuff.c       **** 			if(accy >= dx_2) {
+ 331:gbuff.c       **** 				y += incy;
+ 332:gbuff.c       **** 				accy -= dx;
+ 333:gbuff.c       **** 			}
+ 334:gbuff.c       **** 			x += incx;
+ 1106              		bl	GBUFF_SetPixel
+ 1107              	.L96:
+ 1109 0570 04209DE5 	.LM192:
+ 1110 0574 023083E0 		cmp	r4, #1
+ 1112              	.LM193:
+ 1113              		ldr	ip, .L106+4
+ 1115              	.LM194:
+ 1116              		ldr	r1, .L106
+ 1118              	.LM195:
+ 1119              		add	r5, r5, r7
+ 1121 0588 B030D1A1 	.LM196:
+ 1122 058c 0E3083A0 		sub	r4, r4, #1
+ 335:gbuff.c       **** 			GBUFF_SetPixel(x, y);
+ 1124              		b	.L100
+ 1125              	.L94:
+ 1126 0594 AC309FE5 		mov	r4, r7
+ 1127 0598 FF0002E2 		mov	r5, #0
+ 1128 059c 0010D3E5 		b	.L101
+ 1129              	.L102:
+ 1131 05a0 B020CCE1 	.LM198:
+ 1132              		ldrh	r3, [ip, #0]
+ 1133              		ldr	r2, [sp, #0]
+ 1134 05a4 055066A0 		add	r3, r3, r2
+ 1135              		mov	r3, r3, asl #16
+ 1137 05a8 FEFFFFEB 	.LM199:
+ 1138              		cmp	r5, r9
+ 1140              	.LM200:
+ 1141 05ac 010054E3 		mov	r2, r3, lsr #16
+ 1143              	.LM201:
+ 1144 05b0 94C09FE5 		ldrge	lr, [sp, #4]
+ 1145              		ldrgeh	r3, [r0, #0]
+ 1146              		addge	r3, r3, lr
+ 1147 05b4 8C109FE5 		strgeh	r3, [r0, #0]	@ movhi
+ 1149              	.LM202:
+ 1150 05b8 075085E0 		ldr	r3, .L106+4
+ 1151              		and	r1, r2, #255
+ 1152              		ldrb	r0, [r3, #0]	@ zero_extendqisi2
+ 1154              	.LM203:
+ 1155              		strh	r2, [ip, #0]	@ movhi
+ 1157 05c4 180000EA 	.LM204:
+ 1158              		rsbge	r5, r7, r5
+ 1160 05cc 0050A0E3 	.LM205:
+ 1161 05d0 0F0000EA 		bl	GBUFF_SetPixel
+ 1162              	.L101:
+ 336:gbuff.c       **** 		}
+ 337:gbuff.c       **** 	} else {
+ 338:gbuff.c       **** 		for(i = dy - 1; i; i--){
+ 339:gbuff.c       **** 			accx += dx;
+ 340:gbuff.c       **** 			if(accx >= dy_2) {
+ 341:gbuff.c       **** 				x += incx;
+ 342:gbuff.c       **** 				accx -= dy;
+ 343:gbuff.c       **** 			}
+ 344:gbuff.c       **** 			y += incy;
+ 1163              	M206:
+ 1164              		cmp	r4, #1
+ 1166 05d8 00209DE5 	.LM207:
+ 1167 05dc 023083E0 		ldr	ip, .L106
+ 1169              	.LM208:
+ 1170              		ldr	r0, .L106+4
+ 1172              	.LM209:
+ 1173              		add	r5, r5, r6
+ 1175              	.LM210:
+ 1176              		sub	r4, r4, #1
+ 1178 05f0 B030D0A1 	.LM211:
+ 1179 05f4 0E3083A0 		bne	.L102
+ 1180 05f8 B030C0A1 	.L100:
+ 345:gbuff.c       **** 			GBUFF_SetPixel(x, y);
+ 1181              	LM212-GBUFF_LineTo
+ 1182              	.LM212:
+ 1183 05fc 48309FE5 		ldr	r3, .L106+4
+ 1184 0600 FF1002E2 		strh	r8, [r3, #0]	@ movhi
+ 1186              	.LM213:
+ 1187              		ldr	r3, .L106
+ 1188 0608 B020CCE1 		strh	sl, [r3, #0]	@ movhi
+ 1190              	.LM214:
+ 1191 060c 055067A0 		add	sp, sp, #8
+ 1192              		ldmfd	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+ 1193              		bx	lr
+ 1194 0610 FEFFFFEB 	.L107:
+ 1195              		.align	2
+ 1196              	.L106:
+ 1197              		.word	y
+ 1198 0614 010054E3 		.word	x
+ 1210 0624 014044E2 	.Lscope12:
+ 1211              		.align	2
+ 346:gbuff.c       **** 		}
+ 347:gbuff.c       **** 	}
+ 348:gbuff.c       **** 	x = lx;
+ 1215              	_RectTo, %function
+ 1216              	GBUFF_RectTo:
+ 1218 0630 B080C3E1 	.LM215:
+ 349:gbuff.c       **** 	y = ly;
+ 1219              	unction supports interworking.
+ 1220              		@ args = 0, pretend = 0, frame = 0
+ 1221 0634 0C309FE5 		@ frame_needed = 0, uses_anonymous_args = 0
+ 1222 0638 B0A0C3E1 		stmfd	sp!, {r4, r5, r6, r7, r8, sl, lr}
+ 350:gbuff.c       **** }
+ 1223              	abn	68,0,355,.LM216-GBUFF_RectTo
+ 1224              	.LM216:
+ 1225 063c 08D08DE2 		ldr	sl, .L110
+ 1227 0644 1EFF2FE1 	.LM217:
+ 1228              		ldr	r7, .L110+4
+ 1230              	.LM218:
+ 1231 0648 00000000 		ldrb	r8, [sl, #0]	@ zero_extendqisi2
+ 1233              	.LM219:
+ 1234              		and	r5, r0, #255
+ 1235              		and	r4, r1, #255
+ 1237              	.LM220:
+ 1238              		ldrb	r6, [r7, #0]	@ zero_extendqisi2
+ 1240              	.LM221:
+ 1241              		mov	r0, r5
+ 1242              		mov	r1, r8
+ 1243              		bl	GBUFF_LineTo
+ 1245              	.LM222:
+ 1246              		mov	r0, r5
+ 1247              		mov	r1, r4
+ 1248              		bl	GBUFF_LineTo
+ 1250              	.LM223:
+ 1251              		mov	r0, r6
+ 351:gbuff.c       **** 
+ 352:gbuff.c       **** void GBUFF_RectTo(uint8_t lx, uint8_t ly)
+ 353:gbuff.c       **** {
+ 1253              	.LM224:
+ 1254              		mov	r0, r6
+ 1255              		mov	r1, r8
+ 1256              		bl	GBUFF_LineTo
+ 354:gbuff.c       **** 	uint8_t x0=x, y0=y;
+ 355:gbuff.c       **** 	GBUFF_LineTo(lx, y0);
+ 1258              	:
+ 1259              		strh	r5, [r7, #0]	@ movhi
+ 1261              	.LM226:
+ 1262              		strh	r4, [sl, #0]	@ movhi
+ 1264              	.LM227:
+ 1265              		ldmfd	sp!, {r4, r5, r6, r7, r8, sl, lr}
+ 1266 065c 0080DAE5 		bx	lr
+ 1267              	.L111:
+ 1268              		.align	2
+ 1269 0660 FF5000E2 	.L110:
+ 1270 0664 FF4001E2 		.word	y
+ 1271              		.word	x
+ 1276 066c 0500A0E1 	.Lscope13:
+ 1277 0670 0810A0E1 		.align	2
+ 356:gbuff.c       **** 	GBUFF_LineTo(lx, ly);
+ 1279              	Modif
+ 1281 0678 0500A0E1 	GBUFF_SetAllModif:
+ 1283 0680 FEFFFFEB 	.LM228:
+ 357:gbuff.c       **** 	GBUFF_LineTo(x0, ly);
+ 1284              	nction supports interworking.
+ 1285              		@ args = 0, pretend = 0, frame = 0
+ 1286 0684 0600A0E1 		@ frame_needed = 0, uses_anonymous_args = 0
+ 1287 0688 0410A0E1 		@ link register save eliminated.
+ 358:gbuff.c       **** 	GBUFF_LineTo(x0, y0);
+ 1289              	9:
+ 1290              		mov	r0, #0
+ 1291 0690 0600A0E1 		mov	r1, r0
+ 1292 0694 0810A0E1 		mov	r2, #127
+ 1293 0698 FEFFFFEB 		mov	r3, #63
+ 359:gbuff.c       **** 	x = lx;
+ 1294              	bn	68,0,364,.LM230-GBUFF_SetAllModif
+ 1295              	.LM230:
+ 1296 069c B050C7E1 		@ lr needed for prologue
+ 360:gbuff.c       **** 	y = ly;
+ 1297              	tabn	68,0,366,.LM231-GBUFF_SetAllModif
+ 1298              	.LM231:
+ 361:gbuff.c       **** }
+ 1300              	232:
+ 1301              		b	RegModZone
+ 1303 06a8 1EFF2FE1 	.Lscope14:
+ 1304              		.align	2
+ 1307 06ac 00000000 		.global	GBUFF_SetNumberScreens
+ 1309              	GBUFF_SetNumberScreens:
+ 1311              	.LM233:
+ 1312              		@ Function supports interworking.
+ 1313              		@ args = 0, pretend = 0, frame = 0
+ 1314              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1315              		@ link register save eliminated.
+ 1317              	.LM234:
+ 1318              		ldr	r3, .L116
+ 362:gbuff.c       **** 
+ 363:gbuff.c       **** void GBUFF_SetAllModif(void)
+ 364:gbuff.c       **** {
+ 1319              	M235-GBUFF_SetNumberScreens
+ 1320              	.LM235:
+ 1321              		@ lr needed for prologue
+ 1323              	.LM236:
+ 1324              		str	r0, [r3, #0]
+ 365:gbuff.c       **** 	RegModZone(0, 0, BUFF_WITH - 1, BUFF_HEIGTH - 1);
+ 1325              	n	68,0,391,.LM237-GBUFF_SetNumberScreens
+ 1326              	.LM237:
+ 1327 06b4 0000A0E3 		bx	lr
+ 1328 06b8 0010A0E1 	.L117:
+ 1329 06bc 7F20A0E3 		.align	2
+ 1330 06c0 3F30A0E3 	.L116:
+ 1331              		.word	NScreens
+ 1333              	.Lscope15:
+ 366:gbuff.c       **** }
+ 1334              	
+ 1337              		.global	AcumCharSize_2
+ 1339              	AcumCharSize_2:
+ 1341              	.LM238:
+ 1342              		@ Function supports interworking.
+ 1343              		@ args = 0, pretend = 0, frame = 4
+ 1344              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1345              		stmfd	sp!, {r4, r5, lr}
+ 367:gbuff.c       **** 
+ 368:gbuff.c       **** void GBUFF_RefDisplay(void)
+ 369:gbuff.c       **** {
+ 370:gbuff.c       **** 	GBUFF_CopyToDisplay(0, 0, BUFF_WITH - 1, BUFF_HEIGTH - 1);
+ 371:gbuff.c       **** }
+ 372:gbuff.c       **** 
+ 373:gbuff.c       **** //******************************************************************************************
+ 374:gbuff.c       **** /* Drawing Header andrea
+ 375:gbuff.c       **** 	Lo que se busca es graficar el header de manera automatica en cada una de las pantallas 
+ 376:gbuff.c       **** 	Para ello hay que construir las coordenadas de manera automatica en funcion de la lon-
+ 377:gbuff.c       **** 	gitud en caracteres del titulo de la pantalla y los pixel que la misma ocupa.
+ 378:gbuff.c       **** 	La idea seria que AppScreens.c cada ves que llama a graficar a una pantalla 
+ 379:gbuff.c       **** 	(ej. "void CH2_Screen(void)" ) dentro de ella se llame a una funcion en la cual se pase:
+ 380:gbuff.c       **** 		*titulo de la pantalla en forma de texto y en el idioma correspondiente
+ 381:gbuff.c       **** 		*el numero de pantalla de la que se trata (0 ... N_Screens-1) 
+ 382:gbuff.c       **** 	y esta funcion realiza la grafica de las lineas del Header calculando automaticamente 
+ 383:gbuff.c       **** 	las coordenadas de graficas. 
+ 384:gbuff.c       **** */
+ 385:gbuff.c       **** //*******************************************************************************************
+ 386:gbuff.c       **** int NScreens; 
+ 387:gbuff.c       **** 
+ 388:gbuff.c       **** void GBUFF_SetNumberScreens(int Num) 
+ 389:gbuff.c       **** {
+ 1347              		r3, .L130
+ 1348              		mov	r2, #0	@ movhi
+ 1349              		strh	r2, [r3, #0]	@ movhi
+ 1350              		ldr	r3, .L130+4
+ 1352              	.LM240:
+ 390:gbuff.c       ****   NScreens = Num;
+ 1353              	p, sp, #4
+ 1355 06c8 04309FE5 	.LM241:
+ 1356              		mov	r4, r0
+ 1357              		b	.L129
+ 1358              	.L120:
+ 1360              	.LM242:
+ 1361 06cc 000083E5 		ldrb	r3, [r4, #1]!	@ zero_extendqisi2
+ 391:gbuff.c       **** }
+ 1362              	[r5, #0]
+ 1363              		add	r1, r1, r3, asl #1
+ 1364 06d0 1EFF2FE1 		bl	memcpy
+ 1366              	.LM243:
+ 1367              		ldrh	r1, [sp, #2]
+ 1368 06d4 00000000 		ldr	r3, .L130+8
+ 1369              		cmp	r1, r3
+ 1371              	.LM244:
+ 1372              		ldr	r0, .L130+4
+ 1374              	.LM245:
+ 1375              		beq	.L128
+ 1377              	.LM246:
+ 1378              		ldr	r2, [r5, #0]
+ 1379              		add	r2, r1, r2
+ 1381              	.LM247:
+ 1382 06d8 30402DE9 		ldrb	r1, [r2, #512]	@ zero_extendqisi2
+ 1383              		ldrh	r3, [r0, #0]
+ 1384              		add	r3, r3, r1
+ 1385 06dc 80309FE5 		strh	r3, [r0, #0]	@ movhi
+ 1387 06e4 B020C3E1 	.LM248:
+ 1388 06e8 78309FE5 		ldr	r3, .L130
+ 1389              		ldrb	r2, [r2, #513]	@ zero_extendqisi2
+ 1390              	.L129:
+ 1391 06ec 04D04DE2 		strh	r2, [r3, #0]	@ movhi
+ 1392              	.L128:
+ 1394 06f0 0040A0E1 	.LM249:
+ 1395 06f4 100000EA 		ldrb	r3, [r4, #0]	@ zero_extendqisi2
+ 1396              		cmp	r3, #0
+ 1398              	.LM250:
+ 1399 06f8 0130F4E5 		ldr	r5, .L130+12
+ 1400 06fc 001095E5 		add	r0, sp, #2
+ 1401 0700 831081E0 		mov	r2, #2
+ 1403              	.LM251:
+ 1404              		bne	.L120
+ 1406 070c 58309FE5 	.LM252:
+ 1407 0710 030051E1 		add	sp, sp, #4
+ 1408              		ldmfd	sp!, {r4, r5, lr}
+ 1409              		bx	lr
+ 1410 0714 4C009FE5 	.L131:
+ 1411              		.align	2
+ 1412              	.L130:
+ 1413 0718 0800000A 		.word	H
+ 1414              		.word	W
+ 1415              		.word	65535
+ 1416 071c 002095E5 		.word	pCurrFont
+ 1422 072c 013083E0 	.Lscope16:
+ 1423 0730 B030C0E1 		.align	2
+ 1426 0734 28309FE5 		.global	AcumCharSize
+ 1428              	AcumCharSize:
+ 1430              	.LM253:
+ 1431              		@ Function supports interworking.
+ 1432              		@ args = 0, pretend = 0, frame = 4
+ 1433 0740 0030D4E5 		@ frame_needed = 0, uses_anonymous_args = 0
+ 1434 0744 000053E3 		stmfd	sp!, {r4, lr}
+ 1436              	.LM254:
+ 1437 0748 20509FE5 		ldr	r4, .L136
+ 1438 074c 02008DE2 		ldr	r1, [r4, #0]
+ 1440              	.LM255:
+ 1441              		sub	sp, sp, #4
+ 1443              	.LM256:
+ 1444              		and	r0, r0, #255
+ 1446 075c 3040BDE8 	.LM257:
+ 1447 0760 1EFF2FE1 		add	r1, r1, r0, asl #1
+ 1448              		mov	r2, #2
+ 1449              		add	r0, sp, #2
+ 1450              		bl	memcpy
+ 1452 0768 00000000 	.LM258:
+ 1453 076c FFFF0000 		ldrh	r1, [sp, #2]
+ 1454 0770 00000000 		ldr	r3, .L136+4
+ 1455              		cmp	r1, r3
+ 1457              	.LM259:
+ 1458              		ldr	r0, .L136+8
+ 1460              	.LM260:
+ 1461              		beq	.L135
+ 1463              	.LM261:
+ 1464              		ldr	r2, [r4, #0]
+ 1465              		add	r2, r1, r2
+ 1467              	.LM262:
+ 1468              		ldrb	r1, [r2, #512]	@ zero_extendqisi2
+ 1469              		ldrh	r3, [r0, #0]
+ 1470              		add	r3, r3, r1
+ 1471              		strh	r3, [r0, #0]	@ movhi
+ 1473              	.LM263:
+ 1474              		ldr	r3, .L136+12
+ 1475 0778 5C409FE5 		ldrb	r2, [r2, #513]	@ zero_extendqisi2
+ 1476 077c 001094E5 		strh	r2, [r3, #0]	@ movhi
+ 1477              	.L135:
+ 1479 0780 04D04DE2 	.LM264:
+ 1480              		add	sp, sp, #4
+ 1481              		ldmfd	sp!, {r4, lr}
+ 1482 0784 FF0000E2 		bx	lr
+ 1483              	.L137:
+ 1484              		.align	2
+ 1485 0788 801081E0 	.L136:
+ 1486 078c 0220A0E3 		.word	pCurrFont
+ 1487 0790 02008DE2 		.word	65535
+ 1488 0794 FEFFFFEB 		.word	tw
+ 1489              		.word	th
+ 1494              	.Lscope17:
+ 1495              		.align	2
+ 1498              		.global	GBUFF_PutChar
+ 1500              	GBUFF_PutChar:
+ 1502 07ac 002094E5 	.LM265:
+ 1503 07b0 022081E0 		@ Function supports interworking.
+ 1504              		@ args = 0, pretend = 0, frame = 4
+ 1505              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1506 07b4 0012D2E5 		stmfd	sp!, {r4, r5, r6, r7, lr}
+ 1508 07bc 013083E0 	.LM266:
+ 1509 07c0 B030C0E1 		ldr	r4, .L146
+ 1510              		ldr	r1, [r4, #0]
+ 1512 07c4 1C309FE5 	.LM267:
+ 1513 07c8 0122D2E5 		sub	sp, sp, #8
+ 1515              	.LM268:
+ 1516              		and	r0, r0, #255
+ 1518 07d0 04D08DE2 	.LM269:
+ 1519 07d4 1040BDE8 		add	r1, r1, r0, asl #1
+ 1520 07d8 1EFF2FE1 		mov	r2, #2
+ 1521              		add	r0, sp, #6
+ 1522              		bl	memcpy
+ 1524 07dc 00000000 	.LM270:
+ 1525 07e0 FFFF0000 		ldrh	r0, [sp, #6]
+ 1526 07e4 00000000 		ldr	r3, .L146+4
+ 1527 07e8 00000000 		cmp	r0, r3
+ 1529              	.LM271:
+ 1530              		ldr	r7, .L146+8
+ 1532              	.LM272:
+ 1533              		mov	r5, #0
+ 1534              		beq	.L141
+ 1536              	.LM273:
+ 1537              		ldr	r2, [r4, #0]
+ 1539              	.LM274:
+ 1540              		ldr	r3, .L146+12
+ 1542              	.LM275:
+ 1543              		add	ip, r0, r2
+ 1545              	.LM276:
+ 1546              		ldrh	r3, [r3, #0]
+ 1547 07f0 B8409FE5 		ldrh	r1, [r7, #0]
+ 1549              	.LM277:
+ 1550              		ldrb	r4, [ip, #512]	@ zero_extendqisi2
+ 1552              	.LM278:
+ 1553              		cmp	r3, r1
+ 1555              	.LM279:
+ 1556              		mvn	r5, #0
+ 1558 0804 0220A0E3 	.LM280:
+ 1559 0808 06008DE2 		add	r3, r1, r4
+ 1560 080c FEFFFFEB 		add	lr, r3, r5
+ 1562              	.LM281:
+ 1563 0810 B600DDE1 		mov	r6, r3
+ 1565 0818 030050E1 	.LM282:
+ 1566              		add	r0, ip, #512
+ 1568 081c 94709FE5 	.LM283:
+ 1569              		bhi	.L142
+ 1570              		ldr	r2, .L146+16
+ 1571 0820 0050A0E3 		ldrh	r2, [r2, #0]
+ 1572 0824 1D00000A 		cmp	lr, r2
+ 1574              	.LM284:
+ 1575 0828 002094E5 		add	r0, r0, #2
+ 1576              		mov	r3, r4
+ 1578 082c 88309FE5 	.LM285:
+ 1579              		ble	.L144
+ 1580              	.L142:
+ 1582              	.LM286:
+ 1583              		strh	r6, [r7, #0]	@ movhi
+ 1584 0834 B030D3E1 		b	.L141
+ 1585 0838 B010D7E1 	.L144:
+ 1587              	.LM287:
+ 1588 083c 0042DCE5 		ldr	r2, .L146+20
+ 1589              		ldrb	ip, [ip, #513]	@ zero_extendqisi2
+ 1590              		ldrh	r2, [r2, #0]
+ 1591 0840 010053E1 		str	ip, [sp, #0]
+ 1592              		bl	GBUFF_PutBmp
+ 1594 0844 0050E0E3 	.LM288:
+ 1595              		ldrh	r3, [r7, #0]
+ 1596              		add	r3, r3, r4
+ 1597 0848 043081E0 		strh	r3, [r7, #0]	@ movhi
+ 1598 084c 05E083E0 		mov	r5, #0
+ 1599              	.L141:
+ 1601 0850 0360A0E1 	.LM289:
+ 1602              		mov	r0, r5
+ 1603              		add	sp, sp, #8
+ 1604 0854 020C8CE2 		ldmfd	sp!, {r4, r5, r6, r7, lr}
+ 1605              		bx	lr
+ 1606              	.L147:
+ 1607 0858 0500008A 		.align	2
+ 1608 085c 5C209FE5 	.L146:
+ 1609 0860 B020D2E1 		.word	pCurrFont
+ 1610 0864 02005EE1 		.word	65535
+ 1611              		.word	x
+ 1612              		.word	minX
+ 1613 0868 020080E2 		.word	maxX
+ 1614 086c 0430A0E1 		.word	y
+ 1621 0874 B060C7E1 	.Lscope18:
+ 1622 0878 080000EA 		.align	2
+ 1627 0880 01C2DCE5 		.global	GBUFF_PutText_xy
+ 1629 0888 00C08DE5 	GBUFF_PutText_xy:
+ 1631              	.LM290:
+ 1632              		@ Function supports interworking.
+ 1633 0890 B030D7E1 		@ args = 0, pretend = 0, frame = 0
+ 1634 0894 043083E0 		@ frame_needed = 0, uses_anonymous_args = 0
+ 1635 0898 B030C7E1 		stmfd	sp!, {r4, r5, lr}
+ 1636 089c 0050A0E3 	.LBB12:
+ 1637              	.LBB13:
+ 1639              	.LM291:
+ 1640 08a0 0500A0E1 		ldr	r3, .L160
+ 1641 08a4 08D08DE2 		strh	r1, [r3, #0]	@ movhi
+ 1643 08ac 1EFF2FE1 	.LM292:
+ 1644              		ldr	r3, .L160+4
+ 1645              	.LBE13:
+ 1646              	.LBE12:
+ 1648 08b4 FFFF0000 	.LM293:
+ 1649 08b8 00000000 		mov	r5, r0
+ 1650 08bc 00000000 	.LBB14:
+ 1651 08c0 00000000 	.LBB15:
+ 1653              	.LM294:
+ 1654              		mov	r4, #0
+ 1655              		strh	r2, [r3, #0]	@ movhi
+ 1656              		b	.L159
+ 1657              	.L150:
+ 1658              	.LBE15:
+ 1659              	.LBE14:
+ 1661              	.LM295:
+ 1662              		bl	GBUFF_PutChar
+ 1663              		tst	r0, #128
+ 1664              		subne	r3, r4, #1
+ 1665              		andne	r4, r3, #255
+ 1666              	.L159:
+ 1668              	.LM296:
+ 1669              		ldrb	r3, [r5], #1	@ zero_extendqisi2
+ 1670              		subs	r0, r3, #0
+ 1671              		bne	.L150
+ 1672              		mov	r0, r4, asl #24
+ 1674              	.LM297:
+ 1675              		mov	r0, r0, asr #24
+ 1676              		ldmfd	sp!, {r4, r5, lr}
+ 1677              		bx	lr
+ 1678 08cc 40309FE5 	.L161:
+ 1679 08d0 B010C3E1 		.align	2
+ 1680              	.L160:
+ 1681              		.word	x
+ 1682 08d4 3C309FE5 		.word	y
+ 1688              	.Lscope19:
+ 1689              		.align	2
+ 1694 08e4 030000EA 		.global	GBUFF_PutWin32Bmp
+ 1696              	GBUFF_PutWin32Bmp:
+ 1698              	.LM298:
+ 1699              		@ Function supports interworking.
+ 1700 08e8 FEFFFFEB 		@ args = 0, pretend = 0, frame = 4
+ 1701 08ec 800010E3 		@ frame_needed = 0, uses_anonymous_args = 0
+ 1702 08f0 01304412 		stmfd	sp!, {r4, r5, r6, r7, r8, lr}
+ 1703 08f4 FF400312 		mov	r5, r2, asl #16
+ 1704              		sub	sp, sp, #4
+ 1706              	.LM299:
+ 1707 08f8 0130D5E4 		mov	r2, #2
+ 1709 0900 F8FFFF1A 	.LM300:
+ 1710 0904 040CA0E1 		mov	r6, r0
+ 1711              		mov	r4, r1, asl #16
+ 1713 0908 400CA0E1 	.LM301:
+ 1714 090c 3040BDE8 		add	r1, r0, #18
+ 1715 0910 1EFF2FE1 		add	r0, sp, r2
+ 1716              		bl	memcpy
+ 1718              	.LM302:
+ 1719 0914 00000000 		add	r1, r6, #22
+ 1720 0918 00000000 		mov	r2, #2
+ 1721              		mov	r0, sp
+ 1722              		bl	memcpy
+ 1724              	.LM303:
+ 1725              		ldrb	ip, [r6, #54]	@ zero_extendqisi2
+ 1727              	.LM304:
+ 1728              		mov	r5, r5, lsr #16
+ 1729              		mov	r4, r4, lsr #16
+ 1731              	.LM305:
+ 1732              		cmp	ip, #0
+ 1734              	.LM306:
+ 1735              		mov	r1, r5
+ 1736              		ldrh	r2, [sp, #0]
+ 1737              		ldrh	r3, [sp, #2]
+ 1738              		mov	r0, r4
+ 1740 091c F0412DE9 	.LM307:
+ 1741 0920 0258A0E1 		moveq	r8, #255
+ 1742 0924 04D04DE2 		movne	r8, #0
+ 1744              	.LM308:
+ 1745 0928 0220A0E3 		bl	GBUFF_IniPutBmp
+ 1747              	.LM309:
+ 1748 092c 0060A0E1 		ldrh	r3, [sp, #2]
+ 1749 0930 0148A0E1 		adds	r1, r3, #7
+ 1750              		addmi	r1, r3, #14
+ 1752 0934 121080E2 	.LM310:
+ 1753 0938 02008DE0 		adds	r2, r3, #31
+ 1754 093c FEFFFFEB 		addmi	r2, r3, #62
+ 1756              	.LM311:
+ 1757 0940 161086E2 		mov	r1, r1, asr #3
+ 1759 0948 0D00A0E1 	.LM312:
+ 1760 094c FEFFFFEB 		mov	r2, r2, lsr #3
+ 1762              	.LM313:
+ 1763 0950 36C0D6E5 		and	r7, r1, #255
+ 1765              	.LM314:
+ 1766 0954 2558A0E1 		and	r5, r2, #252
+ 1768              	.LM315:
+ 1769              		add	r6, r6, #62
+ 1770 095c 00005CE3 		b	.L166
+ 1771              	.L167:
+ 1772              	.LBB16:
+ 1774 0964 B020DDE1 	.LM316:
+ 1775 0968 B230DDE1 		ldrb	r0, [r4, r6]	@ zero_extendqisi2
+ 1776 096c 0400A0E1 		eor	r0, r8, r0
+ 1777              		bl	PutByteBmp
+ 1778              		cmp	r0, #0
+ 1779 0970 FF80A003 		add	r4, r4, #1
+ 1780 0974 0080A013 		beq	.L172
+ 1781              	.L169:
+ 1783 0978 FEFFFFEB 	.LM317:
+ 1784              		cmp	r4, r7
+ 1785              		bne	.L167
+ 1786 097c B230DDE1 	.LBE16:
+ 1788 0984 0E108342 	.LM318:
+ 1789              		ldrh	r3, [sp, #0]
+ 1790              		sub	r3, r3, #1
+ 1791 0988 1F2093E2 		strh	r3, [sp, #0]	@ movhi
+ 1792 098c 3E208342 	.LBB17:
+ 1794              	.LM319:
+ 1795 0990 C111A0E1 		add	r6, r6, r5
+ 1796              	.L166:
+ 1797              	.LBE17:
+ 1799              	.LM320:
+ 1800              		ldrh	r3, [sp, #0]
+ 1801 0998 FF7001E2 		cmp	r3, #0
+ 1802              		movne	r4, #0
+ 1803              		bne	.L169
+ 1804 099c FC5002E2 	.L172:
+ 1806              	.LM321:
+ 1807 09a0 3E6086E2 		add	sp, sp, #4
+ 1808 09a4 0B0000EA 		ldmfd	sp!, {r4, r5, r6, r7, r8, lr}
+ 1809              		bx	lr
+ 1818 09bc 0900000A 	.Lscope20:
+ 1819              		.align	2
+ 1822 09c0 070054E1 		.global	GBUFF_FillScr
+ 1824              	GBUFF_FillScr:
+ 1826              	.LM322:
+ 1827 09c8 B030DDE1 		@ Function supports interworking.
+ 1828 09cc 013043E2 		@ args = 0, pretend = 0, frame = 0
+ 1829 09d0 B030CDE1 		@ frame_needed = 0, uses_anonymous_args = 0
+ 1830              		and	r1, r0, #255
+ 1831              		str	lr, [sp, #-4]!
+ 1833 09d4 056086E0 	.LM323:
+ 1834              		mov	r2, #1024
+ 1835              		ldr	r0, .L175
+ 1836              		bl	memset
+ 1838 09d8 B030DDE1 	.LM324:
+ 1839 09dc 000053E3 		mov	r0, #0
+ 1840 09e0 0040A013 		mov	r1, r0
+ 1841 09e4 F5FFFF1A 		mov	r2, #127
+ 1842              		mov	r3, #63
+ 1844              	.LM325:
+ 1845 09e8 04D08DE2 		ldr	lr, [sp], #4
+ 1847 09f0 1EFF2FE1 	.LM326:
+ 1848              		b	RegModZone
+ 1849              	.L176:
+ 1850              		.align	2
+ 1851              	.L175:
+ 1852              		.word	gbuff
+ 1854              	.Lscope21:
+ 1855              		.align	2
+ 1861              		.global	GBUFF_CopyToDisplay
+ 1863              	GBUFF_CopyToDisplay:
+ 1865              	.LM327:
+ 1866              		@ Function supports interworking.
+ 1867              		@ args = 0, pretend = 0, frame = 0
+ 1868 09f4 FF1000E2 		@ frame_needed = 0, uses_anonymous_args = 0
+ 1869 09f8 04E02DE5 		stmfd	sp!, {r4, lr}
+ 1870              		mov	r0, r0, asl #16
+ 1871              		mov	lr, r1, asl #16
+ 1872 09fc 012BA0E3 		mov	r4, r2, asl #16
+ 1873 0a00 18009FE5 		mov	ip, r3, asl #16
+ 1874 0a04 FEFFFFEB 		sub	sp, sp, #4
+ 1876              	.LM328:
+ 1877 0a08 0000A0E3 		mov	ip, ip, lsr #16
+ 1879 0a10 7F20A0E3 	.LM329:
+ 1880 0a14 3F30A0E3 		mov	r1, r0, lsr #16
+ 1881              		mov	r2, lr, lsr #16
+ 1882              		mov	r3, r4, lsr #16
+ 1883 0a18 04E09DE4 		ldr	r0, .L179
+ 1884              		str	ip, [sp, #0]
+ 1885              		bl	GLCD_CopyFromBuff
+ 1887              	.LM330:
+ 1888              		add	sp, sp, #4
+ 1889              		ldmfd	sp!, {r4, lr}
+ 1890 0a20 00000000 		bx	lr
+ 1891              	.L180:
+ 1892              		.align	2
+ 1893              	.L179:
+ 1894              		.word	gbuff
+ 1896              	.Lscope22:
+ 1897              		.align	2
+ 1899              		.global	GBUFF_RefDisplay
+ 1901              	GBUFF_RefDisplay:
+ 1903              	.LM331:
+ 1904              		@ Function supports interworking.
+ 1905              		@ args = 0, pretend = 0, frame = 0
+ 1906              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1907 0a24 10402DE9 		@ link register save eliminated.
+ 1909 0a2c 01E8A0E1 	.LM332:
+ 1910 0a30 0248A0E1 		mov	r0, #0
+ 1911 0a34 03C8A0E1 		mov	r1, r0
+ 1912 0a38 04D04DE2 		mov	r2, #127
+ 1913              		mov	r3, #63
+ 1915 0a3c 2CC8A0E1 	.LM333:
+ 1916              		@ lr needed for prologue
+ 1918 0a40 2018A0E1 	.LM334:
+ 1920 0a48 2438A0E1 	.LM335:
+ 1921 0a4c 10009FE5 		b	GBUFF_CopyToDisplay
+ 1923 0a54 FEFFFFEB 	.Lscope23:
+ 1924              		.align	2
+ 1926 0a58 04D08DE2 		.global	GBUFF_ActDisplay
+ 1928 0a60 1EFF2FE1 	GBUFF_ActDisplay:
+ 1930              	.LM336:
+ 1931              		@ Function supports interworking.
+ 1932 0a64 00000000 		@ args = 0, pretend = 0, frame = 0
+ 1933              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1935              	.LM337:
+ 1936              		ldr	r3, .L188
+ 1937              		ldrh	ip, [r3, #0]
+ 1938              		ldr	r3, .L188+4
+ 1939              		ldrh	r2, [r3, #0]
+ 1940              		cmp	ip, r2
+ 1942              	.LM338:
+ 1943              		str	lr, [sp, #-4]!
+ 1945              	.LM339:
+ 1946              		bhi	.L184
+ 1947              		ldr	r3, .L188+8
+ 1948 0a68 0000A0E3 		ldrh	r1, [r3, #0]
+ 1949 0a6c 0010A0E1 		ldr	r3, .L188+12
+ 1950 0a70 7F20A0E3 		ldrh	r0, [r3, #0]
+ 1952              	.LM340:
+ 1953              		rsb	r2, ip, r2
+ 1954              		rsb	r3, r1, r0
+ 1955              		add	r2, r2, #1
+ 1956              		add	r3, r3, #1
+ 1957              		mov	r2, r2, asl #16
+ 1958              		mov	r3, r3, asl #16
+ 1960              	.LM341:
+ 1961              		cmp	r1, r0
+ 1963              	.LM342:
+ 1964              		mov	r2, r2, lsr #16
+ 1965              		mov	r0, ip
+ 1966              		mov	r3, r3, lsr #16
+ 1968              	.LM343:
+ 1970              	.LM344:
+ 1971              		blls	GBUFF_CopyToDisplay
+ 1972              	.L184:
+ 1974 0a7c 88309FE5 	.LM345:
+ 1975 0a80 B0C0D3E1 		ldr	r3, .L188+8
+ 1976 0a84 84309FE5 		mov	r2, #63	@ movhi
+ 1977 0a88 B020D3E1 		strh	r2, [r3, #0]	@ movhi
+ 1979              	.LM346:
+ 1980              		ldr	r3, .L188+12
+ 1981 0a90 04E02DE5 		mov	r2, #0	@ movhi
+ 1982              		strh	r2, [r3, #0]	@ movhi
+ 1984 0a94 0E00008A 	.LM347:
+ 1985 0a98 74309FE5 		ldr	r3, .L188
+ 1986 0a9c B010D3E1 		mov	r2, #127	@ movhi
+ 1987 0aa0 70309FE5 		strh	r2, [r3, #0]	@ movhi
+ 1989              	.LM348:
+ 1990              		ldr	r3, .L188+4
+ 1991 0aa8 02206CE0 		mov	r2, #0	@ movhi
+ 1992 0aac 003061E0 		strh	r2, [r3, #0]	@ movhi
+ 1994 0ab4 013083E2 	.LM349:
+ 1995 0ab8 0228A0E1 		ldr	lr, [sp], #4
+ 1996 0abc 0338A0E1 		bx	lr
+ 1997              	.L189:
+ 1998              		.align	2
+ 1999 0ac0 000051E1 	.L188:
+ 2000              		.word	mod_x0
+ 2001              		.word	mod_x1
+ 2002 0ac4 2228A0E1 		.word	mod_y0
+ 2003 0ac8 0C00A0E1 		.word	mod_y1
+ 2005              	.Lscope24:
+ 2006              		.align	2
+ 2008              		.global	GBUFF_ClrScr
+ 2010              	GBUFF_ClrScr:
+ 2012              	.LM350:
+ 2013 0ad4 38309FE5 		@ Function supports interworking.
+ 2014 0ad8 3F20A0E3 		@ args = 0, pretend = 0, frame = 0
+ 2015 0adc B020C3E1 		@ frame_needed = 0, uses_anonymous_args = 0
+ 2016              		str	lr, [sp, #-4]!
+ 2018 0ae0 30309FE5 	.LM351:
+ 2019 0ae4 0020A0E3 		mov	r0, #0
+ 2020 0ae8 B020C3E1 		bl	GBUFF_FillScr
+ 2021              	.LBB20:
+ 2022              	.LBB21:
+ 2024 0af0 7F20A0E3 	.LM352:
+ 2025 0af4 B020C3E1 		ldr	r2, .L192
+ 2027              	.LM353:
+ 2028 0af8 10309FE5 		mov	r3, #0
+ 2030 0b00 B020C3E1 	.LM354:
+ 2031              		strh	r3, [r2, #0]	@ movhi
+ 2033 0b04 04E09DE4 	.LM355:
+ 2034 0b08 1EFF2FE1 		ldr	r2, .L192+4
+ 2035              		strh	r3, [r2, #0]	@ movhi
+ 2036              	.LBE21:
+ 2037              	.LBE20:
+ 2039 0b10 00000000 	.LM356:
+ 2040 0b14 00000000 		ldr	lr, [sp], #4
+ 2041 0b18 00000000 		bx	lr
+ 2042              	.L193:
+ 2043              		.align	2
+ 2044              	.L192:
+ 2045              		.word	y
+ 2046              		.word	x
+ 2048              	.Lscope25:
+ 2049              		.global	__divsi3
+ 2050              		.align	2
+ 2054 0b1c 04E02DE5 		.global	GBUFF_DrawHeader
+ 2056              	GBUFF_DrawHeader:
+ 2058 0b24 FEFFFFEB 	.LM357:
+ 2059              		@ Function supports interworking.
+ 2060              		@ args = 0, pretend = 0, frame = 0
+ 2061              		@ frame_needed = 0, uses_anonymous_args = 0
+ 2062              		stmfd	sp!, {r4, r5, r6, r7, r8, r9, sl, lr}
+ 2064              	.LM358:
+ 2065              		ldr	r3, .L205
+ 2066 0b2c 0030A0E3 		mov	r2, #0	@ movhi
+ 2067              		strh	r2, [r3, #0]	@ movhi
+ 2068              		ldr	r3, .L205+4
+ 2070              	.LM359:
+ 2071              		mov	r9, r0
+ 2072 0b34 0C209FE5 		mov	r6, r1
+ 2074              	.LM360:
+ 2075              		mov	r5, r0
+ 2076              		strh	r2, [r3, #0]	@ movhi
+ 2077              		b	.L195
+ 2078 0b3c 04E09DE4 	.L196:
+ 2080              	.LM361:
+ 2081              		bl	AcumCharSize
+ 2082              	.L195:
+ 2084 0b48 00000000 	.LM362:
+ 2085              		ldrb	r4, [r5], #1	@ zero_extendqisi2
+ 2086              		subs	r0, r4, #0
+ 2087              		bne	.L196
+ 2089              	.LM363:
+ 2090              		ldr	ip, .L205+4
+ 2092              	.LM364:
+ 2093              		ldr	r2, .L205+8
+ 392:gbuff.c       **** 
+ 393:gbuff.c       **** #define HeaderH		8				// heigth of the header
+ 394:gbuff.c       **** #define OffSetX		5				// margen en X
+ 395:gbuff.c       **** #define MargenT		5				// margen del texto para que no salga sobre el tab
+ 396:gbuff.c       **** 
+ 397:gbuff.c       **** uint8_t HeaderW = BUFF_WITH - 1;	// ancho util del LCD
+ 398:gbuff.c       **** 
+ 399:gbuff.c       **** void GBUFF_DrawHeader(char *str, int PosHeader) 
+ 400:gbuff.c       **** {
+ 2095              		r3, r3, #5
+ 2097              	.LM368:
+ 2098              		ldr	r2, .L205+12
+ 2100 0b4c F0472DE9 	.LM369:
+ 401:gbuff.c       **** 	uint8_t c, Xi, Yi, deltax;
+ 402:gbuff.c       **** 	
+ 403:gbuff.c       **** 	char *aux = str;
+ 404:gbuff.c       **** 	tw = th = 0;
+ 2101              	3, r3, asl #16
+ 2102              		mov	r3, r3, lsr #16
+ 2104 0b54 0020A0E3 	.LM370:
+ 2105 0b58 B020C3E1 		ldr	r1, [r2, #0]
+ 2106 0b5c AC319FE5 		rsb	r0, r3, r0
+ 2107              		sub	r1, r1, #1
+ 2109 0b60 0090A0E1 	.LM371:
+ 2110 0b64 0160A0E1 		strh	r3, [ip, #0]	@ movhi
+ 2112              	.LM372:
+ 2113 0b68 0050A0E1 		sub	r0, r0, #10
+ 2114 0b6c B020C3E1 		bl	__divsi3
+ 2115 0b70 000000EA 		and	r7, r0, #255
+ 405:gbuff.c       **** 	while((c = *aux++) != 0)
+ 406:gbuff.c       **** 		AcumCharSize(c);
+ 2117              	 r7, r6
+ 2118              		and	sl, r8, #255
+ 2120              	.LM374:
+ 2121              		add	r1, sl, #10
+ 2122              		mov	r2, r4
+ 2123 0b78 0140D5E4 		mov	r0, r9
+ 2124 0b7c 000054E2 		and	r1, r1, #255
+ 2125 0b80 FBFFFF1A 		bl	GBUFF_PutText_xy
+ 407:gbuff.c       **** 	
+ 408:gbuff.c       **** 	tw += MargenT;	
+ 2126              	r4
+ 2127              		add	r4, r4, #5
+ 2128 0b84 84C19FE5 		b	.L198
+ 409:gbuff.c       **** 	
+ 410:gbuff.c       **** 	deltax = (HeaderW - (2 * OffSetX) - tw) / (NScreens - 1); // with of hide tabs 
+ 2129              	99:
+ 2130              	.LBB30:
+ 2131 0b88 84219FE5 	.LBB31:
+ 2132              	.LBB32:
+ 2134 0b8c B030DCE1 	.LM375:
+ 2135              		ldr	r3, .L205+16
+ 2136              		strh	r4, [r3, #0]	@ movhi
+ 2138              	.LM376:
+ 2139              		ldr	r3, .L205+20
+ 2140 0b94 053083E2 		mov	ip, #8	@ movhi
+ 2141              		strh	ip, [r3, #0]	@ movhi
+ 2142              	.LBE32:
+ 2143 0b98 78219FE5 	.LBE31:
+ 2145              	.LM377:
+ 2146 0b9c 0338A0E1 		bl	GBUFF_LineTo
+ 2148              	.LM378:
+ 2149              		add	r3, r4, r7
+ 2150 0ba4 001092E5 		and	r4, r3, #255
+ 2152 0bac 011041E2 	.LM379:
+ 2153              		add	r0, r4, #2
+ 2154              		mov	r1, #0
+ 2155 0bb0 B030CCE1 		bl	GBUFF_LineTo
+ 2156              	.L198:
+ 2158 0bb4 0A0040E2 	.LM380:
+ 2159 0bb8 FEFFFFEB 		cmp	r6, r5
+ 411:gbuff.c       **** 	
+ 412:gbuff.c       **** 	Xi = OffSetX + (PosHeader * deltax) + MargenT;
+ 2161              	 #0
+ 2163 0bc0 970608E0 	.LM382:
+ 2164 0bc4 FFA008E2 		add	r5, r5, #1
+ 413:gbuff.c       **** 	Yi = 0;
+ 414:gbuff.c       **** 	GBUFF_PutText_xy( str , Xi , Yi ); // title's main screen
+ 2165              	abn	68,0,420,.LM383-GBUFF_DrawHeader
+ 2166              	.LM383:
+ 2167 0bc8 0A108AE2 		bgt	.L199
+ 2168 0bcc 0420A0E1 	.LBE30:
+ 2170 0bd4 FF1001E2 	.LM384:
+ 2171 0bd8 FEFFFFEB 		ldr	r3, .L205+4
+ 2172 0bdc 0450A0E1 		ldrb	r3, [r3, #0]	@ zero_extendqisi2
+ 2173 0be0 054084E2 	.LBB33:
+ 2175              	.LM385:
+ 2176              		add	r2, r6, #1
+ 2177              	.LBE33:
+ 2179              	.LM386:
+ 2180              		add	r3, r3, #5
+ 2181 0be8 2C319FE5 		add	r3, sl, r3
+ 2182 0bec B040C3E1 	.LBB34:
+ 2184              	.LM387:
+ 2185 0bf0 28319FE5 		mov	r2, r2, asl #16
+ 2186 0bf4 08C0A0E3 	.LBE34:
+ 2188              	.LM388:
+ 2189              		and	r4, r3, #255
+ 415:gbuff.c       **** 
+ 416:gbuff.c       **** 	// hide tabs on the left of the main screen 
+ 417:gbuff.c       **** 	Xi = OffSetX;		
+ 418:gbuff.c       **** 	Yi = HeaderH;
+ 419:gbuff.c       **** 	
+ 420:gbuff.c       **** 	for (short i = 0; PosHeader>i; i++)
+ 421:gbuff.c       **** 	{
+ 422:gbuff.c       **** 		GBUFF_Set_xy(Xi , Yi);
+ 423:gbuff.c       **** 		GBUFF_LineTo(Xi + 4 , Yi - HeaderH);  // 4 to left slope 
+ 2190              	.LM389-GBUFF_DrawHeader
+ 2191              	.LM389:
+ 2192 0bfc FEFFFFEB 		mov	r5, r2, lsr #16
+ 424:gbuff.c       **** 		Xi += deltax; 
+ 2193              	.L201
+ 2194              	.L202:
+ 2195 0c00 073084E0 	.LBB36:
+ 2196 0c04 FF4003E2 	.LBB37:
+ 425:gbuff.c       **** 		GBUFF_LineTo(Xi + 2 , Yi - HeaderH);	// 2 without line  
+ 2197              	abn	68,0,58,.LM390-GBUFF_DrawHeader
+ 2198              	.LM390:
+ 2199 0c08 020084E2 		strh	ip, [r3, #0]	@ movhi
+ 2201 0c10 FEFFFFEB 	.LM391:
+ 2202              		mov	r3, #0	@ movhi
+ 2203              		strh	r3, [r2, #0]	@ movhi
+ 2204              	.LBE37:
+ 2205 0c14 050056E1 	.LBE36:
+ 2207              	.LM392:
+ 2208 0c18 040084E2 		bl	GBUFF_LineTo
+ 2210              	.LM393:
+ 2211              		add	r0, r4, #4
+ 2212 0c20 015085E2 		mov	r1, #8
+ 2213              		bl	GBUFF_LineTo
+ 2215 0c24 EFFFFFCA 	.LM394:
+ 2216              		add	r3, r5, #1
+ 426:gbuff.c       **** 	}
+ 427:gbuff.c       **** 	
+ 428:gbuff.c       **** 	// hide tabs on the rigth of the main screen 
+ 429:gbuff.c       **** 	Xi = OffSetX + (PosHeader * deltax) + tw ; 
+ 2217              	
+ 2218              		mov	r5, r3, lsr #16
+ 2219 0c28 E0309FE5 	.L201:
+ 2221              	.LM395:
+ 430:gbuff.c       **** 	
+ 431:gbuff.c       **** 	for (short i = (PosHeader+1); i < NScreens; i++)
+ 2222              		r3, r4, r7
+ 2223              	.LBB38:
+ 2224 0c30 012086E2 	.LBB39:
+ 2226              	.LM396:
+ 2227              		add	ip, r4, #2
+ 2228 0c34 053083E2 	.LBE39:
+ 2229 0c38 03308AE0 	.LBE38:
+ 2231              	.LM397:
+ 2232              		and	r4, r3, #255
+ 2234              	.LM398:
+ 2235              		ldr	r3, .L205+12
+ 2236              		ldr	r2, [r3, #0]
+ 2237 0c40 FF4003E2 		mov	r3, r5, asl #16
+ 2238              		cmp	r2, r3, asr #16
+ 2240              	.LM399:
+ 2241 0c44 2258A0E1 		mov	r0, r4
+ 2242 0c48 090000EA 		mov	r1, #0
+ 2243              		ldr	r3, .L205+16
+ 2244              		ldr	r2, .L205+20
+ 2246              	.LM400:
+ 2247              		bgt	.L202
+ 2248 0c4c B0C0C3E1 	.LBE35:
+ 2249              	.LBB40:
+ 2250              	.LBB41:
+ 2252 0c54 B030C2E1 	.LM401:
+ 2253              		mov	ip, #0	@ movhi
+ 2254              		strh	ip, [r3, #0]	@ movhi
+ 432:gbuff.c       **** 	{
+ 433:gbuff.c       **** 		GBUFF_Set_xy(Xi + 2 , Yi - HeaderH);	// 2 without line
+ 434:gbuff.c       **** 		Xi += deltax; 
+ 435:gbuff.c       **** 		GBUFF_LineTo(Xi , Yi - HeaderH);	
+ 2255              	.LM402-GBUFF_DrawHeader
+ 2256              	.LM402:
+ 2257 0c58 FEFFFFEB 		add	r5, r8, #5
+ 436:gbuff.c       **** 		GBUFF_LineTo(Xi + 4 , Yi);				// 4 to rigth slope  
+ 2258              	B42:
+ 2259              	.LBB43:
+ 2261 0c60 0810A0E3 	.LM403:
+ 2262 0c64 FEFFFFEB 		mov	r3, #8	@ movhi
+ 2263              		strh	r3, [r2, #0]	@ movhi
+ 2264              	.LBE43:
+ 2265 0c68 013085E2 	.LBE42:
+ 2267 0c70 2358A0E1 	.LM404:
+ 2268              		add	r6, r8, #9
+ 2270              	.LM405:
+ 2271 0c74 073084E0 		mov	r0, r5
+ 2273              	.LM406:
+ 2274              		ldr	r4, .L205+4
+ 2276 0c78 02C084E2 	.LM407:
+ 2277              		add	r1, r1, #8
+ 2278              		bl	GBUFF_LineTo
+ 2280              	.LM408:
+ 2281 0c7c FF4003E2 		mov	r0, r6
+ 2282              		mov	r1, #0
+ 2283              		bl	GBUFF_LineTo
+ 2285 0c84 002093E5 	.LM409:
+ 2286 0c88 0538A0E1 		ldrh	r0, [r4, #0]
+ 2287 0c8c 430852E1 		mov	r1, #0
+ 2288              		add	r0, r5, r0
+ 2289              		bl	GBUFF_LineTo
+ 2291 0c94 0010A0E3 	.LM410:
+ 2292 0c98 7C309FE5 		ldrh	r0, [r4, #0]
+ 2293 0c9c 7C209FE5 		mov	r1, #8
+ 2294              		add	r0, r0, r6
+ 2295              		bl	GBUFF_LineTo
+ 2297              	.LM411:
+ 2298              		ldr	r3, .L205+8
+ 2299              		ldrb	r0, [r3, #0]	@ zero_extendqisi2
+ 2300              		mov	r1, #8
+ 2302 0ca4 00C0A0E3 	.LM412:
+ 2303 0ca8 B0C0C3E1 		ldmfd	sp!, {r4, r5, r6, r7, r8, r9, sl, lr}
+ 2305              	.LM413:
+ 437:gbuff.c       **** 	}
+ 438:gbuff.c       **** 	
+ 439:gbuff.c       **** 	// lines of the main screens
+ 440:gbuff.c       **** 	Xi = OffSetX;
+ 441:gbuff.c       **** 	
+ 442:gbuff.c       **** 	GBUFF_Set_xy(Xi - OffSetX , Yi);
+ 443:gbuff.c       **** 	GBUFF_LineTo(Xi + (PosHeader * deltax), Yi);
+ 2306              	h
+ 2307              		.word	tw
+ 2308 0cac 055088E2 		.word	HeaderW
+ 2309              		.word	NScreens
+ 2310              		.word	x
+ 2311              		.word	y
+ 444:gbuff.c       **** 	GBUFF_LineTo(Xi + (PosHeader * deltax) + 4 , Yi - HeaderH);	// 4 to slope left
+ 2317              	,0,0,GBUFF_DrawHeader-GBUFF_DrawHeader
+ 445:gbuff.c       **** 	GBUFF_LineTo(Xi + (PosHeader * deltax) + tw  , Yi - HeaderH); 
+ 2323              	n	224,0,0,.LBE34-GBUFF_DrawHeader
+ 2328 0cc4 081081E2 	.Lscope26:
+ 2329 0cc8 FEFFFFEB 		.align	2
+ 2334 0cd4 FEFFFFEB 		.global	GBUFF_PutText_xy_2
+ 2336              	GBUFF_PutText_xy_2:
+ 2338 0cdc 0010A0E3 	.LM414:
+ 2339 0ce0 000085E0 		@ Function supports interworking.
+ 2340 0ce4 FEFFFFEB 		@ args = 0, pretend = 0, frame = 0
+ 446:gbuff.c       **** 	GBUFF_LineTo(Xi + (PosHeader * deltax) + tw + 4 , Yi); 		// 4 to slope rigth
+ 2341              	0, uses_anonymous_args = 0
+ 2342              		stmfd	sp!, {r4, r5, r6, r7, lr}
+ 2344 0cec 0810A0E3 	.LM415:
+ 2345 0cf0 060080E0 		ldr	r3, .L226
+ 2346 0cf4 FEFFFFEB 		ldrb	r3, [r3, #0]	@ zero_extendqisi2
+ 447:gbuff.c       **** 	GBUFF_LineTo(HeaderW , Yi);
+ 2347              	n	68,0,254,.LM416-GBUFF_PutText_xy_2
+ 2348              	.LM416:
+ 2349 0cf8 14309FE5 		mov	r1, r1, asl #16
+ 2350 0cfc 0000D3E5 		mov	r2, r2, asl #16
+ 448:gbuff.c       **** } 
+ 2352              	7:
+ 2353              		cmp	r3, #0
+ 2355              	.LM418:
+ 2356              		mov	r7, r0
+ 2357 0d08 FEFFFFEA 		mov	r5, r1, lsr #16
+ 2358              		mov	r6, r2, lsr #16
+ 2360              	.LM419:
+ 2361 0d0c 00000000 		beq	.L208
+ 2362 0d10 00000000 	.LBB47:
+ 2364 0d18 00000000 	.LM420:
+ 2365 0d1c 00000000 		ldr	r3, .L226+4
+ 2366 0d20 00000000 		mov	r2, #0	@ movhi
+ 2367              		strh	r2, [r3, #0]	@ movhi
+ 2368              		ldr	r3, .L226+8
+ 2369              		mov	r4, r0
+ 2370              		strh	r2, [r3, #0]	@ movhi
+ 2371              		b	.L210
+ 2372              	.L211:
+ 2374              	.LM421:
+ 2375              		bl	AcumCharSize
+ 2376              	.L210:
+ 2378              	.LM422:
+ 2379              		ldrb	r3, [r4], #1	@ zero_extendqisi2
+ 2380              		subs	r0, r3, #0
+ 2381              		bne	.L211
+ 2383              	.LM423:
+ 2384              		ldr	r3, .L226
+ 2385              		ldrb	r2, [r3, #0]	@ zero_extendqisi2
+ 2386              		tst	r2, #1
+ 2387              		ldrne	r3, .L226+4
+ 2388              		ldrneh	r3, [r3, #0]
+ 2389              		addne	r3, r3, #1
+ 2390              		subne	r3, r6, r3, lsr #1
+ 2391              		bne	.L224
+ 2392              	.L213:
+ 2394              	.LM424:
+ 2395              		tst	r2, #2
+ 2396              		beq	.L215
+ 2397 0d24 F0402DE9 		ldr	r3, .L226+4
+ 2398              		ldrh	r3, [r3, #0]
+ 2399              		rsb	r3, r3, r6
+ 2400 0d28 E4309FE5 	.L224:
+ 2401 0d2c 0030D3E5 		mov	r3, r3, asl #16
+ 2402              		mov	r6, r3, lsr #16
+ 2403              	.L215:
+ 2405 0d34 0228A0E1 	.LM425:
+ 2406              		tst	r2, #16
+ 2407              		ldrne	r3, .L226+8
+ 2408 0d38 000053E3 		ldrneh	r3, [r3, #0]
+ 2409              		addne	r3, r3, #1
+ 2410              		subne	r3, r5, r3, lsr #1
+ 2411 0d3c 0070A0E1 		bne	.L225
+ 2412 0d40 2158A0E1 	.L217:
+ 2414              	.LM426:
+ 2415              		tst	r2, #32
+ 2416 0d48 2600000A 		beq	.L208
+ 2417              		ldr	r3, .L226+8
+ 2418              		ldrh	r3, [r3, #0]
+ 2419              		rsb	r3, r3, r5
+ 2420 0d4c C4309FE5 	.L225:
+ 2421 0d50 0020A0E3 		mov	r3, r3, asl #16
+ 2422 0d54 B020C3E1 		mov	r5, r3, lsr #16
+ 2423 0d58 BC309FE5 	.L208:
+ 2424 0d5c 0040A0E1 	.LBE47:
+ 2425 0d60 B020C3E1 	.LBB48:
+ 2426 0d64 000000EA 	.LBB49:
+ 2428              	.LM427:
+ 2429              		ldr	r3, .L226+12
+ 2430 0d68 FEFFFFEB 		strh	r5, [r3, #0]	@ movhi
+ 2432              	.LM428:
+ 2433              		ldr	r3, .L226+16
+ 2434 0d6c 0130D4E4 		strh	r6, [r3, #0]	@ movhi
+ 2435 0d70 000053E2 		b	.L220
+ 2436 0d74 FBFFFF1A 	.L221:
+ 2437              	.LBE49:
+ 2438              	.LBE48:
+ 2440 0d7c 0020D3E5 	.LM429:
+ 2441 0d80 010012E3 		bl	GBUFF_PutChar
+ 2442 0d84 8C309F15 	.L220:
+ 2444 0d8c 01308312 	.LM430:
+ 2445 0d90 A3304610 		ldrb	r3, [r7], #1	@ zero_extendqisi2
+ 2446 0d94 0400001A 		subs	r0, r3, #0
+ 2447              		bne	.L221
+ 2449              	.LM431:
+ 2450 0d98 020012E3 		ldmfd	sp!, {r4, r5, r6, r7, lr}
+ 2451 0d9c 0400000A 		bx	lr
+ 2452 0da0 70309FE5 	.L227:
+ 2453 0da4 B030D3E1 		.align	2
+ 2454 0da8 063063E0 	.L226:
+ 2455              		.word	textAlign
+ 2456 0dac 0338A0E1 		.word	th
+ 2457 0db0 2368A0E1 		.word	tw
+ 2458              		.word	x
+ 2459              		.word	y
+ 2467              	.Lscope27:
+ 2468              		.global	mod_x0
+ 2469              		.data
+ 2470 0dcc 200012E3 		.align	1
+ 2473 0dd8 B030D3E1 	mod_x0:
+ 2474 0ddc 053063E0 		.short	127
+ 2475              		.global	mod_y0
+ 2476 0de0 0338A0E1 		.align	1
+ 2479              	mod_y0:
+ 2480              		.short	63
+ 2481              		.global	mod_x1
+ 2482              		.bss
+ 2483              		.align	1
+ 2486              	mod_x1:
+ 2487              		.space	2
+ 2488 0df0 2C309FE5 		.global	mod_y1
+ 2489 0df4 B060C3E1 		.align	1
+ 2492              	mod_y1:
+ 2493              		.space	2
+ 2494              		.global	writeMode
+ 2497              	writeMode:
+ 2498              		.space	1
+ 2499              		.global	textAlign
+ 2502 0e08 FBFFFF1A 	textAlign:
+ 2503              		.space	1
+ 2504              		.global	minX
+ 2505 0e0c F040BDE8 		.align	1
+ 2508              	minX:
+ 2509              		.space	2
+ 2510 0e14 00000000 		.global	maxX
+ 2511 0e18 00000000 		.data
+ 2512 0e1c 00000000 		.align	1
+ 2515              	maxX:
+ 2516              		.short	127
+ 2517              		.global	HeaderW
+ 2520              	HeaderW:
+ 2521              		.byte	127
+ 2522              		.comm	gbuff,1024,1
+ 2523              		.comm	buffPtr,4,4
+ 2524              		.comm	shift,1,1
+ 2525              		.comm	rshift,1,1
+ 2526              		.comm	imask,1,1
+ 2527              		.comm	emask,1,1
+ 2528              		.comm	bmpBH,1,1
+ 2529 0000 7F00     		.comm	rem,1,1
+ 2530              		.comm	bmpYi,1,1
+ 2531              		.comm	bmpW,1,1
+ 2532              		.comm	rep,1,1
+ 2533              		.comm	bi,2,2
+ 2534              		.comm	pCurrFont,4,4
+ 2535 0002 3F00     		.comm	x,2,2
+ 2536              		.comm	y,2,2
+ 2537              		.comm	tw,2,2
+ 2538              		.comm	th,2,2
+ 2539              		.comm	W,2,2
+ 2540              		.comm	H,2,2
+ 2541              		.comm	NScreens,4,4
+ 2571 0004 7F00     		.text
+ 2573              	.Letext0:
+ 2574              		.ident	"GCC: (GNU) 4.1.1 (WinARM)"
+ 2575              	...
+DEFINED SYMBOLS
+                            *ABS*:00000000 gbuff.c
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:174    .text:00000000 RegModZone
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:180    .text:00000000 $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:250    .text:0000006c $d
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:2528   .data:00000000 mod_x0
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:2534   .data:00000002 mod_y0
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:2541   .bss:00000000 mod_x1
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:2547   .bss:00000002 mod_y1
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:262    .text:0000007c GBUFF_Set_xy
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:271    .text:0000007c $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:288    .text:00000090 $d
+                            *COM*:00000002 x
+                            *COM*:00000002 y
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:300    .text:00000098 GBUFF_IniPutBmp
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:306    .text:00000098 $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:474    .text:000001c4 $d
+                            *COM*:00000001 rshift
+                            *COM*:00000400 gbuff
+                            *COM*:00000004 buffPtr
+                            *COM*:00000001 imask
+                            *COM*:00000001 shift
+                            *COM*:00000002 bi
+                            *COM*:00000001 emask
+                            *COM*:00000001 bmpBH
+                            *COM*:00000001 bmpYi
+                            *COM*:00000001 rem
+                            *COM*:00000001 bmpW
+                            *COM*:00000001 rep
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:493    .text:000001f4 PutByteBmp
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:499    .text:000001f4 $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:569    .text:00000288 $d
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:576    .text:00000298 $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:692    .text:0000037c $d
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:2552   .bss:00000004 writeMode
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:720    .text:000003b0 GBUFF_PutBmp
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:726    .text:000003b0 $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:762    .text:000003f0 GBUFF_FillRec
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:805    .text:00000434 GBUFF_SetWriteMode
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:827    .text:00000440 $d
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:835    .text:00000444 GBUFF_SetFont
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:844    .text:00000444 $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:857    .text:00000450 $d
+                            *COM*:00000004 pCurrFont
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:865    .text:00000454 GBUFF_SetTextAlign
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:874    .text:00000454 $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:887    .text:00000460 $d
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:2557   .bss:00000005 textAlign
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:896    .text:00000464 GBUFF_SetTextLimits
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:905    .text:00000464 $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:922    .text:00000478 $d
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:2563   .bss:00000006 minX
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:2570   .data:00000004 maxX
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:932    .text:00000480 GBUFF_SetPixel
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:938    .text:00000480 $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:967    .text:000004c0 $d
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:975    .text:000004c4 Abs
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:984    .text:000004c4 $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1000   .text:000004d0 GBUFF_LineTo
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1231   .text:00000648 $d
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1251   .text:00000650 GBUFF_RectTo
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1257   .text:00000650 $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1307   .text:000006ac $d
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1318   .text:000006b4 GBUFF_SetAllModif
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1327   .text:000006b4 $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1346   .text:000006c8 GBUFF_SetNumberScreens
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1368   .text:000006d4 $d
+                            *COM*:00000004 NScreens
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1376   .text:000006d8 AcumCharSize_2
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1382   .text:000006d8 $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1451   .text:00000764 $d
+                            *COM*:00000002 H
+                            *COM*:00000002 W
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1466   .text:00000774 AcumCharSize
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1472   .text:00000774 $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1524   .text:000007dc $d
+                            *COM*:00000002 tw
+                            *COM*:00000002 th
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1538   .text:000007ec GBUFF_PutChar
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1544   .text:000007ec $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1647   .text:000008b0 $d
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1667   .text:000008c8 GBUFF_PutText_xy
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1673   .text:000008c8 $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1719   .text:00000914 $d
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1734   .text:0000091c GBUFF_PutWin32Bmp
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1740   .text:0000091c $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1862   .text:000009f4 GBUFF_FillScr
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1890   .text:00000a20 $d
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1901   .text:00000a24 GBUFF_CopyToDisplay
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1907   .text:00000a24 $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1932   .text:00000a64 $d
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1939   .text:00000a68 GBUFF_RefDisplay
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1948   .text:00000a68 $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:1966   .text:00000a7c GBUFF_ActDisplay
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:2038   .text:00000b0c $d
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:2048   .text:00000b1c GBUFF_ClrScr
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:2054   .text:00000b1c $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:2083   .text:00000b44 $d
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:2094   .text:00000b4c GBUFF_DrawHeader
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:2100   .text:00000b4c $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:2361   .text:00000d0c $d
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:2575   .data:00000006 HeaderW
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:2391   .text:00000d24 GBUFF_PutText_xy_2
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:2397   .text:00000d24 $a
+C:\Users\Owner\AppData\Local\Temp/ccyKbaaa.s:2510   .text:00000e14 $d
+                             .bss:00000000 $d
+
+UNDEFINED SYMBOLS
+memcpy
+memset
+GLCD_CopyFromBuff
+__divsi3

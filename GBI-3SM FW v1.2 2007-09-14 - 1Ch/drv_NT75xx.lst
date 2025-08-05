@@ -1,0 +1,1565 @@
+   1              		.file	"drv_NT75xx.c"
+   3              		.text
+   4              	.Ltext0:
+ 166              		.align	2
+ 168              		.global	ReadByteIo
+ 170              	ReadByteIo:
+   1:drv_NT75xx.c  **** 
+   2:drv_NT75xx.c  **** 
+   3:drv_NT75xx.c  **** #include <inttypes.h>
+   4:drv_NT75xx.c  **** #include <stdlib.h>
+   5:drv_NT75xx.c  **** 
+   6:drv_NT75xx.c  **** #include "AT91SAM7S256.h"
+   7:drv_NT75xx.c  **** #define __inline extern inline
+   8:drv_NT75xx.c  **** #include "lib_AT91SAM7S64.h"
+   9:drv_NT75xx.c  **** 
+  10:drv_NT75xx.c  **** 
+  11:drv_NT75xx.c  **** #include "drv_NT75xx.h"
+  12:drv_NT75xx.c  **** 
+  13:drv_NT75xx.c  **** #define PAGES	(SCREEN_HEIGTH / 8)
+  14:drv_NT75xx.c  **** #define COLUMNS SCREEN_WITH
+  15:drv_NT75xx.c  **** 
+  16:drv_NT75xx.c  **** //***** IO ACCESS
+  17:drv_NT75xx.c  **** #ifdef GLCD_IO
+  18:drv_NT75xx.c  **** #define READ_COMM()		ReadCommIo()
+  19:drv_NT75xx.c  **** #define READ_DATA()		ReadDataIo()
+  20:drv_NT75xx.c  **** #define WRITE_COMM(a)	WriteCommIo(a)
+  21:drv_NT75xx.c  **** #define WRITE_DATA(a)	WriteDataIo(a)
+  22:drv_NT75xx.c  **** #endif
+  23:drv_NT75xx.c  **** 
+  24:drv_NT75xx.c  **** #ifdef GLCD_BUS
+  25:drv_NT75xx.c  **** #define READ_COMM()		(*((volatile uint8_t*)GLCD_COMM_ADD))
+  26:drv_NT75xx.c  **** #define READ_DATA()		(*((volatile uint8_t*)GLCD_DATA_ADD))
+  27:drv_NT75xx.c  **** #define WRITE_COMM(a)	((*((volatile uint8_t*)GLCD_COMM_ADD)) = a)
+  28:drv_NT75xx.c  **** #define WRITE_DATA(a)	((*((volatile uint8_t*)GLCD_DATA_ADD)) = a)
+  29:drv_NT75xx.c  **** #endif
+  30:drv_NT75xx.c  **** 
+  31:drv_NT75xx.c  **** #ifdef GLCD_IO
+  32:drv_NT75xx.c  **** 
+  33:drv_NT75xx.c  **** uint8_t ReadByteIo(void)
+  34:drv_NT75xx.c  **** {
+ 171              	8,0,34,.LM0-ReadByteIo
+ 172              	.LM0:
+ 173              		@ Function supports interworking.
+ 174              		@ args = 0, pretend = 0, frame = 0
+ 175              		@ frame_needed = 0, uses_anonymous_args = 0
+ 176              		@ link register save eliminated.
+ 177              	.LBB38:
+ 178              	.LBB39:
+ 180              	.Ltext1:
+   1:lib_AT91SAM7S64.h **** //* ----------------------------------------------------------------------------
+   2:lib_AT91SAM7S64.h **** //*         ATMEL Microcontroller Software Support  -  ROUSSET  -
+   3:lib_AT91SAM7S64.h **** //* ----------------------------------------------------------------------------
+   4:lib_AT91SAM7S64.h **** //* DISCLAIMER:  THIS SOFTWARE IS PROVIDED BY ATMEL "AS IS" AND ANY EXPRESS OR
+   5:lib_AT91SAM7S64.h **** //* IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+   6:lib_AT91SAM7S64.h **** //* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT ARE
+   7:lib_AT91SAM7S64.h **** //* DISCLAIMED. IN NO EVENT SHALL ATMEL BE LIABLE FOR ANY DIRECT, INDIRECT,
+   8:lib_AT91SAM7S64.h **** //* INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+   9:lib_AT91SAM7S64.h **** //* LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA,
+  10:lib_AT91SAM7S64.h **** //* OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+  11:lib_AT91SAM7S64.h **** //* LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+  12:lib_AT91SAM7S64.h **** //* NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+  13:lib_AT91SAM7S64.h **** //* EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  14:lib_AT91SAM7S64.h **** //* ----------------------------------------------------------------------------
+  15:lib_AT91SAM7S64.h **** //* File Name           : lib_AT91SAM7S64.h
+  16:lib_AT91SAM7S64.h **** //* Object              : AT91SAM7S64 inlined functions
+  17:lib_AT91SAM7S64.h **** //* Generated           : AT91 SW Application Group  03/08/2005 (15:46:05)
+  18:lib_AT91SAM7S64.h **** //*
+  19:lib_AT91SAM7S64.h **** //* CVS Reference       : /lib_dbgu.h/1.1/Fri Jan 31 12:18:40 2003//
+  20:lib_AT91SAM7S64.h **** //* CVS Reference       : /lib_pmc_SAM7S.h/1.1/Tue Feb  1 08:32:10 2005//
+  21:lib_AT91SAM7S64.h **** //* CVS Reference       : /lib_VREG_6085B.h/1.1/Tue Feb  1 16:20:47 2005//
+  22:lib_AT91SAM7S64.h **** //* CVS Reference       : /lib_rstc_6098A.h/1.1/Wed Oct  6 10:39:20 2004//
+  23:lib_AT91SAM7S64.h **** //* CVS Reference       : /lib_ssc.h/1.4/Fri Jan 31 12:19:20 2003//
+  24:lib_AT91SAM7S64.h **** //* CVS Reference       : /lib_wdtc_6080A.h/1.1/Wed Oct  6 10:38:30 2004//
+  25:lib_AT91SAM7S64.h **** //* CVS Reference       : /lib_usart.h/1.5/Thu Nov 21 16:01:54 2002//
+  26:lib_AT91SAM7S64.h **** //* CVS Reference       : /lib_spi2.h/1.1/Mon Aug 25 14:23:52 2003//
+  27:lib_AT91SAM7S64.h **** //* CVS Reference       : /lib_pitc_6079A.h/1.2/Tue Nov  9 14:43:56 2004//
+  28:lib_AT91SAM7S64.h **** //* CVS Reference       : /lib_aic.h/1.3/Fri Jul 12 08:46:12 2002//
+  29:lib_AT91SAM7S64.h **** //* CVS Reference       : /lib_twi.h/1.3/Mon Jul 19 14:27:58 2004//
+  30:lib_AT91SAM7S64.h **** //* CVS Reference       : /lib_adc.h/1.6/Fri Oct 17 09:12:38 2003//
+  31:lib_AT91SAM7S64.h **** //* CVS Reference       : /lib_rttc_6081A.h/1.1/Wed Oct  6 10:39:38 2004//
+  32:lib_AT91SAM7S64.h **** //* CVS Reference       : /lib_udp.h/1.4/Wed Feb 16 08:39:34 2005//
+  33:lib_AT91SAM7S64.h **** //* CVS Reference       : /lib_tc_1753b.h/1.1/Fri Jan 31 12:20:02 2003//
+  34:lib_AT91SAM7S64.h **** //* CVS Reference       : /lib_MC_SAM7S.h/1.1/Thu Mar 25 15:19:14 2004//
+  35:lib_AT91SAM7S64.h **** //* CVS Reference       : /lib_pio.h/1.3/Fri Jan 31 12:18:56 2003//
+  36:lib_AT91SAM7S64.h **** //* CVS Reference       : /lib_PWM_SAM.h/1.3/Thu Jan 22 10:10:50 2004//
+  37:lib_AT91SAM7S64.h **** //* CVS Reference       : /lib_pdc.h/1.2/Tue Jul  2 13:29:40 2002//
+  38:lib_AT91SAM7S64.h **** //* ----------------------------------------------------------------------------
+  39:lib_AT91SAM7S64.h **** 
+  40:lib_AT91SAM7S64.h **** #ifndef lib_AT91SAM7S64_H
+  41:lib_AT91SAM7S64.h **** #define lib_AT91SAM7S64_H
+  42:lib_AT91SAM7S64.h **** 
+  43:lib_AT91SAM7S64.h **** /* *****************************************************************************
+  44:lib_AT91SAM7S64.h ****                 SOFTWARE API FOR AIC
+  45:lib_AT91SAM7S64.h ****    ***************************************************************************** */
+  46:lib_AT91SAM7S64.h **** #define AT91C_AIC_BRANCH_OPCODE ((void (*) ()) 0xE51FFF20) // ldr, pc, [pc, #-&F20]
+  47:lib_AT91SAM7S64.h **** 
+  48:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+  49:lib_AT91SAM7S64.h **** //* \fn    AT91F_AIC_ConfigureIt
+  50:lib_AT91SAM7S64.h **** //* \brief Interrupt Handler Initialization
+  51:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+  52:lib_AT91SAM7S64.h **** __inline unsigned int AT91F_AIC_ConfigureIt (
+  53:lib_AT91SAM7S64.h **** 	AT91PS_AIC pAic,  // \arg pointer to the AIC registers
+  54:lib_AT91SAM7S64.h **** 	unsigned int irq_id,     // \arg interrupt number to initialize
+  55:lib_AT91SAM7S64.h **** 	unsigned int priority,   // \arg priority to give to the interrupt
+  56:lib_AT91SAM7S64.h **** 	unsigned int src_type,   // \arg activation and sense of activation
+  57:lib_AT91SAM7S64.h **** 	void (*newHandler) (void) ) // \arg address of the interrupt handler
+  58:lib_AT91SAM7S64.h **** {
+  59:lib_AT91SAM7S64.h **** 	unsigned int oldHandler;
+  60:lib_AT91SAM7S64.h ****     unsigned int mask ;
+  61:lib_AT91SAM7S64.h **** 
+  62:lib_AT91SAM7S64.h ****     oldHandler = pAic->AIC_SVR[irq_id];
+  63:lib_AT91SAM7S64.h **** 
+  64:lib_AT91SAM7S64.h ****     mask = 0x1 << irq_id ;
+  65:lib_AT91SAM7S64.h ****     //* Disable the interrupt on the interrupt controller
+  66:lib_AT91SAM7S64.h ****     pAic->AIC_IDCR = mask ;
+  67:lib_AT91SAM7S64.h ****     //* Save the interrupt handler routine pointer and the interrupt priority
+  68:lib_AT91SAM7S64.h ****     pAic->AIC_SVR[irq_id] = (unsigned int) newHandler ;
+  69:lib_AT91SAM7S64.h ****     //* Store the Source Mode Register
+  70:lib_AT91SAM7S64.h ****     pAic->AIC_SMR[irq_id] = src_type | priority  ;
+  71:lib_AT91SAM7S64.h ****     //* Clear the interrupt on the interrupt controller
+  72:lib_AT91SAM7S64.h ****     pAic->AIC_ICCR = mask ;
+  73:lib_AT91SAM7S64.h **** 
+  74:lib_AT91SAM7S64.h **** 	return oldHandler;
+  75:lib_AT91SAM7S64.h **** }
+  76:lib_AT91SAM7S64.h **** 
+  77:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+  78:lib_AT91SAM7S64.h **** //* \fn    AT91F_AIC_EnableIt
+  79:lib_AT91SAM7S64.h **** //* \brief Enable corresponding IT number
+  80:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+  81:lib_AT91SAM7S64.h **** __inline void AT91F_AIC_EnableIt (
+  82:lib_AT91SAM7S64.h **** 	AT91PS_AIC pAic,      // \arg pointer to the AIC registers
+  83:lib_AT91SAM7S64.h **** 	unsigned int irq_id ) // \arg interrupt number to initialize
+  84:lib_AT91SAM7S64.h **** {
+  85:lib_AT91SAM7S64.h ****     //* Enable the interrupt on the interrupt controller
+  86:lib_AT91SAM7S64.h ****     pAic->AIC_IECR = 0x1 << irq_id ;
+  87:lib_AT91SAM7S64.h **** }
+  88:lib_AT91SAM7S64.h **** 
+  89:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+  90:lib_AT91SAM7S64.h **** //* \fn    AT91F_AIC_DisableIt
+  91:lib_AT91SAM7S64.h **** //* \brief Disable corresponding IT number
+  92:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+  93:lib_AT91SAM7S64.h **** __inline void AT91F_AIC_DisableIt (
+  94:lib_AT91SAM7S64.h **** 	AT91PS_AIC pAic,      // \arg pointer to the AIC registers
+  95:lib_AT91SAM7S64.h **** 	unsigned int irq_id ) // \arg interrupt number to initialize
+  96:lib_AT91SAM7S64.h **** {
+  97:lib_AT91SAM7S64.h ****     unsigned int mask = 0x1 << irq_id;
+  98:lib_AT91SAM7S64.h ****     //* Disable the interrupt on the interrupt controller
+  99:lib_AT91SAM7S64.h ****     pAic->AIC_IDCR = mask ;
+ 100:lib_AT91SAM7S64.h ****     //* Clear the interrupt on the Interrupt Controller ( if one is pending )
+ 101:lib_AT91SAM7S64.h ****     pAic->AIC_ICCR = mask ;
+ 102:lib_AT91SAM7S64.h **** }
+ 103:lib_AT91SAM7S64.h **** 
+ 104:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 105:lib_AT91SAM7S64.h **** //* \fn    AT91F_AIC_ClearIt
+ 106:lib_AT91SAM7S64.h **** //* \brief Clear corresponding IT number
+ 107:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 108:lib_AT91SAM7S64.h **** __inline void AT91F_AIC_ClearIt (
+ 109:lib_AT91SAM7S64.h **** 	AT91PS_AIC pAic,     // \arg pointer to the AIC registers
+ 110:lib_AT91SAM7S64.h **** 	unsigned int irq_id) // \arg interrupt number to initialize
+ 111:lib_AT91SAM7S64.h **** {
+ 112:lib_AT91SAM7S64.h ****     //* Clear the interrupt on the Interrupt Controller ( if one is pending )
+ 113:lib_AT91SAM7S64.h ****     pAic->AIC_ICCR = (0x1 << irq_id);
+ 114:lib_AT91SAM7S64.h **** }
+ 115:lib_AT91SAM7S64.h **** 
+ 116:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 117:lib_AT91SAM7S64.h **** //* \fn    AT91F_AIC_AcknowledgeIt
+ 118:lib_AT91SAM7S64.h **** //* \brief Acknowledge corresponding IT number
+ 119:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 120:lib_AT91SAM7S64.h **** __inline void AT91F_AIC_AcknowledgeIt (
+ 121:lib_AT91SAM7S64.h **** 	AT91PS_AIC pAic)     // \arg pointer to the AIC registers
+ 122:lib_AT91SAM7S64.h **** {
+ 123:lib_AT91SAM7S64.h ****     pAic->AIC_EOICR = pAic->AIC_EOICR;
+ 124:lib_AT91SAM7S64.h **** }
+ 125:lib_AT91SAM7S64.h **** 
+ 126:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 127:lib_AT91SAM7S64.h **** //* \fn    AT91F_AIC_SetExceptionVector
+ 128:lib_AT91SAM7S64.h **** //* \brief Configure vector handler
+ 129:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 130:lib_AT91SAM7S64.h **** __inline unsigned int  AT91F_AIC_SetExceptionVector (
+ 131:lib_AT91SAM7S64.h **** 	unsigned int *pVector, // \arg pointer to the AIC registers
+ 132:lib_AT91SAM7S64.h **** 	void (*Handler) () )   // \arg Interrupt Handler
+ 133:lib_AT91SAM7S64.h **** {
+ 134:lib_AT91SAM7S64.h **** 	unsigned int oldVector = *pVector;
+ 135:lib_AT91SAM7S64.h **** 
+ 136:lib_AT91SAM7S64.h **** 	if ((unsigned int) Handler == (unsigned int) AT91C_AIC_BRANCH_OPCODE)
+ 137:lib_AT91SAM7S64.h **** 		*pVector = (unsigned int) AT91C_AIC_BRANCH_OPCODE;
+ 138:lib_AT91SAM7S64.h **** 	else
+ 139:lib_AT91SAM7S64.h **** 		*pVector = (((((unsigned int) Handler) - ((unsigned int) pVector) - 0x8) >> 2) & 0x00FFFFFF) | 0x
+ 140:lib_AT91SAM7S64.h **** 
+ 141:lib_AT91SAM7S64.h **** 	return oldVector;
+ 142:lib_AT91SAM7S64.h **** }
+ 143:lib_AT91SAM7S64.h **** 
+ 144:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 145:lib_AT91SAM7S64.h **** //* \fn    AT91F_AIC_Trig
+ 146:lib_AT91SAM7S64.h **** //* \brief Trig an IT
+ 147:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 148:lib_AT91SAM7S64.h **** __inline void  AT91F_AIC_Trig (
+ 149:lib_AT91SAM7S64.h **** 	AT91PS_AIC pAic,     // \arg pointer to the AIC registers
+ 150:lib_AT91SAM7S64.h **** 	unsigned int irq_id) // \arg interrupt number
+ 151:lib_AT91SAM7S64.h **** {
+ 152:lib_AT91SAM7S64.h **** 	pAic->AIC_ISCR = (0x1 << irq_id) ;
+ 153:lib_AT91SAM7S64.h **** }
+ 154:lib_AT91SAM7S64.h **** 
+ 155:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 156:lib_AT91SAM7S64.h **** //* \fn    AT91F_AIC_IsActive
+ 157:lib_AT91SAM7S64.h **** //* \brief Test if an IT is active
+ 158:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 159:lib_AT91SAM7S64.h **** __inline unsigned int  AT91F_AIC_IsActive (
+ 160:lib_AT91SAM7S64.h **** 	AT91PS_AIC pAic,     // \arg pointer to the AIC registers
+ 161:lib_AT91SAM7S64.h **** 	unsigned int irq_id) // \arg Interrupt Number
+ 162:lib_AT91SAM7S64.h **** {
+ 163:lib_AT91SAM7S64.h **** 	return (pAic->AIC_ISR & (0x1 << irq_id));
+ 164:lib_AT91SAM7S64.h **** }
+ 165:lib_AT91SAM7S64.h **** 
+ 166:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 167:lib_AT91SAM7S64.h **** //* \fn    AT91F_AIC_IsPending
+ 168:lib_AT91SAM7S64.h **** //* \brief Test if an IT is pending
+ 169:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 170:lib_AT91SAM7S64.h **** __inline unsigned int  AT91F_AIC_IsPending (
+ 171:lib_AT91SAM7S64.h **** 	AT91PS_AIC pAic,     // \arg pointer to the AIC registers
+ 172:lib_AT91SAM7S64.h **** 	unsigned int irq_id) // \arg Interrupt Number
+ 173:lib_AT91SAM7S64.h **** {
+ 174:lib_AT91SAM7S64.h **** 	return (pAic->AIC_IPR & (0x1 << irq_id));
+ 175:lib_AT91SAM7S64.h **** }
+ 176:lib_AT91SAM7S64.h **** 
+ 177:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 178:lib_AT91SAM7S64.h **** //* \fn    AT91F_AIC_Open
+ 179:lib_AT91SAM7S64.h **** //* \brief Set exception vectors and AIC registers to default values
+ 180:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 181:lib_AT91SAM7S64.h **** __inline void AT91F_AIC_Open(
+ 182:lib_AT91SAM7S64.h **** 	AT91PS_AIC pAic,        // \arg pointer to the AIC registers
+ 183:lib_AT91SAM7S64.h **** 	void (*IrqHandler) (),  // \arg Default IRQ vector exception
+ 184:lib_AT91SAM7S64.h **** 	void (*FiqHandler) (),  // \arg Default FIQ vector exception
+ 185:lib_AT91SAM7S64.h **** 	void (*DefaultHandler)  (), // \arg Default Handler set in ISR
+ 186:lib_AT91SAM7S64.h **** 	void (*SpuriousHandler) (), // \arg Default Spurious Handler
+ 187:lib_AT91SAM7S64.h **** 	unsigned int protectMode)   // \arg Debug Control Register
+ 188:lib_AT91SAM7S64.h **** {
+ 189:lib_AT91SAM7S64.h **** 	int i;
+ 190:lib_AT91SAM7S64.h **** 
+ 191:lib_AT91SAM7S64.h **** 	// Disable all interrupts and set IVR to the default handler
+ 192:lib_AT91SAM7S64.h **** 	for (i = 0; i < 32; ++i) {
+ 193:lib_AT91SAM7S64.h **** 		AT91F_AIC_DisableIt(pAic, i);
+ 194:lib_AT91SAM7S64.h **** 		AT91F_AIC_ConfigureIt(pAic, i, AT91C_AIC_PRIOR_LOWEST, AT91C_AIC_SRCTYPE_INT_LEVEL_SENSITIVE, Def
+ 195:lib_AT91SAM7S64.h **** 	}
+ 196:lib_AT91SAM7S64.h **** 
+ 197:lib_AT91SAM7S64.h **** 	// Set the IRQ exception vector
+ 198:lib_AT91SAM7S64.h **** 	AT91F_AIC_SetExceptionVector((unsigned int *) 0x18, IrqHandler);
+ 199:lib_AT91SAM7S64.h **** 	// Set the Fast Interrupt exception vector
+ 200:lib_AT91SAM7S64.h **** 	AT91F_AIC_SetExceptionVector((unsigned int *) 0x1C, FiqHandler);
+ 201:lib_AT91SAM7S64.h **** 
+ 202:lib_AT91SAM7S64.h **** 	pAic->AIC_SPU = (unsigned int) SpuriousHandler;
+ 203:lib_AT91SAM7S64.h **** 	pAic->AIC_DCR = protectMode;
+ 204:lib_AT91SAM7S64.h **** }
+ 205:lib_AT91SAM7S64.h **** /* *****************************************************************************
+ 206:lib_AT91SAM7S64.h ****                 SOFTWARE API FOR PDC
+ 207:lib_AT91SAM7S64.h ****    ***************************************************************************** */
+ 208:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 209:lib_AT91SAM7S64.h **** //* \fn    AT91F_PDC_SetNextRx
+ 210:lib_AT91SAM7S64.h **** //* \brief Set the next receive transfer descriptor
+ 211:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 212:lib_AT91SAM7S64.h **** __inline void AT91F_PDC_SetNextRx (
+ 213:lib_AT91SAM7S64.h **** 	AT91PS_PDC pPDC,     // \arg pointer to a PDC controller
+ 214:lib_AT91SAM7S64.h **** 	char *address,       // \arg address to the next bloc to be received
+ 215:lib_AT91SAM7S64.h **** 	unsigned int bytes)  // \arg number of bytes to be received
+ 216:lib_AT91SAM7S64.h **** {
+ 217:lib_AT91SAM7S64.h **** 	pPDC->PDC_RNPR = (unsigned int) address;
+ 218:lib_AT91SAM7S64.h **** 	pPDC->PDC_RNCR = bytes;
+ 219:lib_AT91SAM7S64.h **** }
+ 220:lib_AT91SAM7S64.h **** 
+ 221:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 222:lib_AT91SAM7S64.h **** //* \fn    AT91F_PDC_SetNextTx
+ 223:lib_AT91SAM7S64.h **** //* \brief Set the next transmit transfer descriptor
+ 224:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 225:lib_AT91SAM7S64.h **** __inline void AT91F_PDC_SetNextTx (
+ 226:lib_AT91SAM7S64.h **** 	AT91PS_PDC pPDC,       // \arg pointer to a PDC controller
+ 227:lib_AT91SAM7S64.h **** 	char *address,         // \arg address to the next bloc to be transmitted
+ 228:lib_AT91SAM7S64.h **** 	unsigned int bytes)    // \arg number of bytes to be transmitted
+ 229:lib_AT91SAM7S64.h **** {
+ 230:lib_AT91SAM7S64.h **** 	pPDC->PDC_TNPR = (unsigned int) address;
+ 231:lib_AT91SAM7S64.h **** 	pPDC->PDC_TNCR = bytes;
+ 232:lib_AT91SAM7S64.h **** }
+ 233:lib_AT91SAM7S64.h **** 
+ 234:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 235:lib_AT91SAM7S64.h **** //* \fn    AT91F_PDC_SetRx
+ 236:lib_AT91SAM7S64.h **** //* \brief Set the receive transfer descriptor
+ 237:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 238:lib_AT91SAM7S64.h **** __inline void AT91F_PDC_SetRx (
+ 239:lib_AT91SAM7S64.h **** 	AT91PS_PDC pPDC,       // \arg pointer to a PDC controller
+ 240:lib_AT91SAM7S64.h **** 	char *address,         // \arg address to the next bloc to be received
+ 241:lib_AT91SAM7S64.h **** 	unsigned int bytes)    // \arg number of bytes to be received
+ 242:lib_AT91SAM7S64.h **** {
+ 243:lib_AT91SAM7S64.h **** 	pPDC->PDC_RPR = (unsigned int) address;
+ 244:lib_AT91SAM7S64.h **** 	pPDC->PDC_RCR = bytes;
+ 245:lib_AT91SAM7S64.h **** }
+ 246:lib_AT91SAM7S64.h **** 
+ 247:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 248:lib_AT91SAM7S64.h **** //* \fn    AT91F_PDC_SetTx
+ 249:lib_AT91SAM7S64.h **** //* \brief Set the transmit transfer descriptor
+ 250:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 251:lib_AT91SAM7S64.h **** __inline void AT91F_PDC_SetTx (
+ 252:lib_AT91SAM7S64.h **** 	AT91PS_PDC pPDC,       // \arg pointer to a PDC controller
+ 253:lib_AT91SAM7S64.h **** 	char *address,         // \arg address to the next bloc to be transmitted
+ 254:lib_AT91SAM7S64.h **** 	unsigned int bytes)    // \arg number of bytes to be transmitted
+ 255:lib_AT91SAM7S64.h **** {
+ 256:lib_AT91SAM7S64.h **** 	pPDC->PDC_TPR = (unsigned int) address;
+ 257:lib_AT91SAM7S64.h **** 	pPDC->PDC_TCR = bytes;
+ 258:lib_AT91SAM7S64.h **** }
+ 259:lib_AT91SAM7S64.h **** 
+ 260:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 261:lib_AT91SAM7S64.h **** //* \fn    AT91F_PDC_EnableTx
+ 262:lib_AT91SAM7S64.h **** //* \brief Enable transmit
+ 263:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 264:lib_AT91SAM7S64.h **** __inline void AT91F_PDC_EnableTx (
+ 265:lib_AT91SAM7S64.h **** 	AT91PS_PDC pPDC )       // \arg pointer to a PDC controller
+ 266:lib_AT91SAM7S64.h **** {
+ 267:lib_AT91SAM7S64.h **** 	pPDC->PDC_PTCR = AT91C_PDC_TXTEN;
+ 268:lib_AT91SAM7S64.h **** }
+ 269:lib_AT91SAM7S64.h **** 
+ 270:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 271:lib_AT91SAM7S64.h **** //* \fn    AT91F_PDC_EnableRx
+ 272:lib_AT91SAM7S64.h **** //* \brief Enable receive
+ 273:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 274:lib_AT91SAM7S64.h **** __inline void AT91F_PDC_EnableRx (
+ 275:lib_AT91SAM7S64.h **** 	AT91PS_PDC pPDC )       // \arg pointer to a PDC controller
+ 276:lib_AT91SAM7S64.h **** {
+ 277:lib_AT91SAM7S64.h **** 	pPDC->PDC_PTCR = AT91C_PDC_RXTEN;
+ 278:lib_AT91SAM7S64.h **** }
+ 279:lib_AT91SAM7S64.h **** 
+ 280:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 281:lib_AT91SAM7S64.h **** //* \fn    AT91F_PDC_DisableTx
+ 282:lib_AT91SAM7S64.h **** //* \brief Disable transmit
+ 283:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 284:lib_AT91SAM7S64.h **** __inline void AT91F_PDC_DisableTx (
+ 285:lib_AT91SAM7S64.h **** 	AT91PS_PDC pPDC )       // \arg pointer to a PDC controller
+ 286:lib_AT91SAM7S64.h **** {
+ 287:lib_AT91SAM7S64.h **** 	pPDC->PDC_PTCR = AT91C_PDC_TXTDIS;
+ 288:lib_AT91SAM7S64.h **** }
+ 289:lib_AT91SAM7S64.h **** 
+ 290:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 291:lib_AT91SAM7S64.h **** //* \fn    AT91F_PDC_DisableRx
+ 292:lib_AT91SAM7S64.h **** //* \brief Disable receive
+ 293:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 294:lib_AT91SAM7S64.h **** __inline void AT91F_PDC_DisableRx (
+ 295:lib_AT91SAM7S64.h **** 	AT91PS_PDC pPDC )       // \arg pointer to a PDC controller
+ 296:lib_AT91SAM7S64.h **** {
+ 297:lib_AT91SAM7S64.h **** 	pPDC->PDC_PTCR = AT91C_PDC_RXTDIS;
+ 298:lib_AT91SAM7S64.h **** }
+ 299:lib_AT91SAM7S64.h **** 
+ 300:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 301:lib_AT91SAM7S64.h **** //* \fn    AT91F_PDC_IsTxEmpty
+ 302:lib_AT91SAM7S64.h **** //* \brief Test if the current transfer descriptor has been sent
+ 303:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 304:lib_AT91SAM7S64.h **** __inline int AT91F_PDC_IsTxEmpty ( // \return return 1 if transfer is complete
+ 305:lib_AT91SAM7S64.h **** 	AT91PS_PDC pPDC )       // \arg pointer to a PDC controller
+ 306:lib_AT91SAM7S64.h **** {
+ 307:lib_AT91SAM7S64.h **** 	return !(pPDC->PDC_TCR);
+ 308:lib_AT91SAM7S64.h **** }
+ 309:lib_AT91SAM7S64.h **** 
+ 310:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 311:lib_AT91SAM7S64.h **** //* \fn    AT91F_PDC_IsNextTxEmpty
+ 312:lib_AT91SAM7S64.h **** //* \brief Test if the next transfer descriptor has been moved to the current td
+ 313:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 314:lib_AT91SAM7S64.h **** __inline int AT91F_PDC_IsNextTxEmpty ( // \return return 1 if transfer is complete
+ 315:lib_AT91SAM7S64.h **** 	AT91PS_PDC pPDC )       // \arg pointer to a PDC controller
+ 316:lib_AT91SAM7S64.h **** {
+ 317:lib_AT91SAM7S64.h **** 	return !(pPDC->PDC_TNCR);
+ 318:lib_AT91SAM7S64.h **** }
+ 319:lib_AT91SAM7S64.h **** 
+ 320:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 321:lib_AT91SAM7S64.h **** //* \fn    AT91F_PDC_IsRxEmpty
+ 322:lib_AT91SAM7S64.h **** //* \brief Test if the current transfer descriptor has been filled
+ 323:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 324:lib_AT91SAM7S64.h **** __inline int AT91F_PDC_IsRxEmpty ( // \return return 1 if transfer is complete
+ 325:lib_AT91SAM7S64.h **** 	AT91PS_PDC pPDC )       // \arg pointer to a PDC controller
+ 326:lib_AT91SAM7S64.h **** {
+ 327:lib_AT91SAM7S64.h **** 	return !(pPDC->PDC_RCR);
+ 328:lib_AT91SAM7S64.h **** }
+ 329:lib_AT91SAM7S64.h **** 
+ 330:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 331:lib_AT91SAM7S64.h **** //* \fn    AT91F_PDC_IsNextRxEmpty
+ 332:lib_AT91SAM7S64.h **** //* \brief Test if the next transfer descriptor has been moved to the current td
+ 333:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 334:lib_AT91SAM7S64.h **** __inline int AT91F_PDC_IsNextRxEmpty ( // \return return 1 if transfer is complete
+ 335:lib_AT91SAM7S64.h **** 	AT91PS_PDC pPDC )       // \arg pointer to a PDC controller
+ 336:lib_AT91SAM7S64.h **** {
+ 337:lib_AT91SAM7S64.h **** 	return !(pPDC->PDC_RNCR);
+ 338:lib_AT91SAM7S64.h **** }
+ 339:lib_AT91SAM7S64.h **** 
+ 340:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 341:lib_AT91SAM7S64.h **** //* \fn    AT91F_PDC_Open
+ 342:lib_AT91SAM7S64.h **** //* \brief Open PDC: disable TX and RX reset transfer descriptors, re-enable RX and TX
+ 343:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 344:lib_AT91SAM7S64.h **** __inline void AT91F_PDC_Open (
+ 345:lib_AT91SAM7S64.h **** 	AT91PS_PDC pPDC)       // \arg pointer to a PDC controller
+ 346:lib_AT91SAM7S64.h **** {
+ 347:lib_AT91SAM7S64.h ****     //* Disable the RX and TX PDC transfer requests
+ 348:lib_AT91SAM7S64.h **** 	AT91F_PDC_DisableRx(pPDC);
+ 349:lib_AT91SAM7S64.h **** 	AT91F_PDC_DisableTx(pPDC);
+ 350:lib_AT91SAM7S64.h **** 
+ 351:lib_AT91SAM7S64.h **** 	//* Reset all Counter register Next buffer first
+ 352:lib_AT91SAM7S64.h **** 	AT91F_PDC_SetNextTx(pPDC, (char *) 0, 0);
+ 353:lib_AT91SAM7S64.h **** 	AT91F_PDC_SetNextRx(pPDC, (char *) 0, 0);
+ 354:lib_AT91SAM7S64.h **** 	AT91F_PDC_SetTx(pPDC, (char *) 0, 0);
+ 355:lib_AT91SAM7S64.h **** 	AT91F_PDC_SetRx(pPDC, (char *) 0, 0);
+ 356:lib_AT91SAM7S64.h **** 
+ 357:lib_AT91SAM7S64.h ****     //* Enable the RX and TX PDC transfer requests
+ 358:lib_AT91SAM7S64.h **** 	AT91F_PDC_EnableRx(pPDC);
+ 359:lib_AT91SAM7S64.h **** 	AT91F_PDC_EnableTx(pPDC);
+ 360:lib_AT91SAM7S64.h **** }
+ 361:lib_AT91SAM7S64.h **** 
+ 362:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 363:lib_AT91SAM7S64.h **** //* \fn    AT91F_PDC_Close
+ 364:lib_AT91SAM7S64.h **** //* \brief Close PDC: disable TX and RX reset transfer descriptors
+ 365:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 366:lib_AT91SAM7S64.h **** __inline void AT91F_PDC_Close (
+ 367:lib_AT91SAM7S64.h **** 	AT91PS_PDC pPDC)       // \arg pointer to a PDC controller
+ 368:lib_AT91SAM7S64.h **** {
+ 369:lib_AT91SAM7S64.h ****     //* Disable the RX and TX PDC transfer requests
+ 370:lib_AT91SAM7S64.h **** 	AT91F_PDC_DisableRx(pPDC);
+ 371:lib_AT91SAM7S64.h **** 	AT91F_PDC_DisableTx(pPDC);
+ 372:lib_AT91SAM7S64.h **** 
+ 373:lib_AT91SAM7S64.h **** 	//* Reset all Counter register Next buffer first
+ 374:lib_AT91SAM7S64.h **** 	AT91F_PDC_SetNextTx(pPDC, (char *) 0, 0);
+ 375:lib_AT91SAM7S64.h **** 	AT91F_PDC_SetNextRx(pPDC, (char *) 0, 0);
+ 376:lib_AT91SAM7S64.h **** 	AT91F_PDC_SetTx(pPDC, (char *) 0, 0);
+ 377:lib_AT91SAM7S64.h **** 	AT91F_PDC_SetRx(pPDC, (char *) 0, 0);
+ 378:lib_AT91SAM7S64.h **** 
+ 379:lib_AT91SAM7S64.h **** }
+ 380:lib_AT91SAM7S64.h **** 
+ 381:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 382:lib_AT91SAM7S64.h **** //* \fn    AT91F_PDC_SendFrame
+ 383:lib_AT91SAM7S64.h **** //* \brief Close PDC: disable TX and RX reset transfer descriptors
+ 384:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 385:lib_AT91SAM7S64.h **** __inline unsigned int AT91F_PDC_SendFrame(
+ 386:lib_AT91SAM7S64.h **** 	AT91PS_PDC pPDC,
+ 387:lib_AT91SAM7S64.h **** 	char *pBuffer,
+ 388:lib_AT91SAM7S64.h **** 	unsigned int szBuffer,
+ 389:lib_AT91SAM7S64.h **** 	char *pNextBuffer,
+ 390:lib_AT91SAM7S64.h **** 	unsigned int szNextBuffer )
+ 391:lib_AT91SAM7S64.h **** {
+ 392:lib_AT91SAM7S64.h **** 	if (AT91F_PDC_IsTxEmpty(pPDC)) {
+ 393:lib_AT91SAM7S64.h **** 		//* Buffer and next buffer can be initialized
+ 394:lib_AT91SAM7S64.h **** 		AT91F_PDC_SetTx(pPDC, pBuffer, szBuffer);
+ 395:lib_AT91SAM7S64.h **** 		AT91F_PDC_SetNextTx(pPDC, pNextBuffer, szNextBuffer);
+ 396:lib_AT91SAM7S64.h **** 		return 2;
+ 397:lib_AT91SAM7S64.h **** 	}
+ 398:lib_AT91SAM7S64.h **** 	else if (AT91F_PDC_IsNextTxEmpty(pPDC)) {
+ 399:lib_AT91SAM7S64.h **** 		//* Only one buffer can be initialized
+ 400:lib_AT91SAM7S64.h **** 		AT91F_PDC_SetNextTx(pPDC, pBuffer, szBuffer);
+ 401:lib_AT91SAM7S64.h **** 		return 1;
+ 402:lib_AT91SAM7S64.h **** 	}
+ 403:lib_AT91SAM7S64.h **** 	else {
+ 404:lib_AT91SAM7S64.h **** 		//* All buffer are in use...
+ 405:lib_AT91SAM7S64.h **** 		return 0;
+ 406:lib_AT91SAM7S64.h **** 	}
+ 407:lib_AT91SAM7S64.h **** }
+ 408:lib_AT91SAM7S64.h **** 
+ 409:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 410:lib_AT91SAM7S64.h **** //* \fn    AT91F_PDC_ReceiveFrame
+ 411:lib_AT91SAM7S64.h **** //* \brief Close PDC: disable TX and RX reset transfer descriptors
+ 412:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 413:lib_AT91SAM7S64.h **** __inline unsigned int AT91F_PDC_ReceiveFrame (
+ 414:lib_AT91SAM7S64.h **** 	AT91PS_PDC pPDC,
+ 415:lib_AT91SAM7S64.h **** 	char *pBuffer,
+ 416:lib_AT91SAM7S64.h **** 	unsigned int szBuffer,
+ 417:lib_AT91SAM7S64.h **** 	char *pNextBuffer,
+ 418:lib_AT91SAM7S64.h **** 	unsigned int szNextBuffer )
+ 419:lib_AT91SAM7S64.h **** {
+ 420:lib_AT91SAM7S64.h **** 	if (AT91F_PDC_IsRxEmpty(pPDC)) {
+ 421:lib_AT91SAM7S64.h **** 		//* Buffer and next buffer can be initialized
+ 422:lib_AT91SAM7S64.h **** 		AT91F_PDC_SetRx(pPDC, pBuffer, szBuffer);
+ 423:lib_AT91SAM7S64.h **** 		AT91F_PDC_SetNextRx(pPDC, pNextBuffer, szNextBuffer);
+ 424:lib_AT91SAM7S64.h **** 		return 2;
+ 425:lib_AT91SAM7S64.h **** 	}
+ 426:lib_AT91SAM7S64.h **** 	else if (AT91F_PDC_IsNextRxEmpty(pPDC)) {
+ 427:lib_AT91SAM7S64.h **** 		//* Only one buffer can be initialized
+ 428:lib_AT91SAM7S64.h **** 		AT91F_PDC_SetNextRx(pPDC, pBuffer, szBuffer);
+ 429:lib_AT91SAM7S64.h **** 		return 1;
+ 430:lib_AT91SAM7S64.h **** 	}
+ 431:lib_AT91SAM7S64.h **** 	else {
+ 432:lib_AT91SAM7S64.h **** 		//* All buffer are in use...
+ 433:lib_AT91SAM7S64.h **** 		return 0;
+ 434:lib_AT91SAM7S64.h **** 	}
+ 435:lib_AT91SAM7S64.h **** }
+ 436:lib_AT91SAM7S64.h **** /* *****************************************************************************
+ 437:lib_AT91SAM7S64.h ****                 SOFTWARE API FOR DBGU
+ 438:lib_AT91SAM7S64.h ****    ***************************************************************************** */
+ 439:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 440:lib_AT91SAM7S64.h **** //* \fn    AT91F_DBGU_InterruptEnable
+ 441:lib_AT91SAM7S64.h **** //* \brief Enable DBGU Interrupt
+ 442:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 443:lib_AT91SAM7S64.h **** __inline void AT91F_DBGU_InterruptEnable(
+ 444:lib_AT91SAM7S64.h ****         AT91PS_DBGU pDbgu,   // \arg  pointer to a DBGU controller
+ 445:lib_AT91SAM7S64.h ****         unsigned int flag) // \arg  dbgu interrupt to be enabled
+ 446:lib_AT91SAM7S64.h **** {
+ 447:lib_AT91SAM7S64.h ****         pDbgu->DBGU_IER = flag;
+ 448:lib_AT91SAM7S64.h **** }
+ 449:lib_AT91SAM7S64.h **** 
+ 450:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 451:lib_AT91SAM7S64.h **** //* \fn    AT91F_DBGU_InterruptDisable
+ 452:lib_AT91SAM7S64.h **** //* \brief Disable DBGU Interrupt
+ 453:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 454:lib_AT91SAM7S64.h **** __inline void AT91F_DBGU_InterruptDisable(
+ 455:lib_AT91SAM7S64.h ****         AT91PS_DBGU pDbgu,   // \arg  pointer to a DBGU controller
+ 456:lib_AT91SAM7S64.h ****         unsigned int flag) // \arg  dbgu interrupt to be disabled
+ 457:lib_AT91SAM7S64.h **** {
+ 458:lib_AT91SAM7S64.h ****         pDbgu->DBGU_IDR = flag;
+ 459:lib_AT91SAM7S64.h **** }
+ 460:lib_AT91SAM7S64.h **** 
+ 461:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 462:lib_AT91SAM7S64.h **** //* \fn    AT91F_DBGU_GetInterruptMaskStatus
+ 463:lib_AT91SAM7S64.h **** //* \brief Return DBGU Interrupt Mask Status
+ 464:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 465:lib_AT91SAM7S64.h **** __inline unsigned int AT91F_DBGU_GetInterruptMaskStatus( // \return DBGU Interrupt Mask Status
+ 466:lib_AT91SAM7S64.h ****         AT91PS_DBGU pDbgu) // \arg  pointer to a DBGU controller
+ 467:lib_AT91SAM7S64.h **** {
+ 468:lib_AT91SAM7S64.h ****         return pDbgu->DBGU_IMR;
+ 469:lib_AT91SAM7S64.h **** }
+ 470:lib_AT91SAM7S64.h **** 
+ 471:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 472:lib_AT91SAM7S64.h **** //* \fn    AT91F_DBGU_IsInterruptMasked
+ 473:lib_AT91SAM7S64.h **** //* \brief Test if DBGU Interrupt is Masked 
+ 474:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 475:lib_AT91SAM7S64.h **** __inline int AT91F_DBGU_IsInterruptMasked(
+ 476:lib_AT91SAM7S64.h ****         AT91PS_DBGU pDbgu,   // \arg  pointer to a DBGU controller
+ 477:lib_AT91SAM7S64.h ****         unsigned int flag) // \arg  flag to be tested
+ 478:lib_AT91SAM7S64.h **** {
+ 479:lib_AT91SAM7S64.h ****         return (AT91F_DBGU_GetInterruptMaskStatus(pDbgu) & flag);
+ 480:lib_AT91SAM7S64.h **** }
+ 481:lib_AT91SAM7S64.h **** 
+ 482:lib_AT91SAM7S64.h **** /* *****************************************************************************
+ 483:lib_AT91SAM7S64.h ****                 SOFTWARE API FOR PIO
+ 484:lib_AT91SAM7S64.h ****    ***************************************************************************** */
+ 485:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 486:lib_AT91SAM7S64.h **** //* \fn    AT91F_PIO_CfgPeriph
+ 487:lib_AT91SAM7S64.h **** //* \brief Enable pins to be drived by peripheral
+ 488:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 489:lib_AT91SAM7S64.h **** __inline void AT91F_PIO_CfgPeriph(
+ 490:lib_AT91SAM7S64.h **** 	AT91PS_PIO pPio,             // \arg pointer to a PIO controller
+ 491:lib_AT91SAM7S64.h **** 	unsigned int periphAEnable,  // \arg PERIPH A to enable
+ 492:lib_AT91SAM7S64.h **** 	unsigned int periphBEnable)  // \arg PERIPH B to enable
+ 493:lib_AT91SAM7S64.h **** 
+ 494:lib_AT91SAM7S64.h **** {
+ 495:lib_AT91SAM7S64.h **** 	pPio->PIO_ASR = periphAEnable;
+ 496:lib_AT91SAM7S64.h **** 	pPio->PIO_BSR = periphBEnable;
+ 497:lib_AT91SAM7S64.h **** 	pPio->PIO_PDR = (periphAEnable | periphBEnable); // Set in Periph mode
+ 498:lib_AT91SAM7S64.h **** }
+ 499:lib_AT91SAM7S64.h **** 
+ 500:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 501:lib_AT91SAM7S64.h **** //* \fn    AT91F_PIO_CfgOutput
+ 502:lib_AT91SAM7S64.h **** //* \brief Enable PIO in output mode
+ 503:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 504:lib_AT91SAM7S64.h **** __inline void AT91F_PIO_CfgOutput(
+ 505:lib_AT91SAM7S64.h **** 	AT91PS_PIO pPio,             // \arg pointer to a PIO controller
+ 506:lib_AT91SAM7S64.h **** 	unsigned int pioEnable)      // \arg PIO to be enabled
+ 507:lib_AT91SAM7S64.h **** {
+ 508:lib_AT91SAM7S64.h **** 	pPio->PIO_PER = pioEnable; // Set in PIO mode
+ 509:lib_AT91SAM7S64.h **** 	pPio->PIO_OER = pioEnable; // Configure in Output
+ 510:lib_AT91SAM7S64.h **** }
+ 511:lib_AT91SAM7S64.h **** 
+ 512:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 513:lib_AT91SAM7S64.h **** //* \fn    AT91F_PIO_CfgInput
+ 514:lib_AT91SAM7S64.h **** //* \brief Enable PIO in input mode
+ 515:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 516:lib_AT91SAM7S64.h **** __inline void AT91F_PIO_CfgInput(
+ 517:lib_AT91SAM7S64.h **** 	AT91PS_PIO pPio,             // \arg pointer to a PIO controller
+ 518:lib_AT91SAM7S64.h **** 	unsigned int inputEnable)      // \arg PIO to be enabled
+ 519:lib_AT91SAM7S64.h **** {
+ 520:lib_AT91SAM7S64.h **** 	// Disable output
+ 521:lib_AT91SAM7S64.h **** 	pPio->PIO_ODR  = inputEnable;
+ 522:lib_AT91SAM7S64.h **** 	pPio->PIO_PER  = inputEnable;
+ 523:lib_AT91SAM7S64.h **** }
+ 524:lib_AT91SAM7S64.h **** 
+ 525:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 526:lib_AT91SAM7S64.h **** //* \fn    AT91F_PIO_CfgOpendrain
+ 527:lib_AT91SAM7S64.h **** //* \brief Configure PIO in open drain
+ 528:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 529:lib_AT91SAM7S64.h **** __inline void AT91F_PIO_CfgOpendrain(
+ 530:lib_AT91SAM7S64.h **** 	AT91PS_PIO pPio,             // \arg pointer to a PIO controller
+ 531:lib_AT91SAM7S64.h **** 	unsigned int multiDrvEnable) // \arg pio to be configured in open drain
+ 532:lib_AT91SAM7S64.h **** {
+ 533:lib_AT91SAM7S64.h **** 	// Configure the multi-drive option
+ 534:lib_AT91SAM7S64.h **** 	pPio->PIO_MDDR = ~multiDrvEnable;
+ 535:lib_AT91SAM7S64.h **** 	pPio->PIO_MDER = multiDrvEnable;
+ 536:lib_AT91SAM7S64.h **** }
+ 537:lib_AT91SAM7S64.h **** 
+ 538:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 539:lib_AT91SAM7S64.h **** //* \fn    AT91F_PIO_CfgPullup
+ 540:lib_AT91SAM7S64.h **** //* \brief Enable pullup on PIO
+ 541:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 542:lib_AT91SAM7S64.h **** __inline void AT91F_PIO_CfgPullup(
+ 543:lib_AT91SAM7S64.h **** 	AT91PS_PIO pPio,             // \arg pointer to a PIO controller
+ 544:lib_AT91SAM7S64.h **** 	unsigned int pullupEnable)   // \arg enable pullup on PIO
+ 545:lib_AT91SAM7S64.h **** {
+ 546:lib_AT91SAM7S64.h **** 		// Connect or not Pullup
+ 547:lib_AT91SAM7S64.h **** 	pPio->PIO_PPUDR = ~pullupEnable;
+ 548:lib_AT91SAM7S64.h **** 	pPio->PIO_PPUER = pullupEnable;
+ 549:lib_AT91SAM7S64.h **** }
+ 550:lib_AT91SAM7S64.h **** 
+ 551:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 552:lib_AT91SAM7S64.h **** //* \fn    AT91F_PIO_CfgDirectDrive
+ 553:lib_AT91SAM7S64.h **** //* \brief Enable direct drive on PIO
+ 554:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 555:lib_AT91SAM7S64.h **** __inline void AT91F_PIO_CfgDirectDrive(
+ 556:lib_AT91SAM7S64.h **** 	AT91PS_PIO pPio,             // \arg pointer to a PIO controller
+ 557:lib_AT91SAM7S64.h **** 	unsigned int directDrive)    // \arg PIO to be configured with direct drive
+ 558:lib_AT91SAM7S64.h **** 
+ 559:lib_AT91SAM7S64.h **** {
+ 560:lib_AT91SAM7S64.h **** 	// Configure the Direct Drive
+ 561:lib_AT91SAM7S64.h **** 	pPio->PIO_OWDR  = ~directDrive;
+ 562:lib_AT91SAM7S64.h **** 	pPio->PIO_OWER  = directDrive;
+ 563:lib_AT91SAM7S64.h **** }
+ 564:lib_AT91SAM7S64.h **** 
+ 565:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 566:lib_AT91SAM7S64.h **** //* \fn    AT91F_PIO_CfgInputFilter
+ 567:lib_AT91SAM7S64.h **** //* \brief Enable input filter on input PIO
+ 568:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 569:lib_AT91SAM7S64.h **** __inline void AT91F_PIO_CfgInputFilter(
+ 570:lib_AT91SAM7S64.h **** 	AT91PS_PIO pPio,             // \arg pointer to a PIO controller
+ 571:lib_AT91SAM7S64.h **** 	unsigned int inputFilter)    // \arg PIO to be configured with input filter
+ 572:lib_AT91SAM7S64.h **** 
+ 573:lib_AT91SAM7S64.h **** {
+ 574:lib_AT91SAM7S64.h **** 	// Configure the Direct Drive
+ 575:lib_AT91SAM7S64.h **** 	pPio->PIO_IFDR  = ~inputFilter;
+ 576:lib_AT91SAM7S64.h **** 	pPio->PIO_IFER  = inputFilter;
+ 577:lib_AT91SAM7S64.h **** }
+ 578:lib_AT91SAM7S64.h **** 
+ 579:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 580:lib_AT91SAM7S64.h **** //* \fn    AT91F_PIO_GetInput
+ 581:lib_AT91SAM7S64.h **** //* \brief Return PIO input value
+ 582:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 583:lib_AT91SAM7S64.h **** __inline unsigned int AT91F_PIO_GetInput( // \return PIO input
+ 584:lib_AT91SAM7S64.h **** 	AT91PS_PIO pPio) // \arg  pointer to a PIO controller
+ 585:lib_AT91SAM7S64.h **** {
+ 586:lib_AT91SAM7S64.h **** 	return pPio->PIO_PDSR;
+ 587:lib_AT91SAM7S64.h **** }
+ 588:lib_AT91SAM7S64.h **** 
+ 589:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 590:lib_AT91SAM7S64.h **** //* \fn    AT91F_PIO_IsInputSet
+ 591:lib_AT91SAM7S64.h **** //* \brief Test if PIO is input flag is active
+ 592:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 593:lib_AT91SAM7S64.h **** __inline int AT91F_PIO_IsInputSet(
+ 594:lib_AT91SAM7S64.h **** 	AT91PS_PIO pPio,   // \arg  pointer to a PIO controller
+ 595:lib_AT91SAM7S64.h **** 	unsigned int flag) // \arg  flag to be tested
+ 596:lib_AT91SAM7S64.h **** {
+ 597:lib_AT91SAM7S64.h **** 	return (AT91F_PIO_GetInput(pPio) & flag);
+ 598:lib_AT91SAM7S64.h **** }
+ 599:lib_AT91SAM7S64.h **** 
+ 600:lib_AT91SAM7S64.h **** 
+ 601:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 602:lib_AT91SAM7S64.h **** //* \fn    AT91F_PIO_SetOutput
+ 603:lib_AT91SAM7S64.h **** //* \brief Set to 1 output PIO
+ 604:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 605:lib_AT91SAM7S64.h **** __inline void AT91F_PIO_SetOutput(
+ 606:lib_AT91SAM7S64.h **** 	AT91PS_PIO pPio,   // \arg  pointer to a PIO controller
+ 607:lib_AT91SAM7S64.h **** 	unsigned int flag) // \arg  output to be set
+ 608:lib_AT91SAM7S64.h **** {
+ 609:lib_AT91SAM7S64.h **** 	pPio->PIO_SODR = flag;
+ 181              	,0,609,.LM1-ReadByteIo
+ 182              	.LM1:
+ 183 0000 0B3CE0E3 		mvn	r3, #2816
+ 184              	.LBE39:
+ 185              	.LBE38:
+ 186              	.LBB40:
+ 187              	.LBB41:
+ 188 0004 0115A0E3 		mov	r1, #4194304
+ 189              	.LBE41:
+ 190              	.LBE40:
+ 191              	.LBB42:
+ 192              	.LBB43:
+ 194              	.LM2:
+ 195 0008 FF04A0E3 		mov	r0, #-16777216
+ 196              	.LBE43:
+ 197              	.LBE42:
+ 198              	.LBB44:
+ 199              	.LBB45:
+ 610:lib_AT91SAM7S64.h **** }
+ 611:lib_AT91SAM7S64.h **** 
+ 612:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 613:lib_AT91SAM7S64.h **** //* \fn    AT91F_PIO_ClearOutput
+ 614:lib_AT91SAM7S64.h **** //* \brief Set to 0 output PIO
+ 615:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 616:lib_AT91SAM7S64.h **** __inline void AT91F_PIO_ClearOutput(
+ 617:lib_AT91SAM7S64.h **** 	AT91PS_PIO pPio,   // \arg  pointer to a PIO controller
+ 618:lib_AT91SAM7S64.h **** 	unsigned int flag) // \arg  output to be cleared
+ 619:lib_AT91SAM7S64.h **** {
+ 620:lib_AT91SAM7S64.h **** 	pPio->PIO_CODR = flag;
+ 200              	M3-ReadByteIo
+ 201              	.LM3:
+ 202 000c 02CCA0E3 		mov	ip, #512
+ 203              	.LBE45:
+ 204              	.LBE44:
+ 205              	.LBB46:
+ 206              	.LBB47:
+ 208              	.LM4:
+ 209 0010 0226A0E3 		mov	r2, #2097152
+ 210 0014 CF2003E5 		str	r2, [r3, #-207]
+ 211              	.LBE47:
+ 212              	.LBE46:
+ 213              	.LBB48:
+ 214              	.LBB49:
+ 216              	.LM5:
+ 217 0018 EB0003E5 		str	r0, [r3, #-235]
+ 219              	.LM6:
+ 220 001c FF0003E5 		str	r0, [r3, #-255]
+ 221              	.LBE49:
+ 222              	.LBE48:
+ 223              	.LBB50:
+ 224              	.LBB51:
+ 226              	.LM7:
+ 227 0020 CBC003E5 		str	ip, [r3, #-203]
+ 228              	.LBE51:
+ 229              	.LBE50:
+ 230              	.LBB52:
+ 231              	.LBB53:
+ 233              	.LM8:
+ 234 0024 CF1003E5 		str	r1, [r3, #-207]
+ 235              	.LBE53:
+ 236              	.LBE52:
+ 237              	.LBB54:
+ 238              	.LBB55:
+ 239 0028 CF1003E5 		str	r1, [r3, #-207]
+ 240              	.LBE55:
+ 241              	.LBE54:
+ 242              	.LBB56:
+ 243              	.LBB57:
+ 245              	.LM9:
+ 246 002c C30013E5 		ldr	r0, [r3, #-195]
+ 247              	.LBE57:
+ 248              	.LBE56:
+ 250              	.Ltext2:
+  35:drv_NT75xx.c  **** 	uint8_t val;
+  36:drv_NT75xx.c  **** 	
+  37:drv_NT75xx.c  **** 	AT91F_PIO_SetOutput( AT91C_BASE_PIOA, DIS_RW) ;
+  38:drv_NT75xx.c  **** 	AT91F_PIO_CfgInput( AT91C_BASE_PIOA, DIS_BUS_MASK ) ;
+  39:drv_NT75xx.c  **** 	AT91F_PIO_ClearOutput( AT91C_BASE_PIOA, DIS_CS) ;
+  40:drv_NT75xx.c  **** 	AT91F_PIO_SetOutput( AT91C_BASE_PIOA, DIS_E ) ;
+  41:drv_NT75xx.c  **** 	AT91F_PIO_SetOutput( AT91C_BASE_PIOA, DIS_E ) ;//dummy for delay
+  42:drv_NT75xx.c  **** 	val = (AT91F_PIO_GetInput( AT91C_BASE_PIOA ) >> DIS_BUS_SH) & 0x000000FF;
+  43:drv_NT75xx.c  **** 	AT91F_PIO_ClearOutput( AT91C_BASE_PIOA, DIS_E) ;
+  44:drv_NT75xx.c  **** 	AT91F_PIO_SetOutput( AT91C_BASE_PIOA, DIS_CS ) ;
+  45:drv_NT75xx.c  **** 	return val;
+  46:drv_NT75xx.c  **** }
+ 251              	, lsr #24
+ 252              	.LBB58:
+ 253 0030 200CA0E1 	.LBB59:
+ 255              	.Ltext3:
+ 257              	.LM11:
+ 258              		str	r1, [r3, #-203]
+ 259              	.LBE59:
+ 260 0034 CB1003E5 	.LBE58:
+ 262              	.Ltext4:
+ 264              	.LM12:
+ 265              		@ lr needed for prologue
+ 266              	.LBB60:
+ 267              	.LBB61:
+ 269              	.Ltext5:
+ 271              	.LM13:
+ 272              		str	ip, [r3, #-207]
+ 273              	.LBE61:
+ 274 0038 CFC003E5 	.LBE60:
+ 276              	.Ltext6:
+ 278              	.LM14:
+ 279              		bx	lr
+ 281 003c 1EFF2FE1 	.Lscope0:
+ 282              		.align	2
+ 284              		.global	ReadCommIo
+ 286              	ReadCommIo:
+ 288              	.LM15:
+  47:drv_NT75xx.c  **** 
+  48:drv_NT75xx.c  **** uint8_t ReadCommIo(void)
+  49:drv_NT75xx.c  **** {
+ 289              	args = 0, pretend = 0, frame = 0
+ 290              		@ frame_needed = 0, uses_anonymous_args = 0
+ 291              	.LBB62:
+ 292              	.LBB63:
+ 294              	.Ltext7:
+ 296              	.LM16:
+ 297              		mov	r2, #8388608
+ 298              		mvn	r3, #2816
+ 299              	.LBE63:
+ 300 0040 0225A0E3 	.LBE62:
+ 302              	.Ltext8:
+ 304              	.LM17:
+ 305              		str	lr, [sp, #-4]!
+ 306              	.LBB64:
+ 307              	.LBB65:
+ 309              	.Ltext9:
+ 311              	.LM18:
+ 312              		str	r2, [r3, #-203]
+ 313              	.LBE65:
+ 314              	.LBE64:
+ 316              	.Ltext10:
+ 318              	.LM19:
+ 319              		bl	ReadByteIo
+  50:drv_NT75xx.c  **** 
+  51:drv_NT75xx.c  **** 	AT91F_PIO_ClearOutput( AT91C_BASE_PIOA, DIS_A0) ;
+ 320              	o
+ 321              	.LM20:
+ 322 0050 FEFFFFEB 		ldr	lr, [sp], #4
+  52:drv_NT75xx.c  **** 
+ 323              		lr
+ 325 0054 04E09DE4 	.Lscope1:
+ 326 0058 1EFF2FE1 		.align	2
+ 329              		.global	WriteByteIo
+ 331              	WriteByteIo:
+ 333              	.LM21:
+ 334              		@ Function supports interworking.
+  53:drv_NT75xx.c  **** 
+  54:drv_NT75xx.c  **** 	return ReadByteIo();
+  55:drv_NT75xx.c  **** }
+  56:drv_NT75xx.c  **** 
+  57:drv_NT75xx.c  **** uint8_t ReadDataIo(void)
+  58:drv_NT75xx.c  **** {
+  59:drv_NT75xx.c  **** 	AT91F_PIO_SetOutput( AT91C_BASE_PIOA, DIS_A0) ;
+  60:drv_NT75xx.c  **** 	return ReadByteIo();
+  61:drv_NT75xx.c  **** }
+ 335              	 pretend = 0, frame = 0
+ 336              		@ frame_needed = 0, uses_anonymous_args = 0
+ 337              		str	lr, [sp, #-4]!
+ 338              	.LBB66:
+ 339              	.LBB67:
+ 341              	.Ltext11:
+ 343              	.LM22:
+ 344              		mvn	r3, #2816
+ 345              	.LBE67:
+ 346              	.LBE66:
+ 347 0060 0B3CE0E3 	.LBB68:
+ 348              	.LBB69:
+ 350              	.LM23:
+ 351              		mov	r1, #-16777216
+ 352              	.LBE69:
+ 353              	.LBE68:
+ 354 0064 FF14A0E3 	.LBB70:
+ 355              	.LBB71:
+ 357              	.LM24:
+ 358              		mov	lr, #512
+ 359              	.LBE71:
+ 360              	.LBE70:
+ 361 0068 02ECA0E3 	.LBB72:
+ 362              	.LBB73:
+ 364              	.LM25:
+ 365              		mov	ip, #4194304
+ 366              	.LBE73:
+ 367              	.LBE72:
+ 369              	.Ltext12:
+ 371              	.LM26:
+ 372              		mov	r0, r0, asl #24
+  62:drv_NT75xx.c  **** 
+  63:drv_NT75xx.c  **** 
+  64:drv_NT75xx.c  **** void WriteByteIo(uint8_t val)
+ 373              	64.h",132,0,0,.Ltext13
+ 374              	.Ltext13:
+ 376              	.LM27:
+ 377              		mov	r2, #2097152
+ 378              		str	r2, [r3, #-203]
+ 379              	.LBE75:
+ 380              	.LBE74:
+ 381              	.LBB76:
+ 382 0074 0226A0E3 	.LBB77:
+ 384              	.LM28:
+ 385              		str	r1, [r3, #-255]
+ 387              	.LM29:
+ 388              		str	r1, [r3, #-239]
+ 389              	.LBE77:
+ 390 007c FF1003E5 	.LBE76:
+ 391              	.LBB78:
+ 392              	.LBB79:
+ 394              	.LM30:
+ 395              		str	r0, [r3, #-199]
+ 396              	.LBE79:
+ 397              	.LBE78:
+ 621:lib_AT91SAM7S64.h **** }
+ 622:lib_AT91SAM7S64.h **** 
+ 623:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 624:lib_AT91SAM7S64.h **** //* \fn    AT91F_PIO_ForceOutput
+ 625:lib_AT91SAM7S64.h **** //* \brief Force output when Direct drive option is enabled
+ 626:lib_AT91SAM7S64.h **** //*----------------------------------------------------------------------------
+ 627:lib_AT91SAM7S64.h **** __inline void AT91F_PIO_ForceOutput(
+ 628:lib_AT91SAM7S64.h **** 	AT91PS_PIO pPio,   // \arg  pointer to a PIO controller
+ 629:lib_AT91SAM7S64.h **** 	unsigned int flag) // \arg  output to be forced
+ 630:lib_AT91SAM7S64.h **** {
+ 631:lib_AT91SAM7S64.h **** 	pPio->PIO_ODSR = flag;
+ 398              	8,0,620,.LM31-WriteByteIo
+ 399              	.LM31:
+ 400 0084 C70003E5 		str	lr, [r3, #-203]
+ 401              	.LBE81:
+ 402              	.LBE80:
+ 403              	.LBB82:
+ 404              	.LBB83:
+ 406              	.LM32:
+ 407 0088 CBE003E5 		str	ip, [r3, #-207]
+ 408              	.LBE83:
+ 409              	.LBE82:
+ 410              	.LBB84:
+ 411              	.LBB85:
+ 413              	.LM33:
+ 414 008c CFC003E5 		str	ip, [r3, #-203]
+ 415              	.LBE85:
+ 416              	.LBE84:
+ 417              	.LBB86:
+ 418              	.LBB87:
+ 420              	.LM34:
+ 421 0090 CBC003E5 		str	lr, [r3, #-207]
+ 422              	.LBE87:
+ 423              	.LBE86:
+ 425              	.Ltext14:
+ 427              	.LM35:
+ 428 0094 CFE003E5 		ldr	lr, [sp], #4
+ 429              		bx	lr
+  65:drv_NT75xx.c  **** 
+  66:drv_NT75xx.c  **** {
+  67:drv_NT75xx.c  **** 	AT91F_PIO_ClearOutput( AT91C_BASE_PIOA, DIS_RW) ;
+  68:drv_NT75xx.c  **** 	AT91F_PIO_CfgOutput( AT91C_BASE_PIOA, DIS_BUS_MASK ) ;
+  69:drv_NT75xx.c  **** 	AT91F_PIO_ForceOutput( AT91C_BASE_PIOA, val << DIS_BUS_SH);
+ 433              	.Lscope2:
+ 434              		.align	2
+ 437              		.global	WriteCommIo
+ 439              	WriteCommIo:
+ 441              	.LM36:
+ 442              		@ Function supports interworking.
+ 443              		@ args = 0, pretend = 0, frame = 0
+ 444              		@ frame_needed = 0, uses_anonymous_args = 0
+ 445              		@ link register save eliminated.
+ 446              	.LBB88:
+ 447              	.LBB89:
+  70:drv_NT75xx.c  **** 
+  71:drv_NT75xx.c  **** 	AT91F_PIO_ClearOutput( AT91C_BASE_PIOA, DIS_CS) ;
+  72:drv_NT75xx.c  **** 	AT91F_PIO_SetOutput( AT91C_BASE_PIOA, DIS_E ) ;
+ 448              	91SAM7S64.h",132,0,0,.Ltext15
+ 449              	.Ltext15:
+ 451              	.LM37:
+ 452              		mov	r2, #8388608
+ 453              		mvn	r3, #2816
+ 454              	.LBE89:
+ 455              	.LBE88:
+ 457              	.Ltext16:
+ 459              	.LM38:
+ 460 00a0 0225A0E3 		and	r0, r0, #255
+ 461 00a4 0B3CE0E3 		@ lr needed for prologue
+ 462              	.LBB90:
+ 463              	.LBB91:
+ 465              	.Ltext17:
+ 467              	.LM39:
+ 468 00a8 FF0000E2 		str	r2, [r3, #-203]
+ 469              	.LBE91:
+ 470              	.LBE90:
+ 472              	.Ltext18:
+ 474              	.LM40:
+ 476 00ac CB2003E5 	.LM41:
+ 477              		b	WriteByteIo
+ 479              	.Lscope3:
+ 480              		.align	2
+  73:drv_NT75xx.c  **** 
+  74:drv_NT75xx.c  **** 	AT91F_PIO_ClearOutput( AT91C_BASE_PIOA, DIS_E) ;
+  75:drv_NT75xx.c  **** 	AT91F_PIO_SetOutput( AT91C_BASE_PIOA, DIS_CS ) ;	
+ 481              	0,0,WriteDataIo
+ 483              		.global	WriteDataIo
+ 485 00b0 FEFFFFEA 	WriteDataIo:
+ 487              	.LM42:
+ 488              		@ Function supports interworking.
+ 489              		@ args = 0, pretend = 0, frame = 0
+ 490              		@ frame_needed = 0, uses_anonymous_args = 0
+ 491              		@ link register save eliminated.
+ 492              	.LBB92:
+ 493              	.LBB93:
+  76:drv_NT75xx.c  **** 
+  77:drv_NT75xx.c  **** }
+  78:drv_NT75xx.c  **** 
+ 494              	AT91SAM7S64.h",132,0,0,.Ltext19
+ 495              	.Ltext19:
+ 497              	.LM43:
+ 498              		mov	r2, #8388608
+ 499              		mvn	r3, #2816
+ 500              	.LBE93:
+ 501              	.LBE92:
+ 503              	.Ltext20:
+ 505              	.LM44:
+ 506 00b4 0225A0E3 		and	r0, r0, #255
+ 507 00b8 0B3CE0E3 		@ lr needed for prologue
+ 508              	.LBB94:
+ 509              	.LBB95:
+ 511              	.Ltext21:
+ 513              	.LM45:
+ 514 00bc FF0000E2 		str	r2, [r3, #-207]
+ 515              	.LBE95:
+ 516              	.LBE94:
+ 518              	.Ltext22:
+ 520              	.LM46:
+ 522 00c0 CF2003E5 	.LM47:
+ 523              		b	WriteByteIo
+ 525              	.Lscope4:
+ 526              		.align	2
+  79:drv_NT75xx.c  **** 
+  80:drv_NT75xx.c  **** void WriteCommIo(uint8_t val)
+  81:drv_NT75xx.c  **** {
+ 527              	15)",36,0,0,GLCD_SetOrientation
+ 529              		.global	GLCD_SetOrientation
+ 531 00c4 FEFFFFEA 	GLCD_SetOrientation:
+ 533              	.LM48:
+ 534              		@ Function supports interworking.
+ 535              		@ args = 0, pretend = 0, frame = 0
+ 536              		@ frame_needed = 0, uses_anonymous_args = 0
+ 537              		mov	r3, r0
+ 538              		stmfd	sp!, {r4, r5, lr}
+  82:drv_NT75xx.c  **** 
+  83:drv_NT75xx.c  **** 	AT91F_PIO_ClearOutput( AT91C_BASE_PIOA, DIS_A0) ;
+  84:drv_NT75xx.c  **** 	WriteByteIo(val);
+  85:drv_NT75xx.c  **** }
+  86:drv_NT75xx.c  **** 
+  87:drv_NT75xx.c  **** void WriteDataIo(uint8_t val)
+  88:drv_NT75xx.c  **** {
+  89:drv_NT75xx.c  **** 	AT91F_PIO_SetOutput( AT91C_BASE_PIOA, DIS_A0) ;
+  90:drv_NT75xx.c  **** 	WriteByteIo(val);
+  91:drv_NT75xx.c  **** }
+  92:drv_NT75xx.c  **** #endif
+  93:drv_NT75xx.c  **** 
+  94:drv_NT75xx.c  **** //------------------------------------------------------------------------
+  95:drv_NT75xx.c  **** // Commands
+  96:drv_NT75xx.c  **** #define LCD_BIAS_SET 	0xA2
+  97:drv_NT75xx.c  **** #define RES_RATIO_SET	0x20
+  98:drv_NT75xx.c  **** #define ELVO_MODE_SET	0x81
+  99:drv_NT75xx.c  **** #define ELVO_REG_SET	0x00
+ 100:drv_NT75xx.c  **** #define POW_CTRL_SET	0x28
+ 101:drv_NT75xx.c  **** #define POW_ON_OFF		0xAE
+ 102:drv_NT75xx.c  **** #define FULL_ON_OFF		0xA4
+ 103:drv_NT75xx.c  **** #define SET_START_LINE	0x40
+ 104:drv_NT75xx.c  **** #define SET_PAGE_ADD	0xB0
+ 105:drv_NT75xx.c  **** #define SET_COL_ADD_H	0x10
+ 106:drv_NT75xx.c  **** #define SET_COL_ADD_L	0x00
+ 107:drv_NT75xx.c  **** #define SET_ADC_SELECT	0xA0
+ 108:drv_NT75xx.c  **** #define SET_NORM_REV	0xA6
+ 109:drv_NT75xx.c  **** #define READ_MOD_WRITE	0xE0
+ 110:drv_NT75xx.c  **** #define END_RMW			0xEE
+ 111:drv_NT75xx.c  **** #define RESET_FUNCTIONS	0xE2
+ 112:drv_NT75xx.c  **** #define SET_COM_SCAN	0xC0
+ 113:drv_NT75xx.c  **** 
+ 114:drv_NT75xx.c  **** //Bit def
+ 115:drv_NT75xx.c  **** //Status Byte
+ 116:drv_NT75xx.c  **** #define STATUS_BUSY		0x80
+ 117:drv_NT75xx.c  **** #define STATUS_ADC		0x40
+ 118:drv_NT75xx.c  **** #define STATUS_ON_OFF	0x20
+ 119:drv_NT75xx.c  **** #define STATUS_RESET	0x10
+ 120:drv_NT75xx.c  **** 
+ 121:drv_NT75xx.c  **** //SET_ADC_SELECT options
+ 122:drv_NT75xx.c  **** #define ADC_NORMAL	0x00
+ 123:drv_NT75xx.c  **** #define ADC_REVERSE	0x01
+ 124:drv_NT75xx.c  **** //SET_COM_SCAN optiond
+ 125:drv_NT75xx.c  **** #define COM_NORMAL	0x00
+ 540              	r4, r3, #255
+ 542              	.LM50:
+ 543              		mov	r0, #160
+ 544              		ldr	r5, .L16
+ 546 00cc 30402DE9 	.LM51:
+ 126:drv_NT75xx.c  **** #define COM_REVERSE	0x0F
+ 547              	12
+ 549 00d0 FF4013E2 	.LM52:
+ 127:drv_NT75xx.c  **** 
+ 550              		WriteCommIo
+ 552 00d4 A000A0E3 	.LM53:
+ 553 00d8 34509FE5 		mov	r0, #207
+ 554              		bl	WriteCommIo
+ 556 00dc 0400001A 	.LM54:
+ 557              		strb	r4, [r5, #0]
+ 558              		b	.L15
+ 559 00e0 FEFFFFEB 	.L12:
+ 128:drv_NT75xx.c  **** 
+ 560              	,0,131,.LM55-GLCD_SetOrientation
+ 561              	.LM55:
+ 562 00e4 CF00A0E3 		mov	r0, #161
+ 563 00e8 FEFFFFEB 		bl	WriteCommIo
+ 129:drv_NT75xx.c  **** //------------------------------------------------------------------------
+ 564              	abn	68,0,132,.LM56-GLCD_SetOrientation
+ 565              	.LM56:
+ 566 00ec 0040C5E5 		mov	r0, #192
+ 567 00f0 050000EA 		bl	WriteCommIo
+ 130:drv_NT75xx.c  **** // INTERFACE FUNCTIONS
+ 131:drv_NT75xx.c  **** 
+ 569              	:
+ 570              		mov	r3, #4
+ 571 00f4 A100A0E3 		strb	r3, [r5, #0]
+ 572 00f8 FEFFFFEB 	.L15:
+ 132:drv_NT75xx.c  **** uint8_t col_off = 0;
+ 573              	abn	68,0,135,.LM58-GLCD_SetOrientation
+ 574              	.LM58:
+ 575 00fc C000A0E3 		ldmfd	sp!, {r4, r5, lr}
+ 576 0100 FEFFFFEB 		bx	lr
+ 133:drv_NT75xx.c  **** 
+ 577              	:
+ 578              		.align	2
+ 579 0104 0430A0E3 	.L16:
+ 580 0108 0030C5E5 		.word	col_off
+ 134:drv_NT75xx.c  **** void GLCD_SetOrientation(uint8_t reverse)
+ 135:drv_NT75xx.c  **** {
+ 582              	pe5:
+ 583              		.align	2
+ 586              		.global	GLCD_SetContrast
+ 588              	GLCD_SetContrast:
+ 590              	.LM59:
+ 591              		@ Function supports interworking.
+ 592              		@ args = 0, pretend = 0, frame = 0
+ 593              		@ frame_needed = 0, uses_anonymous_args = 0
+ 594              		stmfd	sp!, {r4, lr}
+ 596              	.LM60:
+ 597              		and	r4, r0, #255
+ 136:drv_NT75xx.c  **** 	if(reverse == 0){ //normal
+ 137:drv_NT75xx.c  **** 		WRITE_COMM(SET_ADC_SELECT + ADC_NORMAL);
+ 138:drv_NT75xx.c  **** 		WRITE_COMM(SET_COM_SCAN + COM_REVERSE);
+ 598              	,.LM61-GLCD_SetContrast
+ 599              	.LM61:
+ 600              		mov	r0, #129
+ 601              		bl	WriteCommIo
+ 603 0118 10402DE9 	.LM62:
+ 604              		cmp	r4, #63
+ 605              		movcc	r0, r4
+ 606 011c FF4000E2 		movcs	r0, #63
+ 139:drv_NT75xx.c  **** 		col_off = 0;
+ 607              	8,0,141,.LM63-GLCD_SetContrast
+ 608              	.LM63:
+ 609 0120 8100A0E3 		ldmfd	sp!, {r4, lr}
+ 140:drv_NT75xx.c  **** 	} else { //reverse
+ 611              	4:
+ 612              		b	WriteCommIo
+ 614 012c 0400A031 	.Lscope6:
+ 615 0130 3F00A023 		.align	2
+ 141:drv_NT75xx.c  **** 		WRITE_COMM(SET_ADC_SELECT + ADC_REVERSE);
+ 616              	bs	"GLCD_SetCurs:F(0,15)",36,0,0,GLCD_SetCurs
+ 619              		.global	GLCD_SetCurs
+ 621 0138 FEFFFFEA 	GLCD_SetCurs:
+ 623              	.LM65:
+ 624              		@ Function supports interworking.
+ 625              		@ args = 0, pretend = 0, frame = 0
+ 626              		@ frame_needed = 0, uses_anonymous_args = 0
+ 628              	.LM66:
+ 629              		and	r1, r1, #7
+ 630              		sub	r1, r1, #80
+ 142:drv_NT75xx.c  **** 		WRITE_COMM(SET_COM_SCAN + COM_NORMAL);
+ 143:drv_NT75xx.c  **** 		col_off = 4;
+ 144:drv_NT75xx.c  **** 	}
+ 631              	4,.LM67-GLCD_SetCurs
+ 632              	.LM67:
+ 633              		stmfd	sp!, {r4, lr}
+ 635              	.LM68:
+ 145:drv_NT75xx.c  **** }
+ 636              	r4, r0
+ 638 013c 071001E2 	.LM69:
+ 639 0140 501041E2 		and	r0, r1, #255
+ 640              		bl	WriteCommIo
+ 642 0144 10402DE9 	.LM70:
+ 643              		ldr	r3, .L22
+ 644              		ldrb	r3, [r3, #0]	@ zero_extendqisi2
+ 646              	.LM71:
+ 647              		and	r4, r4, #255
+ 649 0150 FEFFFFEB 	.LM72:
+ 146:drv_NT75xx.c  **** 
+ 650              	3
+ 651              		and	r0, r4, #255
+ 653 0158 0030D3E5 	.LM73:
+ 654              		mov	r0, r0, lsr #4
+ 655              		add	r0, r0, #16
+ 656 015c FF4004E2 		bl	WriteCommIo
+ 658              	.LM74:
+ 659 0160 034084E0 		and	r0, r4, #15
+ 147:drv_NT75xx.c  **** void GLCD_SetContrast(uint8_t val)
+ 661              	fd	sp!, {r4, lr}
+ 663 0168 2002A0E1 	.LM76:
+ 664 016c 100080E2 		b	WriteCommIo
+ 665 0170 FEFFFFEB 	.L23:
+ 148:drv_NT75xx.c  **** {
+ 666              	gn	2
+ 667              	.L22:
+ 668 0174 0F0004E2 		.word	col_off
+ 149:drv_NT75xx.c  **** 	WRITE_COMM(ELVO_MODE_SET);
+ 669              	ize	GLCD_SetCurs, .-GLCD_SetCurs
+ 670              	.Lscope7:
+ 671 0178 1040BDE8 		.align	2
+ 674 017c FEFFFFEA 		.global	InvByte
+ 676              	InvByte:
+ 678 0180 00000000 	.LM77:
+ 679              		@ Function supports interworking.
+ 680              		@ args = 0, pretend = 0, frame = 0
+ 681              		@ frame_needed = 0, uses_anonymous_args = 0
+ 682              		@ link register save eliminated.
+ 683              		@ lr needed for prologue
+ 685              	.LM78:
+ 686              		and	r0, r0, #255
+ 150:drv_NT75xx.c  **** 	WRITE_COMM(ELVO_REG_SET + (val > 63 ? 63 : val));
+ 151:drv_NT75xx.c  **** }
+ 152:drv_NT75xx.c  **** 
+ 153:drv_NT75xx.c  **** void GLCD_SetCurs(uint8_t col, uint8_t page)
+ 154:drv_NT75xx.c  **** {
+ 155:drv_NT75xx.c  **** 	WRITE_COMM(SET_PAGE_ADD + (page & 7));
+ 156:drv_NT75xx.c  **** 	col += col_off;
+ 157:drv_NT75xx.c  **** 	WRITE_COMM(SET_COL_ADD_H + (col >> 4));
+ 158:drv_NT75xx.c  **** 	WRITE_COMM(SET_COL_ADD_L + (col & 0x0F));
+ 159:drv_NT75xx.c  **** }
+ 160:drv_NT75xx.c  **** 
+ 161:drv_NT75xx.c  **** uint8_t GLCD_Init(void)
+ 162:drv_NT75xx.c  **** {
+ 163:drv_NT75xx.c  **** #ifdef GLCD_IO
+ 164:drv_NT75xx.c  **** 	AT91F_PIO_CfgOutput( AT91C_BASE_PIOA, DIS_MASK ) ;
+ 165:drv_NT75xx.c  **** 	AT91F_PIO_SetOutput( AT91C_BASE_PIOA, DIS_CS ) ;
+ 166:drv_NT75xx.c  **** 	AT91F_PIO_ClearOutput( AT91C_BASE_PIOA, DIS_E) ;
+ 167:drv_NT75xx.c  **** 	AT91F_PIO_CfgDirectDrive( AT91C_BASE_PIOA, DIS_BUS_MASK);
+ 168:drv_NT75xx.c  **** #endif
+ 169:drv_NT75xx.c  **** 	
+ 170:drv_NT75xx.c  **** 	while(READ_COMM() & (STATUS_RESET | STATUS_BUSY));
+ 171:drv_NT75xx.c  **** 	
+ 172:drv_NT75xx.c  **** 	//LCD (11)
+ 173:drv_NT75xx.c  **** 	WRITE_COMM(LCD_BIAS_SET | 1);
+ 174:drv_NT75xx.c  **** 	//ADC (8)
+ 175:drv_NT75xx.c  **** 	WRITE_COMM(SET_ADC_SELECT | 0);
+ 176:drv_NT75xx.c  **** 	//Comm output (15)
+ 177:drv_NT75xx.c  **** 	WRITE_COMM(SET_COM_SCAN | (1 << 3));
+ 178:drv_NT75xx.c  **** 	//res ratio (17)
+ 179:drv_NT75xx.c  **** 	WRITE_COMM(RES_RATIO_SET | 5);
+ 180:drv_NT75xx.c  **** 	//ElVo (18)
+ 181:drv_NT75xx.c  **** 	GLCD_SetContrast(14);
+ 182:drv_NT75xx.c  **** 	//Pow cont (16)
+ 183:drv_NT75xx.c  **** 	WRITE_COMM(POW_CTRL_SET | 0x07);
+ 184:drv_NT75xx.c  **** 	
+ 185:drv_NT75xx.c  **** 	//start line (2)
+ 186:drv_NT75xx.c  **** 	WRITE_COMM(SET_START_LINE + 0);
+ 187:drv_NT75xx.c  **** 	
+ 188:drv_NT75xx.c  **** 	//clear
+ 688              	.LM79:
+ 689              		and	r3, r0, #1
+ 691              	.LM80:
+ 692              		sub	r2, r2, #1
+ 694              	.LM81:
+ 695              		orr	r3, r3, r1, asl #1
+ 697 0188 0820A0E3 	.LM82:
+ 698              		ands	r2, r2, #255
+ 189:drv_NT75xx.c  **** 	GLCD_FillScr(0);
+ 190:drv_NT75xx.c  **** 	
+ 191:drv_NT75xx.c  **** 	//disp on
+ 192:drv_NT75xx.c  **** 	WRITE_COMM(POW_ON_OFF | 1);
+ 699              	,192,.LM83-InvByte
+ 700              	.LM83:
+ 701 018c 013000E2 		and	r1, r3, #255
+ 703              	.LM84:
+ 704 0190 012042E2 		mov	r0, r0, lsr #1
+ 706              	.LM85:
+ 707 0194 813083E1 		bne	.L25
+ 709              	.LM86:
+ 710 0198 FF2012E2 		mov	r0, r1
+ 711              		bx	lr
+ 193:drv_NT75xx.c  **** 	return 1;
+ 714              	2,2)",64,0,0,1
+ 717              	.Lscope8:
+ 718              		.align	2
+ 194:drv_NT75xx.c  **** }
+ 195:drv_NT75xx.c  **** 
+ 196:drv_NT75xx.c  **** 
+ 720              	s	"buff:p(0,16)=*(2,2)",160,0,0,0
+ 725              		.global	GLCD_CopyFromBuff
+ 727              	GLCD_CopyFromBuff:
+ 729              	.LM87:
+ 730              		@ Function supports interworking.
+ 731              		@ args = 4, pretend = 0, frame = 4
+ 732              		@ frame_needed = 0, uses_anonymous_args = 0
+ 733              		stmfd	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+ 734              		sub	sp, sp, #4
+ 736              	.LM88:
+ 737              		ldrh	ip, [sp, #40]
+ 738              		mov	r2, r2, asl #16
+ 197:drv_NT75xx.c  **** uint8_t InvByte(uint8_t d)
+ 198:drv_NT75xx.c  **** {
+ 199:drv_NT75xx.c  **** 	uint8_t i, out;
+ 200:drv_NT75xx.c  **** 	for(i = 8; i; i--){
+ 740              	r2, lsr #16
+ 741              		subs	lr, ip, #1
+ 742              		addmi	lr, ip, #6
+ 743              		mov	r6, r2, lsr #19
+ 744              		rsb	lr, r6, lr, asr #3
+ 746 01b4 04D04DE2 	.LM90:
+ 747              		mov	r1, r1, asl #16
+ 749 01b8 B8C2DDE1 	.LM91:
+ 750 01bc 0228A0E1 		add	lr, lr, #1
+ 201:drv_NT75xx.c  **** 		out <<= 1;
+ 202:drv_NT75xx.c  **** 		out |= d & 1;
+ 203:drv_NT75xx.c  **** 		d >>= 1;
+ 204:drv_NT75xx.c  **** 	}
+ 751              	0,200,.LM92-GLCD_CopyFromBuff
+ 752              	.LM92:
+ 753 01c0 22C88CE0 		mov	r8, r1, lsr #16
+ 754 01c4 01E05CE2 		mov	r3, r3, asl #16
+ 756 01cc A269A0E1 	.LM93:
+ 757 01d0 CEE166E0 		mov	lr, lr, asl #16
+ 759              	.LM94:
+ 760 01d4 0118A0E1 		mov	fp, r3, lsr #16
+ 762              	.LM95:
+ 763 01d8 01E08EE2 		mov	r9, lr, lsr #16
+ 765              	.LM96:
+ 766 01dc 2188A0E1 		mov	sl, r8, asl #3
+ 767 01e0 0338A0E1 		mov	r7, #0
+ 769              	.LM97:
+ 770 01e4 0EE8A0E1 		str	r0, [sp, #0]
+ 771              		b	.L31
+ 772              	.L32:
+ 774              	.LM98:
+ 775              		and	r1, r6, #255
+ 776 01ec 2E98A0E1 		and	r0, r8, #255
+ 205:drv_NT75xx.c  **** 	return out;
+ 206:drv_NT75xx.c  **** }
+ 207:drv_NT75xx.c  **** 
+ 208:drv_NT75xx.c  **** 
+ 777              	8,0,209,.LM99-GLCD_CopyFromBuff
+ 778              	.LM99:
+ 779 01f0 88A1A0E1 		ldr	r2, [sp, #0]
+ 780 01f4 0070A0E3 		add	r3, r2, r6
+ 781              		add	r5, r3, sl
+ 782              		and	r4, fp, #255
+ 783 01f8 00008DE5 		b	.L33
+ 784 01fc 150000EA 	.L34:
+ 786              	.LM100:
+ 787              		ldrb	r0, [r5, #-8]	@ zero_extendqisi2
+ 788 0200 FF1006E2 		bl	InvByte
+ 789 0204 FF0008E2 		bl	WriteDataIo
+ 209:drv_NT75xx.c  **** void GLCD_CopyFromBuff(uint8_t * buff, uint16_t x, uint16_t y, uint16_t w, uint16_t h)
+ 791              	3, r4, #1
+ 792              		and	r4, r3, #255
+ 793 020c 00209DE5 	.L33:
+ 794 0210 063082E0 		cmp	r4, #0
+ 795 0214 0A5083E0 		add	r5, r5, #8
+ 796 0218 FF400BE2 		bne	.L34
+ 798              	.LM102:
+ 210:drv_NT75xx.c  **** {
+ 799              	 r6, #1
+ 800              		add	r2, r7, #1
+ 801 0220 080055E5 		mov	r3, r3, asl #16
+ 802 0224 FEFFFFEB 		mov	r2, r2, asl #16
+ 803 0228 FEFFFFEB 		mov	r6, r3, lsr #16
+ 804              		mov	r7, r2, lsr #16
+ 805              	.L31:
+ 807 0230 FF4003E2 	.LM103:
+ 808              		cmp	r7, r9
+ 809 0234 000054E3 		bne	.L32
+ 811 023c F7FFFF1A 	.LM104:
+ 211:drv_NT75xx.c  **** 	uint8_t *ptr;
+ 212:drv_NT75xx.c  **** 	uint8_t i;
+ 213:drv_NT75xx.c  **** 	
+ 812              	#4
+ 813              		ldmfd	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+ 814 0240 013086E2 		bx	lr
+ 820              	.Lscope9:
+ 821              		.align	2
+ 824 025c E7FFFF1A 		.global	GLCD_FillScr
+ 214:drv_NT75xx.c  **** 	h = (y + h - 1) / 8 - y / 8 + 1;	
+ 215:drv_NT75xx.c  **** 	y = y / 8;
+ 825              	illScr, %function
+ 826              	GLCD_FillScr:
+ 828 0264 F04FBDE8 	.LM105:
+ 829 0268 1EFF2FE1 		@ Function supports interworking.
+ 830              		@ args = 0, pretend = 0, frame = 0
+ 831              		@ frame_needed = 0, uses_anonymous_args = 0
+ 832              		stmfd	sp!, {r4, r5, r6, lr}
+ 834              	.LM106:
+ 835              		and	r0, r0, #255
+ 837              	.LM107:
+ 838              		bl	InvByte
+ 839              		mov	r4, #0
+ 840              		mov	r6, r0
+ 841              	.L39:
+ 216:drv_NT75xx.c  **** 	for(; h; h--){
+ 217:drv_NT75xx.c  **** 		GLCD_SetCurs(x, y);
+ 218:drv_NT75xx.c  **** 		ptr = buff + y + (x * PAGES);
+ 842              	.LM108-GLCD_FillScr
+ 843              	.LM108:
+ 844              		mov	r0, #0
+ 845              		mov	r1, r4
+ 846              		bl	GLCD_SetCurs
+ 847 026c 70402DE9 		mov	r5, #128
+ 848              	.L40:
+ 850 0270 FF0000E2 	.LM109:
+ 219:drv_NT75xx.c  **** 		for(i = w; i; i--){
+ 220:drv_NT75xx.c  **** 			WRITE_DATA(InvByte(*ptr));
+ 221:drv_NT75xx.c  **** 			ptr += PAGES;
+ 851              	InvByte
+ 852              		mov	r4, #0
+ 853 0274 FEFFFFEB 		mov	r6, r0
+ 854 0278 0040A0E3 	.L39:
+ 856              	.LM108:
+ 222:drv_NT75xx.c  **** 		}
+ 223:drv_NT75xx.c  **** 		y++;
+ 857              	
+ 859 0280 0000A0E3 	.LM106:
+ 860 0284 0410A0E1 		and	r0, r0, #255
+ 862 028c 8050A0E3 	.LM107:
+ 863              		bl	InvByte
+ 224:drv_NT75xx.c  **** 	}
+ 864              	me = 0
+ 865              		@ frame_needed = 0, uses_anonymous_args = 0
+ 866 0290 0600A0E1 		stmfd	sp!, {r4, r5, r6, lr}
+ 868 0298 013045E2 	.LM106:
+ 869 029c FF5013E2 		and	r0, r0, #255
+ 871 02a4 014084E2 	.LM107:
+ 872              		bl	InvByte
+ 873              		mov	r4, #0
+ 874 02a8 080054E3 		mov	r6, r0
+ 875 02ac F3FFFF1A 	.L39:
+ 225:drv_NT75xx.c  **** }
+ 226:drv_NT75xx.c  **** 
+ 876              	anonymous_args = 0
+ 877              		stmfd	sp!, {r4, r5, r6, lr}
+ 879 02b4 1EFF2FE1 	.LM106:
+ 880              		and	r0, r0, #255
+ 882              	.LM107:
+ 883              		bl	InvByte
+ 884              		mov	r4, #0
+ 885              		mov	r6, r0
+ 886              	.L39:
+ 888              	.LM108:
+ 889              		mov	r0, #0
+ 890              		mov	r1, r4
+ 891              		bl	GLCD_SetCurs
+ 892              		mov	r5, #128
+ 893              	.L40:
+ 895              	.LM109:
+ 896              		mov	r0, r6
+ 897              		bl	WriteDataIo
+ 898              		sub	r3, r5, #1
+ 899              		ands	r5, r3, #255
+ 900              		bne	.L40
+ 901 02b8 8C309FE5 		add	r4, r4, #1
+ 903 02c0 FF3002E5 	.LM110:
+ 904              		cmp	r4, #8
+ 905              		bne	.L39
+ 907              	.LM111:
+ 908              		ldmfd	sp!, {r4, r5, r6, lr}
+ 909              		bx	lr
+ 914 02cc CF3002E5 	.Lscope10:
+ 915              		.align	2
+ 917              		.global	GLCD_Init
+ 919              	GLCD_Init:
+ 921 02d0 10402DE9 	.LM112:
+ 922              		@ Function supports interworking.
+ 923              		@ args = 0, pretend = 0, frame = 0
+ 924              		@ frame_needed = 0, uses_anonymous_args = 0
+ 925              	.LBB104:
+ 926              	.LBB105:
+ 928 02d4 0135A0E3 	.Ltext23:
+ 930              	.LM113:
+ 931              		ldr	r3, .L54
+ 932              		mvn	r2, #2816
+ 933              		str	r3, [r2, #-255]
+ 935              	.LM114:
+ 936 02dc FF34E0E3 		str	r3, [r2, #-239]
+ 937 02e0 5B3002E5 	.LBE105:
+ 938              	.LBE104:
+ 939              	.LBB106:
+ 940 02e4 FF34A0E3 	.LBB107:
+ 942              	.LM115:
+ 943              		add	r3, r3, #2097152
+ 944              		str	r3, [r2, #-207]
+ 945              	.LBE107:
+ 946              	.LBE106:
+ 948              	.Ltext24:
+ 950 02f0 904010E2 	.LM116:
+ 951 02f4 FCFFFF1A 		stmfd	sp!, {r4, lr}
+ 952              	.LBB108:
+ 953              	.LBB109:
+ 955 02fc FEFFFFEB 	.Ltext25:
+ 957              	.LM117:
+ 958 0300 A000A0E3 		mov	r3, #4194304
+ 959 0304 FEFFFFEB 		str	r3, [r2, #-203]
+ 960              	.LBE109:
+ 961              	.LBE108:
+ 962 0308 C800A0E3 	.LBB110:
+ 963 030c FEFFFFEB 	.LBB111:
+ 965              	.LM118:
+ 966 0310 2500A0E3 		mvn	r3, #-16777216
+ 967 0314 FEFFFFEB 		str	r3, [r2, #-91]
+ 969              	.LM119:
+ 970 0318 0E00A0E3 		mov	r3, #-16777216
+ 971 031c FEFFFFEB 		str	r3, [r2, #-95]
+ 972              	.L49:
+ 973              	.LBE111:
+ 974 0320 2F00A0E3 	.LBE110:
+ 976              	.Ltext26:
+ 978 0328 4000A0E3 	.LM120:
+ 979 032c FEFFFFEB 		bl	ReadCommIo
+ 980              		ands	r4, r0, #144
+ 981              		bne	.L49
+ 983 0334 FEFFFFEB 	.LM121:
+ 984              		mov	r0, #163
+ 985              		bl	WriteCommIo
+ 987 033c FEFFFFEB 	.LM122:
+ 988              		mov	r0, #160
+ 989              		bl	WriteCommIo
+ 991 0344 1040BDE8 	.LM123:
+ 992 0348 1EFF2FE1 		mov	r0, #200
+ 993              		bl	WriteCommIo
+ 995              	.LM124:
+ 996 034c 0002E0FF 		mov	r0, #37
+ 997              		bl	WriteCommIo
+ 999              	.LM125:
+ 1000              		mov	r0, #14
+ 1001              		bl	GLCD_SetContrast
+ 1003              	.LM126:
+ 1004              		mov	r0, #47
+ 1005              		bl	WriteCommIo
+ 1007              	.LM127:
+ 1008              		mov	r0, #64
+ 1009              		bl	WriteCommIo
+ 1011              	.LM128:
+ 1012              		mov	r0, r4
+ 1013              		bl	GLCD_FillScr
+ 1015 0350 0225A0E3 	.LM129:
+ 1016 0354 0B3CE0E3 		mov	r0, #175
+ 1017              		bl	WriteCommIo
+ 1019              	.LM130:
+ 1020              		mov	r0, #1
+ 1021              		ldmfd	sp!, {r4, lr}
+ 1022              		bx	lr
+ 1023 0358 04E02DE5 	.L55:
+ 1024              		.align	2
+ 1025              	.L54:
+ 1026              		.word	-2096640
+ 1028              	.Lscope11:
+ 1029              		.align	2
+ 1031              		.global	ReadDataIo
+ 1033              	ReadDataIo:
+ 1035              	.LM131:
+ 1036              		@ Function supports interworking.
+ 1037 0360 FEFFFFEB 		@ args = 0, pretend = 0, frame = 0
+ 1038              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1039              	.LBB114:
+ 1040 0364 04E09DE4 	.LBB115:
+ 1042              	.Ltext27:
+ 1044              	.LM132:
+ 1045              		mov	r2, #8388608
+ 1046              		mvn	r3, #2816
+ 1047              	.LBE115:
+ 1048              	.LBE114:
+ 1050              	.Ltext28:
+ 1052              	.LM133:
+ 1053              		str	lr, [sp, #-4]!
+ 1054              	.LBB116:
+DEFINED SYMBOLS
+                            *ABS*:00000000 drv_NT75xx.c
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccsTaaaa.s:170    .text:00000000 ReadByteIo
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccsTaaaa.s:183    .text:00000000 $a
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccsTaaaa.s:288    .text:00000040 ReadCommIo
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccsTaaaa.s:334    .text:0000005c WriteByteIo
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccsTaaaa.s:447    .text:000000a0 WriteCommIo
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccsTaaaa.s:493    .text:000000b4 WriteDataIo
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccsTaaaa.s:539    .text:000000c8 GLCD_SetOrientation
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccsTaaaa.s:589    .text:00000114 $d
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccsTaaaa.s:1048   .bss:00000000 col_off
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccsTaaaa.s:597    .text:00000118 GLCD_SetContrast
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccsTaaaa.s:603    .text:00000118 $a
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccsTaaaa.s:630    .text:0000013c GLCD_SetCurs
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccsTaaaa.s:678    .text:00000180 $d
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccsTaaaa.s:686    .text:00000184 InvByte
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccsTaaaa.s:696    .text:00000184 $a
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccsTaaaa.s:739    .text:000001b0 GLCD_CopyFromBuff
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccsTaaaa.s:841    .text:0000026c GLCD_FillScr
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccsTaaaa.s:889    .text:000002b8 GLCD_Init
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccsTaaaa.s:996    .text:0000034c $d
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccsTaaaa.s:1003   .text:00000350 ReadDataIo
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccsTaaaa.s:1015   .text:00000350 $a
+                             .bss:00000000 $d
+
+NO UNDEFINED SYMBOLS

@@ -1,0 +1,331 @@
+   1              		.code	16
+   2              		.file	"systime.c"
+  10              	.Ltext0:
+  11              		.section	.bss.cnt.3144,"aw",%nobits
+  12              		.align	2
+  15              	cnt.3144:
+  16 0000 00000000 		.space	4
+  17              		.section	.text.systime_isr,"ax",%progbits
+  18              		.align	2
+  19              		.global	systime_isr
+  20              		.code 16
+  21              		.thumb_func
+  23              	systime_isr:
+  24              	.LFB298:
+  25              		.file 1 "systime.c"
+   1:systime.c     **** /******************************************************************************/
+   2:systime.c     **** /*                                                                            */
+   3:systime.c     **** /*  TIME.C:  Time Functions for 1000Hz Clock Tick                             */
+   4:systime.c     **** /*                                                                            */
+   5:systime.c     **** /******************************************************************************/
+   6:systime.c     **** /*  ported to arm-elf-gcc / WinARM by Martin Thomas, KL, .de                  */
+   7:systime.c     **** /*  <eversmith@heizung-thomas.de>                                             */
+   8:systime.c     **** /*                                                                            */
+   9:systime.c     **** /*  Based on a file that has been a part of the uVision/ARM development       */
+  10:systime.c     **** /*  tools, Copyright KEIL ELEKTRONIK GmbH 2002-2004                           */
+  11:systime.c     **** /******************************************************************************/
+  12:systime.c     **** 
+  13:systime.c     **** /*
+  14:systime.c     ****   - mt: modified interrupt ISR handling, updated labels
+  15:systime.c     **** */
+  16:systime.c     **** 
+  17:systime.c     **** #include "AT91SAM7S64.h"
+  18:systime.c     **** #include "Board.h"
+  19:systime.c     **** #include "swi.h"
+  20:systime.c     **** #include "systime.h"
+  21:systime.c     **** 
+  22:systime.c     **** #define TCK  1000                           /* Timer Clock  */
+  23:systime.c     **** #define PIV  ((MCK/TCK/16)-1)               /* Periodic Interval Value */
+  24:systime.c     **** 
+  25:systime.c     **** volatile unsigned long systime_value;     /* Current Time Tick */            /* Current Time Tick *
+  26:systime.c     **** 
+  27:systime.c     **** /*__ramfunc*/ void systime_isr(void)         /* System Interrupt Handler */
+  28:systime.c     **** {	
+  26              	 1 33 0
+  27              		ldr	r3, .L5
+  29:systime.c     **** 	volatile unsigned long status;
+  30:systime.c     **** 	static int cnt;
+  31:systime.c     **** 	
+  32:systime.c     **** 	// Interrupt Acknowledge
+  33:systime.c     **** 	status = AT91C_BASE_PITC->PITC_PIVR;
+  28              	dr	r3, [r3, #8]
+  29 0000 0C4B     		.loc 1 28 0
+  30 0002 9B68     		sub	sp, sp, #4
+  31              	.LCFI0:
+  32 0004 81B0     	.LVL1:
+  33              		.loc 1 35 0
+  34              		ldr	r2, .L5+4
+  34:systime.c     **** 	
+  35:systime.c     **** 	systime_value++;                       /* Increment Time Tick */
+  35              	 33 0
+  36 0006 0C4A     		str	r3, [sp]
+  37              	.LVL2:
+  38 0008 0093     		.loc 1 35 0
+  39              		ldr	r3, [r2]
+  40              		.loc 1 37 0
+  41 000a 1368     		ldr	r0, .L5+8
+  36:systime.c     **** 	
+  37:systime.c     **** 	cnt++;
+  42              	 35 0
+  43 000c 0B48     		add	r3, r3, #1
+  44              		str	r3, [r2]
+  45 000e 0133     		.loc 1 37 0
+  46 0010 1360     		ldr	r3, [r0]
+  47              		.loc 1 38 0
+  48 0012 0368     		ldr	r2, .L5+12
+  38:systime.c     **** 	if (cnt >= 500) {     /* 500ms Elapsed ? */
+  49              	 37 0
+  50 0014 0A4A     		add	r3, r3, #1
+  51              		.loc 1 28 0
+  52 0016 0133     		@ lr needed for prologue
+  53              		.loc 1 37 0
+  54              		str	r3, [r0]
+  55              		.loc 1 38 0
+  56 0018 0360     		cmp	r3, r2
+  57              		ble	.L4
+  58 001a 9342     		.loc 1 39 0
+  59 001c 07DD     		ldr	r1, .L5+16
+  39:systime.c     **** 		*AT91C_PIOA_ODSR ^= LED2;          /* Toggle LED2 */
+  60              	28
+  61 001e 0949     		ldr	r2, [r1]
+  62 0020 8023     		lsl	r3, r3, #10
+  63 0022 0A68     		eor	r2, r2, r3
+  64 0024 9B02     		.loc 1 40 0
+  65 0026 5A40     		mov	r3, #0
+  40:systime.c     **** 		cnt=0;
+  66              	1 39 0
+  67 0028 0023     		str	r2, [r1]
+  68              		.loc 1 40 0
+  69 002a 0A60     		str	r3, [r0]
+  70              	.L4:
+  71 002c 0360     		.loc 1 42 0
+  72              		add	sp, sp, #4
+  41:systime.c     **** 	}
+  42:systime.c     **** }
+  73              		@ sp needed for prologue
+  74 002e 01B0     		bx	lr
+  75              	.L6:
+  76              		.align	2
+  77 0030 7047     	.L5:
+  78              		.word	-720
+  79 0032 0000     		.word	systime_value
+  80              		.word	cnt.3144
+  81 0034 30FDFFFF 		.word	499
+  82 0038 00000000 		.word	-3016
+  83 003c 00000000 	.LFE298:
+  85 0044 38F4FFFF 		.section	.text.systime_init,"ax",%progbits
+  86              		.align	2
+  87              		.global	systime_init
+  88              		.code 16
+  89              		.thumb_func
+  91              	systime_init:
+  92              	.LFB299:
+  93              		.loc 1 44 0
+  94              	.LVL4:
+  95              		.loc 1 47 0
+  43:systime.c     **** 
+  44:systime.c     **** void systime_init(void) {                    /* Setup PIT with Interrupt */
+  96              	128
+  97              		lsl	r3, r3, #10
+  45:systime.c     **** 	volatile AT91S_AIC * pAIC = AT91C_BASE_AIC;
+  46:systime.c     **** 	
+  47:systime.c     **** 	*AT91C_PIOA_OWER = LED2;     // LED4 ODSR Write Enable
+  98              	tr	r3, [r2]
+  99 0000 084A     		.loc 1 49 0
+ 100 0002 8023     		ldr	r2, .L9+4
+ 101 0004 9B02     		ldr	r3, .L9+8
+ 102 0006 1360     		str	r2, [r3]
+  48:systime.c     **** 
+  49:systime.c     **** 	*AT91C_PITC_PIMR = AT91C_PITC_PITIEN |    /* PIT Interrupt Enable */ 
+ 103              	 1 54 0
+ 104 0008 074A     		ldr	r2, .L9+12
+ 105 000a 084B     		mov	r3, #39
+ 106 000c 1A60     		str	r3, [r2, #4]
+  50:systime.c     ****                      AT91C_PITC_PITEN  |    /* PIT Enable */
+  51:systime.c     ****                      PIV;                   /* Periodic Interval Value */ 
+  52:systime.c     **** 
+  53:systime.c     **** 	/* Setup System Interrupt Mode and Vector with Priority 7 and Enable it */
+  54:systime.c     **** 	pAIC->AIC_SMR[AT91C_ID_SYS] = AT91C_AIC_SRCTYPE_INT_POSITIVE_EDGE | 7;
+ 107              	c 1 55 0
+ 108 000e 084A     		ldr	r1, .L9+16
+ 109 0010 2723     		mov	r3, r2
+ 110 0012 5360     		add	r3, r3, #8
+  55:systime.c     **** 	pAIC->AIC_SVR[AT91C_ID_SYS] = (unsigned long) systime_isr;
+ 111              		r1, [r3, #124]
+ 112 0014 0749     		.loc 1 56 0
+ 113 0016 131C     		add	r2, r2, #252
+ 114 0018 0833     		mov	r3, #2
+ 115 001a D967     		.loc 1 44 0
+  56:systime.c     **** 	pAIC->AIC_IECR = (1 << AT91C_ID_SYS);
+ 116              	 needed for prologue
+ 117 001c FC32     		.loc 1 56 0
+ 118 001e 0223     		str	r3, [r2, #36]
+ 119              		.loc 1 57 0
+ 120              		@ sp needed for prologue
+ 121              		bx	lr
+ 122 0020 5362     	.L10:
+  57:systime.c     **** }
+ 123              		2
+ 124              	.L9:
+ 125 0022 7047     		.word	-2912
+ 126              		.word	50334650
+ 127              		.word	-720
+ 128              		.word	-4096
+ 129 0024 A0F4FFFF 		.word	systime_isr
+ 130 0028 BA0B0003 	.LFE299:
+ 132 0030 00F0FFFF 		.section	.text.systime_get,"ax",%progbits
+ 133 0034 00000000 		.align	2
+ 134              		.global	systime_get
+ 135              		.code 16
+ 136              		.thumb_func
+ 138              	systime_get:
+ 139              	.LFB300:
+ 140              		.loc 1 60 0
+ 141              		push	{lr}
+ 142              	.LCFI1:
+ 143              	.LVL5:
+  58:systime.c     **** 
+  59:systime.c     **** unsigned long systime_get(void)
+  60:systime.c     **** {
+ 144              	2 "./common/swi.h"
+ 145 0000 00B5     		.loc 2 62 0
+ 146              		swi 0     
+ 147              		mov r3,r0  
+ 148              		
+ 149              	.LVL6:
+ 150              		.code	16
+   1:./common/swi.h **** /* done by Martin Thomas */
+   2:./common/swi.h **** 
+   3:./common/swi.h **** /* This needs more testing... */
+   4:./common/swi.h **** 
+   5:./common/swi.h **** #ifndef SWI_H_
+   6:./common/swi.h **** #define SWI_H_
+   7:./common/swi.h **** 
+   8:./common/swi.h **** #include "swi_numbers.h"
+   9:./common/swi.h **** 
+  10:./common/swi.h **** static inline unsigned long do_SWI( const int swi_num, 
+  11:./common/swi.h **** 	unsigned long par0,
+  12:./common/swi.h **** 	unsigned long par1,
+  13:./common/swi.h **** 	unsigned long par2,
+  14:./common/swi.h **** 	unsigned long par3 )
+  15:./common/swi.h **** {
+  16:./common/swi.h **** 	unsigned long ret_val;
+  17:./common/swi.h **** 
+  18:./common/swi.h **** 	asm volatile (
+  19:./common/swi.h **** 		"mov r0, %2 \n\t" \
+  20:./common/swi.h **** 		"mov r1, %3 \n\t" \
+  21:./common/swi.h **** 		"mov r2, %4 \n\t" \
+  22:./common/swi.h **** 		"mov r3, %5 \n\t" \
+  23:./common/swi.h **** 		"swi %a1    \n\t" \
+  24:./common/swi.h **** 		"mov %0, r0 \n\t" \
+  25:./common/swi.h **** 		:	"=r" (ret_val)
+  26:./common/swi.h **** 		:	"I" ((const int)swi_num), 
+  27:./common/swi.h **** 			"r" (par0), "r" (par1), "r" (par2), "r" (par3)
+  28:./common/swi.h **** 		:	"r0", "r1", "r2", "r3", "ip", "lr", "memory", "cc"
+  29:./common/swi.h **** 	);
+  30:./common/swi.h **** 
+  31:./common/swi.h **** 	return ret_val;
+  32:./common/swi.h **** }
+  33:./common/swi.h **** 
+  34:./common/swi.h **** #define SWI_CALL(MY_SWI_ID) \
+  35:./common/swi.h **** 	asm volatile( \
+  36:./common/swi.h **** 	"swi %a0     \n\t" \
+  37:./common/swi.h **** 	: : "I" (MY_SWI_ID) : "lr")
+  38:./common/swi.h **** 
+  39:./common/swi.h **** #define MY_SWI_CALL_RES(MY_SWI_ID, MY_RESULT) \
+  40:./common/swi.h **** 	asm volatile( \
+  41:./common/swi.h **** 	"swi %a1     \n\t" \
+  42:./common/swi.h **** 	"mov %0,r0  \n\t" \
+  43:./common/swi.h **** 	: "=r" (MY_RESULT) : "I" (MY_SWI_ID) : "r0", "lr" )
+  44:./common/swi.h **** 
+  45:./common/swi.h **** #define MY_SWI_CALL_PARAM(MY_SWI_ID, MY_PARAM, MY_RESULT) \
+  46:./common/swi.h **** 	asm volatile( \
+  47:./common/swi.h **** 	"mov r0,%1  \t\n" \
+  48:./common/swi.h **** 	"swi %a2     \n\t" \
+  49:./common/swi.h **** 	"mov %0,r0  \n\t" \
+  50:./common/swi.h **** 	: "=r" (MY_RESULT) : "r" (MY_PARAM), "I" (MY_SWI_ID) : "r0", "lr" )
+  51:./common/swi.h **** 
+  52:./common/swi.h **** static inline unsigned long IntGetCPSR(void)
+  53:./common/swi.h **** {	
+  54:./common/swi.h **** 	unsigned long res; 
+  55:./common/swi.h **** 	MY_SWI_CALL_RES(SWI_NUM_GET_CPSR, res);
+  56:./common/swi.h **** 	return res;
+  57:./common/swi.h **** }
+  58:./common/swi.h **** 
+  59:./common/swi.h **** static inline unsigned long IntDisable(void)
+  60:./common/swi.h **** {
+  61:./common/swi.h **** 	unsigned long res; 
+  62:./common/swi.h **** 	MY_SWI_CALL_RES(SWI_NUM_IRQ_DIS, res);
+ 151              	.LBE2:
+ 152 0002 00DF     		.loc 1 65 0
+ 153 0004 031C     		ldr	r2, .L13
+ 154              		ldr	r2, [r2]
+ 155              	.LVL7:
+ 156              	.LBB4:
+ 157              	.LBB5:
+ 158              		.loc 2 75 0
+  61:systime.c     **** 	unsigned long state, ret;
+  62:systime.c     **** 	
+  63:systime.c     **** 	state = IntDisable();
+  64:systime.c     **** 	// iprintf("state 0x%08lx\n", state);
+  65:systime.c     **** 	ret = systime_value;
+ 159              	r3  	
+ 160 0006 044A     	swi 5     
+ 161 0008 1268     		mov r3,r0  
+ 162              		
+ 163              	.LVL8:
+ 164              		.code	16
+  63:./common/swi.h **** 	return res;
+  64:./common/swi.h **** }
+  65:./common/swi.h **** 
+  66:./common/swi.h **** static inline unsigned long IntEnable(void) {
+  67:./common/swi.h **** 	unsigned long res; 
+  68:./common/swi.h **** 	MY_SWI_CALL_RES(SWI_NUM_IRQ_EN, res);
+  69:./common/swi.h **** 	return res;
+  70:./common/swi.h **** }
+  71:./common/swi.h **** 
+  72:./common/swi.h **** static inline void IntRestore(unsigned long oldstate)
+  73:./common/swi.h **** {
+  74:./common/swi.h **** 	unsigned long res; 
+  75:./common/swi.h **** 	MY_SWI_CALL_PARAM(SWI_NUM_IRQ_REST, oldstate, res);
+ 165              	
+ 166 000a 181C     	.LBE4:
+ 167 000c 05DF     		.loc 1 69 0
+ 168 000e 031C     		mov	r0, r2
+ 169              		@ sp needed for prologue
+ 170              		pop	{r1}
+ 171              		bx	r1
+ 172              	.L14:
+ 173              		.align	2
+  66:systime.c     **** 	IntRestore(state);
+  67:systime.c     **** 	
+  68:systime.c     **** 	return ret;
+  69:systime.c     **** }
+ 174              	word	systime_value
+ 175 0010 101C     	.LFE300:
+ 177 0012 02BC     		.comm	systime_value,4,4
+ 178 0014 0847     		.section	.debug_frame,"",%progbits
+ 179              	.Lframe0:
+ 180 0016 0000     		.4byte	.LECIE0-.LSCIE0
+ 181              	.LSCIE0:
+ 182 0018 00000000 		.4byte	0xffffffff
+ 183              		.byte	0x1
+ 184              		.ascii	"\000"
+ 185              		.uleb128 0x1
+ 237              		.sleb128 -4
+DEFINED SYMBOLS
+                            *ABS*:00000000 systime.c
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccqOaaaa.s:1      .text:00000000 $t
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccqOaaaa.s:15     .bss.cnt.3144:00000000 cnt.3144
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccqOaaaa.s:23     .text.systime_isr:00000000 systime_isr
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccqOaaaa.s:20     .text.systime_isr:00000000 $t
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccqOaaaa.s:81     .text.systime_isr:00000034 $d
+                            *COM*:00000004 systime_value
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccqOaaaa.s:94     .text.systime_init:00000000 systime_init
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccqOaaaa.s:91     .text.systime_init:00000000 $t
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccqOaaaa.s:129    .text.systime_init:00000024 $d
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccqOaaaa.s:142    .text.systime_get:00000000 systime_get
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccqOaaaa.s:139    .text.systime_get:00000000 $t
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccqOaaaa.s:182    .text.systime_get:00000018 $d
+
+NO UNDEFINED SYMBOLS

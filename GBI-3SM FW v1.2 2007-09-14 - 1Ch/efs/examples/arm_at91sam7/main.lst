@@ -1,0 +1,1573 @@
+   1              		.code	16
+   2              		.file	"main.c"
+  10              	.Ltext0:
+  11              		.section	.data.LogFileName,"aw",%progbits
+  12              		.align	2
+  15              	LogFileName:
+  16 0000 6C6F6753 		.ascii	"logSAM_7.txt\000"
+  16      414D5F37 
+  16      2E747874 
+  16      00
+  17 000d 000000   		.section	.rodata.str1.4,"aMS",%progbits,1
+  18              		.align	2
+  19              	.LC0:
+  20 0000 43415244 		.ascii	"CARD init...\000"
+  20      20696E69 
+  20      742E2E2E 
+  20      00
+  21 000d 000000   		.align	2
+  22              	.LC3:
+  23 0010 6661696C 		.ascii	"failed with %i\012\000"
+  23      65642077 
+  23      69746820 
+  23      25690A00 
+  24              		.align	2
+  25              	.LC5:
+  26 0020 6F6B0A00 		.ascii	"ok\012\000"
+  27              		.section	.text.initcard,"ax",%progbits
+  28              		.align	2
+  29              		.global	initcard
+  30              		.code 16
+  31              		.thumb_func
+  33              	initcard:
+  34              	.LFB300:
+  35              		.file 1 "main.c"
+   1:main.c        **** //*----------------------------------------------------------------------------
+   2:main.c        **** //*
+   3:main.c        **** //* AT91SAM7 efsl example (9/2006)
+   4:main.c        **** //* by Martin Thomas, Kaiserslautern, Germany 
+   5:main.c        **** //* <mthomas@rhrk.uni-kl.de>
+   6:main.c        **** //* http://www.siwawi.arub.uni-kl.de/avr_projects
+   7:main.c        **** //*
+   8:main.c        **** //*----------------------------------------------------------------------------
+   9:main.c        **** 
+  10:main.c        **** #include <string.h>
+  11:main.c        **** 
+  12:main.c        **** #include "Board.h"
+  13:main.c        **** #include "swi.h"
+  14:main.c        **** #include "systime.h"
+  15:main.c        **** #include "dbgu.h"
+  16:main.c        **** 
+  17:main.c        **** #include "efs.h"
+  18:main.c        **** #include "ls.h"
+  19:main.c        **** #include "mkfs.h"
+  20:main.c        **** #include "interfaces/efsl_dbg_printf_arm.h"
+  21:main.c        **** 
+  22:main.c        **** #define TCK  1000                           /* Timer Clock  */
+  23:main.c        **** #define PIV  ((MCK/TCK/16)-1)               /* Periodic Interval Value */
+  24:main.c        **** 
+  25:main.c        **** EmbeddedFileSystem efs;
+  26:main.c        **** EmbeddedFile filer, filew;
+  27:main.c        **** DirList list;
+  28:main.c        **** unsigned short e;
+  29:main.c        **** unsigned char buf[513];
+  30:main.c        **** 
+  31:main.c        **** static char LogFileName[] = "logSAM_7.txt";
+  32:main.c        **** 
+  33:main.c        **** static void led1(int on)
+  34:main.c        **** {
+  35:main.c        **** 	AT91PS_PIO  pPIOA = AT91C_BASE_PIOA;
+  36:main.c        **** 	
+  37:main.c        **** 	if (on) pPIOA->PIO_CODR = LED1;
+  38:main.c        **** 	else pPIOA->PIO_SODR = LED1;
+  39:main.c        **** }
+  40:main.c        **** 
+  41:main.c        **** static void benchmark()
+  42:main.c        **** {
+  43:main.c        **** 	signed char res;
+  44:main.c        **** 	char bmfile[] = "bm2.txt";
+  45:main.c        **** 	unsigned long starttime, deltat, bytes;
+  46:main.c        **** 	int error;
+  47:main.c        **** 	unsigned short l = 100;
+  48:main.c        **** 	
+  49:main.c        **** 	if ( ( res = efs_init( &efs, 0 ) ) != 0 ) {
+  50:main.c        **** 		iprintf("efs_init failed with %i\n",res);
+  51:main.c        **** 		return;
+  52:main.c        **** 	}
+  53:main.c        **** 	
+  54:main.c        **** 	rmfile( &efs.myFs, (euint8*)bmfile );
+  55:main.c        **** 	
+  56:main.c        **** 	if ( file_fopen( &filew, &efs.myFs , bmfile , 'w' ) != 0 ) {
+  57:main.c        **** 		iprintf("\nfile_open for %s failed", bmfile);
+  58:main.c        **** 		fs_umount( &efs.myFs );
+  59:main.c        **** 		return;
+  60:main.c        **** 	}
+  61:main.c        **** 		
+  62:main.c        **** 	iprintf("Write benchmark start - write to file %s (%i bytes/write)\n", 
+  63:main.c        **** 		bmfile, l);
+  64:main.c        **** 	
+  65:main.c        **** 	bytes = 0;
+  66:main.c        **** 	error = 0;
+  67:main.c        **** 	starttime = systime_get();	// millisec.
+  68:main.c        **** 	
+  69:main.c        **** 	do { 
+  70:main.c        **** 		if ( file_write( &filew, l, buf ) != l ) {
+  71:main.c        **** 			error = 1;
+  72:main.c        **** 		}
+  73:main.c        **** 		else {
+  74:main.c        **** 			bytes+=l;
+  75:main.c        **** 		}
+  76:main.c        **** 		deltat = (unsigned long)(systime_get()-starttime);
+  77:main.c        **** 	} while ( ( deltat < 5000UL ) && !error );
+  78:main.c        **** 	
+  79:main.c        **** 	file_fclose( &filew );
+  80:main.c        **** 	fs_flushFs( &(efs.myFs) ); // close & flushing included in time
+  81:main.c        **** 	
+  82:main.c        **** 	deltat = (unsigned long)(systime_get()-starttime);
+  83:main.c        **** 	if ( error ) {
+  84:main.c        **** 		iprintf("An error occured during write!\n");
+  85:main.c        **** 	}
+  86:main.c        **** 	iprintf("%lu bytes written in %lu ms (%lu KBytes/sec)\n", 
+  87:main.c        **** 		bytes, deltat, (unsigned long)(((bytes/deltat)*1000UL)/1024UL) ) ;
+  88:main.c        **** 
+  89:main.c        **** 	
+  90:main.c        **** 	iprintf("Read benchmark start - from file %s (in %i bytes blocks)\n", 
+  91:main.c        **** 		bmfile, l);
+  92:main.c        **** 	
+  93:main.c        **** 	if ( file_fopen( &filer, &efs.myFs , bmfile , 'r' ) != 0 ) {
+  94:main.c        **** 		iprintf("\nfile_open for %s failed", bmfile);
+  95:main.c        **** 		fs_umount( &efs.myFs );
+  96:main.c        **** 		return;
+  97:main.c        **** 	}
+  98:main.c        **** 
+  99:main.c        **** 	bytes = 0;
+ 100:main.c        **** 	error = 0;
+ 101:main.c        **** 	starttime = systime_get();	// millisec.
+ 102:main.c        **** 		
+ 103:main.c        **** 	while ( ( e = file_read( &filer, l, buf ) ) != 0 ) {
+ 104:main.c        **** 		bytes += e;
+ 105:main.c        **** 	}
+ 106:main.c        **** 
+ 107:main.c        **** 	file_fclose( &filer );
+ 108:main.c        **** 
+ 109:main.c        **** 	deltat = (unsigned long)(systime_get()-starttime);
+ 110:main.c        **** 	iprintf("%lu bytes read in %lu ms (%lu KBytes/sec)\n", 
+ 111:main.c        **** 		bytes, deltat, (unsigned long)(((bytes/deltat)*1000UL)/1024UL) ) ;
+ 112:main.c        **** 		
+ 113:main.c        **** 	fs_umount( &efs.myFs ); 
+ 114:main.c        **** }
+ 115:main.c        **** 
+ 116:main.c        **** signed char initcard(void)
+ 117:main.c        **** {
+  36              	}
+  37 0000 70B5     	.LCFI0:
+  38              	.LVL0:
+  39              		.loc 1 120 0
+ 118:main.c        **** 	signed char res, retval;
+ 119:main.c        **** 	
+ 120:main.c        **** 	iprintf("CARD init...");
+  40              		r0, .L6
+  41 0002 1248     		bl	iprintf
+  42 0004 FFF7FEFF 		.loc 1 121 0
+ 121:main.c        **** 	if ( ( res = efs_init( &efs, 0 ) ) != 0 ) {
+  43              	r	r6, .L6+4
+  44 0008 114E     		mov	r1, #0
+  45 000a 0021     		mov	r0, r6
+  46 000c 301C     		bl	efs_init
+  47 000e FFF7FEFF 		lsl	r0, r0, #24
+  48 0012 0006     		lsr	r1, r0, #24
+  49 0014 010E     	.LVL1:
+  50              		cmp	r1, #0
+  51 0016 0029     		beq	.L2
+  52 0018 06D0     		.loc 1 122 0
+ 122:main.c        **** 		iprintf("failed with %i\n",res);
+  53              	1, #24
+  54 001a 0906     	.LVL2:
+  55              		ldr	r0, .L6+8
+  56 001c 0D48     		asr	r1, r1, #24
+  57 001e 0916     		bl	iprintf
+  58 0020 FFF7FEFF 		mov	r0, #255
+  59 0024 FF20     	.LVL3:
+  60              		b	.L4
+  61 0026 0CE0     	.LVL4:
+  62              	.L2:
+  63              	.LBB2:
+  64              	.LBB3:
+  65              		.loc 1 37 0
+  66              		ldr	r5, .L6+12
+  67 0028 0B4D     		mov	r4, #128
+  68 002a 8024     		lsl	r4, r4, #11
+  69 002c E402     		str	r4, [r5, #52]
+  70 002e 6C63     	.LBE3:
+  71              	.LBE2:
+  72              		.loc 1 127 0
+ 123:main.c        **** 		retval = -1;
+ 124:main.c        **** 	}
+ 125:main.c        **** 	else {
+ 126:main.c        **** 		led1(1);
+ 127:main.c        **** 		iprintf("ok\n");
+  73              	iprintf
+  74 0030 0A48     	.LVL5:
+  75 0032 FFF7FEFF 		.loc 1 128 0
+  76              		ldr	r3, .L6+20
+ 128:main.c        **** 		fs_umount( &efs.myFs ) ;
+  77              		r0, r6, r3
+  78 0036 0A4B     		bl	fs_umount
+  79 0038 F018     	.LBB4:
+  80 003a FFF7FEFF 	.LBB5:
+  81              		.loc 1 38 0
+  82              		str	r4, [r5, #48]
+  83              		mov	r0, #0
+  84 003e 2C63     	.LVL6:
+  85 0040 0020     	.L4:
+  86              		lsl	r0, r0, #24
+  87              	.LVL7:
+  88 0042 0006     		asr	r0, r0, #24
+  89              	.LBE5:
+  90 0044 0016     	.LBE4:
+  91              		.loc 1 133 0
+  92              		@ sp needed for prologue
+ 129:main.c        **** 		led1(0);
+ 130:main.c        **** 		retval = 0;
+ 131:main.c        **** 	}
+ 132:main.c        **** 	return retval;
+ 133:main.c        **** }
+  93              	}
+  94              		pop	{r1}
+  95 0046 70BC     		bx	r1
+  96 0048 02BC     	.L7:
+  97 004a 0847     		.align	2
+  98              	.L6:
+  99              		.word	.LC0
+ 100              		.word	efs
+ 101 004c 00000000 		.word	.LC3
+ 102 0050 00000000 		.word	-3072
+ 103 0054 10000000 		.word	.LC5
+ 104 0058 00F4FFFF 		.word	3364
+ 105 005c 20000000 	.LFE300:
+ 107              		.section	.rodata.str1.4
+ 108              		.align	2
+ 109              	.LC8:
+ 110              		.ascii	"\012\012AT91SAM7 Filesystem-Demo (P:AT91SAM7S L:efs"
+ 111              		.ascii	"l)\012efsl AT91-Interface and this Demo-Application"
+ 112 0024 0A0A4154 		.ascii	"\012done by Martin Thomas, Kaiserslautern, Germany\012"
+ 112      39315341 
+ 112      4D372046 
+ 112      696C6573 
+ 112      79737465 
+ 113 0051 6C290A65 		.ascii	"\012\000"
+ 113      66736C20 
+ 113      41543931 
+ 113      2D496E74 
+ 113      65726661 
+ 114 0081 0A646F6E 		.align	2
+ 114      65206279 
+ 114      204D6172 
+ 114      74696E20 
+ 114      54686F6D 
+ 115 00b1 0A00     	.LC11:
+ 116 00b3 00       		.ascii	"Select (0 shows menu) > \000"
+ 117              		.align	2
+ 118 00b4 53656C65 	.LC14:
+ 118      63742028 
+ 118      30207368 
+ 118      6F777320 
+ 118      6D656E75 
+ 119 00cd 000000   		.ascii	"%i\000"
+ 120              		.align	2
+ 121 00d0 256900   	.LC16:
+ 122 00d3 00       		.ascii	"Selected %i\012\000"
+ 123              		.align	2
+ 124 00d4 53656C65 	.LC23:
+ 124      63746564 
+ 124      2025690A 
+ 124      00
+ 125 00e1 000000   		.ascii	"\012Directory of 'root':\012\000"
+ 126              		.align	2
+ 127 00e4 0A446972 	.LC27:
+ 127      6563746F 
+ 127      7279206F 
+ 127      66202772 
+ 127      6F6F7427 
+ 128 00fb 00       		.ascii	"/\000"
+ 129              		.align	2
+ 130 00fc 2F00     	.LC29:
+ 131 00fe 0000     		.ascii	"%s ( %li bytes )\012\000"
+ 132              		.align	2
+ 133 0100 25732028 	.LC34:
+ 133      20256C69 
+ 133      20627974 
+ 133      65732029 
+ 133      0A00
+ 134 0112 0000     		.ascii	"\012File %s open. Content:\012\000"
+ 135              		.align	2
+ 136 0114 0A46696C 	.LC38:
+ 136      65202573 
+ 136      206F7065 
+ 136      6E2E2043 
+ 136      6F6E7465 
+ 137 012d 000000   		.ascii	"\012\000"
+ 138              		.align	2
+ 139 0130 0A00     	.LC41:
+ 140 0132 0000     		.ascii	"\012File %s open for append. Appending...\000"
+ 141              		.align	2
+ 142 0134 0A46696C 	.LC43:
+ 142      65202573 
+ 142      206F7065 
+ 142      6E20666F 
+ 142      72206170 
+ 143 015b 00       		.ascii	"Martin hat's angehaengt\015\012\000"
+ 144              		.align	2
+ 145 015c 4D617274 	.LC45:
+ 145      696E2068 
+ 145      61742773 
+ 145      20616E67 
+ 145      65686165 
+ 146 0176 0000     		.ascii	"failed\012\000"
+ 147              		.align	2
+ 148 0178 6661696C 	.LC49:
+ 148      65640A00 
+ 149              		.ascii	"efs_init failed with %i\012\000"
+ 150              		.align	2
+ 151 0180 6566735F 	.LC51:
+ 151      696E6974 
+ 151      20666169 
+ 151      6C656420 
+ 151      77697468 
+ 152 0199 000000   		.ascii	"\012file_open for %s failed\000"
+ 153              		.align	2
+ 154 019c 0A66696C 	.LC53:
+ 154      655F6F70 
+ 154      656E2066 
+ 154      6F722025 
+ 154      73206661 
+ 155 01b5 000000   		.ascii	"Write benchmark start - write to file %s (%i bytes/"
+ 156              		.ascii	"write)\012\000"
+ 157 01b8 57726974 		.align	2
+ 157      65206265 
+ 157      6E63686D 
+ 157      61726B20 
+ 157      73746172 
+ 158 01eb 77726974 	.LC55:
+ 158      65290A00 
+ 159 01f3 00       		.ascii	"An error occured during write!\012\000"
+ 160              		.align	2
+ 161 01f4 416E2065 	.LC57:
+ 161      72726F72 
+ 161      206F6363 
+ 161      75726564 
+ 161      20647572 
+ 162              		.ascii	"%lu bytes written in %lu ms (%lu KBytes/sec)\012\000"
+ 163              		.global	__udivsi3
+ 164 0214 256C7520 		.align	2
+ 164      62797465 
+ 164      73207772 
+ 164      69747465 
+ 164      6E20696E 
+ 165              	.LC59:
+ 166 0242 0000     		.ascii	"Read benchmark start - from file %s (in %i bytes bl"
+ 167              		.ascii	"ocks)\012\000"
+ 168 0244 52656164 		.align	2
+ 168      2062656E 
+ 168      63686D61 
+ 168      726B2073 
+ 168      74617274 
+ 169 0277 6F636B73 	.LC61:
+ 169      290A00
+ 170 027e 0000     		.ascii	"%lu bytes read in %lu ms (%lu KBytes/sec)\012\000"
+ 171              		.align	2
+ 172 0280 256C7520 	.LC63:
+ 172      62797465 
+ 172      73207265 
+ 172      61642069 
+ 172      6E20256C 
+ 173 02ab 00       		.ascii	"The board my not offer connections to the WP and CP"
+ 174              		.ascii	" switches\012of the card-socket.\012EFSL will work "
+ 175 02ac 54686520 		.ascii	"without these switches.\012\000"
+ 175      626F6172 
+ 175      64206D79 
+ 175      206E6F74 
+ 175      206F6666 
+ 176 02df 20737769 		.align	2
+ 176      74636865 
+ 176      730A6F66 
+ 176      20746865 
+ 176      20636172 
+ 177 030c 77697468 	.LC65:
+ 177      6F757420 
+ 177      74686573 
+ 177      65207377 
+ 177      69746368 
+ 178 0325 000000   		.ascii	"Card-presence detection by socket-switch : \000"
+ 179              		.align	2
+ 180 0328 43617264 	.LC67:
+ 180      2D707265 
+ 180      73656E63 
+ 180      65206465 
+ 180      74656374 
+ 181              		.ascii	"not detected\012\000"
+ 182              		.align	2
+ 183 0354 6E6F7420 	.LC69:
+ 183      64657465 
+ 183      63746564 
+ 183      0A00
+ 184 0362 0000     		.ascii	"detected\012\000"
+ 185              		.align	2
+ 186 0364 64657465 	.LC71:
+ 186      63746564 
+ 186      0A00
+ 187 036e 0000     		.ascii	"Write-protection detection by socket-switch : \000"
+ 188              		.align	2
+ 189 0370 57726974 	.LC73:
+ 189      652D7072 
+ 189      6F746563 
+ 189      74696F6E 
+ 189      20646574 
+ 190 039f 00       		.ascii	"protected\012\000"
+ 191              		.align	2
+ 192 03a0 70726F74 	.LC75:
+ 192      65637465 
+ 192      640A00
+ 193 03ab 00       		.ascii	"not protected\012\000"
+ 194              		.align	2
+ 195 03ac 6E6F7420 	.LC77:
+ 195      70726F74 
+ 195      65637465 
+ 195      640A00
+ 196 03bb 00       		.ascii	"Invalid Choice\012\000"
+ 197              		.align	2
+ 198 03bc 496E7661 	.LC79:
+ 198      6C696420 
+ 198      43686F69 
+ 198      63650A00 
+ 199              		.ascii	"** Test Menu ** (testfile: %s)\012\000"
+ 200              		.align	2
+ 201 03cc 2A2A2054 	.LC81:
+ 201      65737420 
+ 201      4D656E75 
+ 201      202A2A20 
+ 201      28746573 
+ 202              		.ascii	"(1) Card-init\012\000"
+ 203              		.align	2
+ 204 03ec 28312920 	.LC83:
+ 204      43617264 
+ 204      2D696E69 
+ 204      740A00
+ 205 03fb 00       		.ascii	"(2) List root directory\012\000"
+ 206              		.align	2
+ 207 03fc 28322920 	.LC85:
+ 207      4C697374 
+ 207      20726F6F 
+ 207      74206469 
+ 207      72656374 
+ 208 0415 000000   		.ascii	"(3) List content of testfile\012\000"
+ 209              		.align	2
+ 210 0418 28332920 	.LC87:
+ 210      4C697374 
+ 210      20636F6E 
+ 210      74656E74 
+ 210      206F6620 
+ 211 0436 0000     		.ascii	"(4) Append line to testfile\012\000"
+ 212              		.align	2
+ 213 0438 28342920 	.LC89:
+ 213      41707065 
+ 213      6E64206C 
+ 213      696E6520 
+ 213      746F2074 
+ 214 0455 000000   		.ascii	"(5) Benchmark (a simple one...)\012\000"
+ 215              		.align	2
+ 216 0458 28352920 	.LC91:
+ 216      42656E63 
+ 216      686D6172 
+ 216      6B202861 
+ 216      2073696D 
+ 217 0479 000000   		.ascii	"(6) Check socket switches (CP/WP)\012\000"
+ 218              		.align	2
+ 219 047c 28362920 	.LC93:
+ 219      43686563 
+ 219      6B20736F 
+ 219      636B6574 
+ 219      20737769 
+ 220 049f 00       		.ascii	"(7) LED1 on\012\000"
+ 221              		.align	2
+ 222 04a0 28372920 	.LC95:
+ 222      4C454431 
+ 222      206F6E0A 
+ 222      00
+ 223 04ad 000000   		.ascii	"(8) LED1 off\012\000"
+ 224              		.align	2
+ 225 04b0 28382920 	.LC97:
+ 225      4C454431 
+ 225      206F6666 
+ 225      0A00
+ 226 04be 0000     		.ascii	"Select > \000"
+ 227              		.align	2
+ 228 04c0 53656C65 	.LC47:
+ 228      6374203E 
+ 228      2000
+ 229 04ca 0000     		.ascii	"bm2.txt\000"
+ 230              		.section	.text.main,"ax",%progbits
+ 231 04cc 626D322E 		.align	2
+ 231      74787400 
+ 232              		.global	main
+ 233              		.code 16
+ 234              		.thumb_func
+ 236              	main:
+ 237              	.LFB305:
+ 238              		.loc 1 265 0
+ 239              		push	{r4, r5, r6, r7, lr}
+ 134:main.c        **** 
+ 135:main.c        **** static void listrootdir(void)
+ 136:main.c        **** {
+ 137:main.c        **** 	signed char res;
+ 138:main.c        **** 	
+ 139:main.c        **** 	iprintf("CARD init...");
+ 140:main.c        **** 	if ( ( res = efs_init( &efs, 0 ) ) != 0 ) {
+ 141:main.c        **** 		iprintf("failed with %i\n",res);
+ 142:main.c        **** 	}
+ 143:main.c        **** 	else {
+ 144:main.c        **** 		led1(1);
+ 145:main.c        **** 		iprintf("ok\n");
+ 146:main.c        **** 		iprintf("\nDirectory of 'root':\n");
+ 147:main.c        **** 		ls_openDir( &list, &(efs.myFs) , "/");
+ 148:main.c        **** 		while ( ls_getNext( &list ) == 0 ) {
+ 149:main.c        **** 			list.currentEntry.FileName[LIST_MAXLENFILENAME-1] = '\0';
+ 150:main.c        **** 			iprintf( "%s ( %li bytes )\n" ,
+ 151:main.c        **** 				list.currentEntry.FileName,
+ 152:main.c        **** 				list.currentEntry.FileSize ) ;
+ 153:main.c        **** 		}
+ 154:main.c        **** 		fs_umount( &efs.myFs ) ;
+ 155:main.c        **** 		led1(0);
+ 156:main.c        **** 	}
+ 157:main.c        **** }
+ 158:main.c        **** 
+ 159:main.c        **** static void listfilecontent(void)
+ 160:main.c        **** {
+ 161:main.c        **** 	signed char res;
+ 162:main.c        **** 	
+ 163:main.c        **** 	iprintf("CARD init...");
+ 164:main.c        **** 	if ( ( res = efs_init( &efs, 0 ) ) != 0 ) {
+ 165:main.c        **** 		iprintf("failed with %i\n",res);
+ 166:main.c        **** 	}
+ 167:main.c        **** 	else {
+ 168:main.c        **** 		led1(1);
+ 169:main.c        **** 		iprintf("ok\n");
+ 170:main.c        **** 		if ( file_fopen( &filer, &efs.myFs , LogFileName , 'r' ) == 0 ) {
+ 171:main.c        **** 			iprintf("\nFile %s open. Content:\n", LogFileName);
+ 172:main.c        **** 			while ( ( e = file_read( &filer, 512, buf ) ) != 0 ) {
+ 173:main.c        **** 				buf[e]='\0';
+ 174:main.c        **** 				AT91F_DBGU_Printk((char*)buf);
+ 175:main.c        **** 			}
+ 176:main.c        **** 			iprintf("\n");
+ 177:main.c        **** 			file_fclose( &filer );
+ 178:main.c        **** 		}
+ 179:main.c        **** 		fs_umount( &efs.myFs ) ;
+ 180:main.c        **** 		led1(0);
+ 181:main.c        **** 	}
+ 182:main.c        **** }
+ 183:main.c        **** 
+ 184:main.c        **** static void append(void)
+ 185:main.c        **** {
+ 186:main.c        **** 	signed char res;
+ 187:main.c        **** 	
+ 188:main.c        **** 	iprintf("CARD init...");
+ 189:main.c        **** 	if ( ( res = efs_init( &efs, 0 ) ) != 0 ) {
+ 190:main.c        **** 		iprintf("failed with %i\n",res);
+ 191:main.c        **** 	}
+ 192:main.c        **** 	else {
+ 193:main.c        **** 		led1(1);
+ 194:main.c        **** 		iprintf("ok\n");
+ 195:main.c        **** 		if ( file_fopen( &filew, &efs.myFs , LogFileName , 'a' ) == 0 ) {
+ 196:main.c        **** 			iprintf("\nFile %s open for append. Appending...", LogFileName);
+ 197:main.c        **** 			strcpy((char*)buf, "Martin hat's angehaengt\r\n");
+ 198:main.c        **** 			if ( file_write( &filew, strlen((char*)buf), buf ) == strlen((char*)buf) ) {
+ 199:main.c        **** 				iprintf("ok\n");
+ 200:main.c        **** 			}
+ 201:main.c        **** 			else {
+ 202:main.c        **** 				iprintf("failed\n", LogFileName);
+ 203:main.c        **** 			}
+ 204:main.c        **** 			file_fclose( &filew );
+ 205:main.c        **** 		}
+ 206:main.c        **** 		fs_umount( &efs.myFs ) ;
+ 207:main.c        **** 		led1(0);
+ 208:main.c        **** 	}
+ 209:main.c        **** }
+ 210:main.c        **** 
+ 211:main.c        **** #ifndef OX_SAM7_P
+ 212:main.c        **** #warning CP and WP defined for the SAM7-P eval-board
+ 213:main.c        **** #endif
+ 214:main.c        **** /* CP is at PA15 on SAM7-P eval-board, on-board ext. pull-up 
+ 215:main.c        ****    WP is at PA16 on SAM7-P eval-board, on-board ext. pull-up */
+ 216:main.c        **** #define CP_INP           AT91C_PIO_PA15 
+ 217:main.c        **** #define CP_HASEXTPULLUP  1
+ 218:main.c        **** #define WP_INP           AT91C_PIO_PA16
+ 219:main.c        **** #define WP_HASEXTPULLUP  1
+ 220:main.c        **** 
+ 221:main.c        **** static void check_wpcp(void)
+ 222:main.c        **** {
+ 223:main.c        **** 	unsigned long reg;
+ 224:main.c        **** 	AT91PS_PIO  pPIOA = AT91C_BASE_PIOA;
+ 225:main.c        **** 	
+ 226:main.c        **** 	// disable internal Pull-Ups if needed
+ 227:main.c        **** 	if (CP_HASEXTPULLUP) {
+ 228:main.c        **** 		pPIOA->PIO_PPUDR = CP_INP;
+ 229:main.c        **** 	}
+ 230:main.c        **** 	if (WP_HASEXTPULLUP) {
+ 231:main.c        **** 		pPIOA->PIO_PPUDR = WP_INP;
+ 232:main.c        **** 	}
+ 233:main.c        **** 	// iprintf("Pull-Up-Status 0x%08x\n", pPIOA->PIO_PPUSR);
+ 234:main.c        **** 	
+ 235:main.c        **** 	// configure as inputs
+ 236:main.c        **** 	pPIOA->PIO_ODR = CP_INP | WP_INP;
+ 237:main.c        **** 	// enable control of pins by PIO
+ 238:main.c        **** 	pPIOA->PIO_PER = CP_INP | WP_INP;
+ 239:main.c        **** 
+ 240:main.c        **** 	iprintf("The board my not offer connections to the WP and CP switches\n"
+ 241:main.c        **** 	        "of the card-socket.\n"
+ 242:main.c        **** 	        "EFSL will work without these switches.\n");
+ 243:main.c        **** 	
+ 244:main.c        **** 	// read status
+ 245:main.c        **** 	reg = pPIOA->PIO_PDSR;
+ 246:main.c        **** 	// iprintf("Input-Status 0x%08x\n", reg);
+ 247:main.c        **** 	iprintf("Card-presence detection by socket-switch : ");
+ 248:main.c        **** 	if ( reg & CP_INP ) {
+ 249:main.c        **** 		iprintf("not detected\n");
+ 250:main.c        **** 	}
+ 251:main.c        **** 	else {
+ 252:main.c        **** 		iprintf("detected\n");
+ 253:main.c        **** 		iprintf("Write-protection detection by socket-switch : ");
+ 254:main.c        **** 		if ( reg & WP_INP ) {
+ 255:main.c        **** 			iprintf("protected\n");
+ 256:main.c        **** 		}
+ 257:main.c        **** 		else {
+ 258:main.c        **** 			iprintf("not protected\n");
+ 259:main.c        **** 		}
+ 260:main.c        **** 	}
+ 261:main.c        **** }
+ 262:main.c        **** 
+ 263:main.c        **** 
+ 264:main.c        **** int main(void)
+ 265:main.c        **** {
+ 240              	2]
+ 241 0000 F0B5     		.loc 1 278 0
+ 242              		str	r3, [r2, #16]
+ 243              		.loc 1 281 0
+ 266:main.c        **** 	int drawmenu;
+ 267:main.c        **** 	unsigned int choice;
+ 268:main.c        **** 	
+ 269:main.c        **** 	AT91PS_PMC  pPMC  = AT91C_BASE_PMC;
+ 270:main.c        **** 	AT91PS_PIO  pPIOA = AT91C_BASE_PIOA;
+ 271:main.c        **** 	AT91PS_RSTC pRSTC = AT91C_BASE_RSTC;
+ 272:main.c        **** 	
+ 273:main.c        **** 	// Enable the clock for PIO and UART0
+ 274:main.c        **** 	pPMC->PMC_PCER = ( ( 1 << AT91C_ID_PIOA ) | ( 1 << AT91C_ID_US0 ) ); // n.b. IDs are just bit-numb
+ 244              		r3, [r2, #48]
+ 245 0002 D94B     		.loc 1 284 0
+ 246 0004 4422     		ldr	r2, .L73+8
+ 247 0006 1A61     		ldr	r3, .L73+12
+ 275:main.c        **** 	
+ 276:main.c        **** 	// Configure the PIO Lines corresponding to LED1 to LED4
+ 277:main.c        **** 	pPIOA->PIO_PER = LED_MASK; // pins controlled by PIO (GPIO)
+ 248              	c 1 265 0
+ 249 0008 D84A     		sub	sp, sp, #12
+ 250 000a C023     	.LCFI2:
+ 251 000c DB02     	.LVL9:
+ 252 000e 1360     		.loc 1 284 0
+ 278:main.c        **** 	pPIOA->PIO_OER = LED_MASK; // pins outputs
+ 253              	r2, [r3, #8]
+ 254 0010 1361     		.loc 1 286 0
+ 279:main.c        **** 	
+ 280:main.c        **** 	// Turn off the LEDs. Low Active: set bits to turn off 
+ 281:main.c        **** 	pPIOA->PIO_SODR = LED_MASK;
+ 255              	l	systime_init
+ 256 0012 1363     		.loc 1 288 0
+ 282:main.c        **** 	
+ 283:main.c        **** 	// enable reset-key on demo-board 
+ 284:main.c        **** 	pRSTC->RSTC_RMR = (0xA5000000 | AT91C_RSTC_URSTEN);
+ 257              	l	AT91F_DBGU_Init
+ 258 0014 D64A     	.LBB6:
+ 259 0016 D74B     	.LBB7:
+ 260              		.file 2 "./common/swi.h"
+ 261 0018 83B0     		.loc 2 68 0
+ 262              		swi 1     
+ 263              		mov r3,r0  
+ 264              		
+ 265 001a 9A60     	.LVL10:
+ 285:main.c        **** 
+ 286:main.c        **** 	systime_init();
+ 266              	
+ 267 001c FFF7FEFF 	.LBE7:
+ 287:main.c        **** 
+ 288:main.c        **** 	AT91F_DBGU_Init();
+ 268              	LBE6:
+ 269 0020 FFF7FEFF 		.loc 1 292 0
+ 270              		ldr	r0, .L73+16
+ 271              		bl	iprintf
+ 272              	.LVL11:
+   1:./common/swi.h **** /* done by Martin Thomas */
+   2:./common/swi.h **** 
+   3:./common/swi.h **** /* This needs more testing... */
+   4:./common/swi.h **** 
+   5:./common/swi.h **** #ifndef SWI_H_
+   6:./common/swi.h **** #define SWI_H_
+   7:./common/swi.h **** 
+   8:./common/swi.h **** #include "swi_numbers.h"
+   9:./common/swi.h **** 
+  10:./common/swi.h **** static inline unsigned long do_SWI( const int swi_num, 
+  11:./common/swi.h **** 	unsigned long par0,
+  12:./common/swi.h **** 	unsigned long par1,
+  13:./common/swi.h **** 	unsigned long par2,
+  14:./common/swi.h **** 	unsigned long par3 )
+  15:./common/swi.h **** {
+  16:./common/swi.h **** 	unsigned long ret_val;
+  17:./common/swi.h **** 
+  18:./common/swi.h **** 	asm volatile (
+  19:./common/swi.h **** 		"mov r0, %2 \n\t" \
+  20:./common/swi.h **** 		"mov r1, %3 \n\t" \
+  21:./common/swi.h **** 		"mov r2, %4 \n\t" \
+  22:./common/swi.h **** 		"mov r3, %5 \n\t" \
+  23:./common/swi.h **** 		"swi %a1    \n\t" \
+  24:./common/swi.h **** 		"mov %0, r0 \n\t" \
+  25:./common/swi.h **** 		:	"=r" (ret_val)
+  26:./common/swi.h **** 		:	"I" ((const int)swi_num), 
+  27:./common/swi.h **** 			"r" (par0), "r" (par1), "r" (par2), "r" (par3)
+  28:./common/swi.h **** 		:	"r0", "r1", "r2", "r3", "ip", "lr", "memory", "cc"
+  29:./common/swi.h **** 	);
+  30:./common/swi.h **** 
+  31:./common/swi.h **** 	return ret_val;
+  32:./common/swi.h **** }
+  33:./common/swi.h **** 
+  34:./common/swi.h **** #define SWI_CALL(MY_SWI_ID) \
+  35:./common/swi.h **** 	asm volatile( \
+  36:./common/swi.h **** 	"swi %a0     \n\t" \
+  37:./common/swi.h **** 	: : "I" (MY_SWI_ID) : "lr")
+  38:./common/swi.h **** 
+  39:./common/swi.h **** #define MY_SWI_CALL_RES(MY_SWI_ID, MY_RESULT) \
+  40:./common/swi.h **** 	asm volatile( \
+  41:./common/swi.h **** 	"swi %a1     \n\t" \
+  42:./common/swi.h **** 	"mov %0,r0  \n\t" \
+  43:./common/swi.h **** 	: "=r" (MY_RESULT) : "I" (MY_SWI_ID) : "r0", "lr" )
+  44:./common/swi.h **** 
+  45:./common/swi.h **** #define MY_SWI_CALL_PARAM(MY_SWI_ID, MY_PARAM, MY_RESULT) \
+  46:./common/swi.h **** 	asm volatile( \
+  47:./common/swi.h **** 	"mov r0,%1  \t\n" \
+  48:./common/swi.h **** 	"swi %a2     \n\t" \
+  49:./common/swi.h **** 	"mov %0,r0  \n\t" \
+  50:./common/swi.h **** 	: "=r" (MY_RESULT) : "r" (MY_PARAM), "I" (MY_SWI_ID) : "r0", "lr" )
+  51:./common/swi.h **** 
+  52:./common/swi.h **** static inline unsigned long IntGetCPSR(void)
+  53:./common/swi.h **** {	
+  54:./common/swi.h **** 	unsigned long res; 
+  55:./common/swi.h **** 	MY_SWI_CALL_RES(SWI_NUM_GET_CPSR, res);
+  56:./common/swi.h **** 	return res;
+  57:./common/swi.h **** }
+  58:./common/swi.h **** 
+  59:./common/swi.h **** static inline unsigned long IntDisable(void)
+  60:./common/swi.h **** {
+  61:./common/swi.h **** 	unsigned long res; 
+  62:./common/swi.h **** 	MY_SWI_CALL_RES(SWI_NUM_IRQ_DIS, res);
+  63:./common/swi.h **** 	return res;
+  64:./common/swi.h **** }
+  65:./common/swi.h **** 
+  66:./common/swi.h **** static inline unsigned long IntEnable(void) {
+  67:./common/swi.h **** 	unsigned long res; 
+  68:./common/swi.h **** 	MY_SWI_CALL_RES(SWI_NUM_IRQ_EN, res);
+ 273              	 1 297 0
+ 274 0024 01DF     		ldr	r0, .L73+20
+ 275 0026 031C     		bl	efsl_debug_devopen_arm
+ 276              		b	.L9
+ 277              	.LVL12:
+ 278              	.L10:
+ 279              		.loc 1 318 0
+ 280              		ldr	r0, .L73+24
+ 289:main.c        **** 	
+ 290:main.c        **** 	IntEnable(); // enable INT-exceptions
+ 291:main.c        **** 	
+ 292:main.c        **** 	iprintf("\n\nAT91SAM7 Filesystem-Demo (P:AT91SAM7S L:efsl)\n"
+ 281              	l	iprintf
+ 282 0028 D348     		.loc 1 320 0
+ 283 002a FFF7FEFF 		ldr	r3, .L73+28
+ 284              		ldr	r3, [r3]
+ 293:main.c        **** 	        "efsl AT91-Interface and this Demo-Application\n"
+ 294:main.c        **** 	        "done by Martin Thomas, Kaiserslautern, Germany\n\n");
+ 295:main.c        **** 	
+ 296:main.c        **** 	/* init efsl debug-output */
+ 297:main.c        **** 	efsl_debug_devopen_arm(AT91F_DBGU_putc);
+ 285              		r0, [r3, #8]
+ 286 002e D348     		bl	fflush
+ 287 0030 FFF7FEFF 		.loc 1 321 0
+ 288 0034 F8E1     		ldr	r0, .L73+32
+ 289              		add	r1, sp, #8
+ 290              		bl	AT91F_DBGU_scanf
+ 298:main.c        **** 	
+ 299:main.c        **** 	drawmenu = 1;
+ 300:main.c        **** 
+ 301:main.c        **** 	// main-loop
+ 302:main.c        **** 	while (1) {
+ 303:main.c        **** 		
+ 304:main.c        **** 		if ( drawmenu ) {
+ 305:main.c        **** 			iprintf("** Test Menu ** (testfile: %s)\n", LogFileName);
+ 306:main.c        **** 			iprintf("(1) Card-init\n");
+ 307:main.c        **** 			iprintf("(2) List root directory\n");
+ 308:main.c        **** 			iprintf("(3) List content of testfile\n");
+ 309:main.c        **** 			iprintf("(4) Append line to testfile\n");
+ 310:main.c        **** 			iprintf("(5) Benchmark (a simple one...)\n");
+ 311:main.c        **** 			iprintf("(6) Check socket switches (CP/WP)\n");
+ 312:main.c        **** 			iprintf("(7) LED1 on\n");
+ 313:main.c        **** 			iprintf("(8) LED1 off\n");
+ 314:main.c        **** 			iprintf("Select > ");
+ 315:main.c        **** 			drawmenu = 0;
+ 316:main.c        **** 		}
+ 317:main.c        **** 		else {
+ 318:main.c        **** 			iprintf("Select (0 shows menu) > ");
+ 291              	1 322 0
+ 292 0036 D248     		ldr	r0, .L73+36
+ 293              		ldr	r1, [sp, #8]
+ 294 0038 FFF7FEFF 		bl	iprintf
+ 319:main.c        **** 		}
+ 320:main.c        **** 		fflush(stdout);
+ 295              	c 1 324 0
+ 296 003c D14B     		ldr	r3, [sp, #8]
+ 297 003e 1B68     		cmp	r3, #8
+ 298 0040 9868     		bls	.LCB157
+ 299 0042 FFF7FEFF 		b	.L12	@long jump
+ 321:main.c        **** 		AT91F_DBGU_scanf("%i", &choice);
+ 300              	57:
+ 301 0046 D048     	.LVL13:
+ 302 0048 02A9     		ldr	r2, .L73+40
+ 303 004a FFF7FEFF 		lsl	r3, r3, #2
+ 322:main.c        **** 		iprintf("Selected %i\n", choice);
+ 304              	14:
+ 305 004e CF48     		ldr	r3, [r3, r2]
+ 306 0050 0299     		mov	pc, r3
+ 307 0052 FFF7FEFF 		.section	.rodata.main,"a",%progbits
+ 323:main.c        **** 
+ 324:main.c        **** 		switch (choice) {
+ 308              	ign	2
+ 309 0056 029B     		.align	2
+ 310 0058 082B     	.L21:
+ 311 005a 00D9     		.word	.L9
+ 312 005c 7FE1     		.word	.L13
+ 313              		.word	.L14
+ 314              		.word	.L15
+ 315 005e CC4A     		.word	.L16
+ 316 0060 9B00     		.word	.L17
+ 317              		.word	.L18
+ 318 0062 9B58     		.word	.L19
+ 319 0064 9F46     		.word	.L20
+ 320              		.section	.text.main
+ 321              	.L13:
+ 322              		.loc 1 329 0
+ 323              		bl	initcard
+ 324 0000 28040000 		b	.L10
+ 325 0004 66000000 	.L14:
+ 326 0008 6C000000 	.LBB8:
+ 327 000c C6000000 	.LBB9:
+ 328 0010 3C010000 		.loc 1 139 0
+ 329 0014 CC010000 		ldr	r0, .L73+44
+ 330 0018 06030000 		bl	iprintf
+ 331 001c 4A030000 		.loc 1 140 0
+ 332 0020 54030000 		ldr	r4, .L73+48
+ 333              	.LVL15:
+ 334              		mov	r1, #0
+ 325:main.c        **** 		case 0 :
+ 326:main.c        **** 			drawmenu = 1;
+ 327:main.c        **** 			break;
+ 328:main.c        **** 		case 1 :
+ 329:main.c        **** 			initcard();
+ 335              	sl	r0, r0, #24
+ 336 0066 FFF7FEFF 		lsr	r1, r0, #24
+ 337 006a E4E7     	.LVL16:
+ 338              		cmp	r1, #0
+ 339              		bne	.L66
+ 340              	.LBB10:
+ 341              	.LBB11:
+ 342 006c C948     		.loc 1 37 0
+ 343 006e FFF7FEFF 		ldr	r2, .L73+4
+ 344              		mov	r3, #128
+ 345 0072 C94C     		lsl	r3, r3, #11
+ 346              		str	r3, [r2, #52]
+ 347 0074 0021     	.LBE11:
+ 348 0076 201C     	.LBE10:
+ 349 0078 FFF7FEFF 		.loc 1 145 0
+ 350 007c 0006     		ldr	r0, .L73+52
+ 351 007e 010E     		bl	iprintf
+ 352              	.LVL17:
+ 353 0080 0029     		.loc 1 146 0
+ 354 0082 67D1     		ldr	r0, .L73+56
+ 355              		bl	iprintf
+ 356              		.loc 1 147 0
+ 357              		ldr	r3, .L73+60
+ 358 0084 B94A     		ldr	r2, .L73+64
+ 359 0086 8023     		add	r1, r4, r3
+ 360 0088 DB02     		ldr	r0, .L73+68
+ 361 008a 5363     		bl	ls_openDir
+ 362              		b	.L24
+ 363              	.L25:
+ 364              		.loc 1 150 0
+ 365 008c C348     		mov	r1, r4
+ 366 008e FFF7FEFF 		.loc 1 149 0
+ 367              		strb	r0, [r4, #19]
+ 368              		.loc 1 150 0
+ 369 0092 C348     		ldr	r2, [r4, #20]
+ 370 0094 FFF7FEFF 		ldr	r0, .L73+72
+ 371              		add	r1, r1, #8
+ 372 0098 C24B     		bl	iprintf
+ 373 009a C34A     	.L24:
+ 374 009c E118     		.loc 1 148 0
+ 375 009e C348     		ldr	r4, .L73+68
+ 376 00a0 FFF7FEFF 		mov	r0, r4
+ 377 00a4 06E0     		bl	ls_getNext
+ 378              		lsl	r0, r0, #24
+ 379              		lsr	r0, r0, #24
+ 380 00a6 211C     		cmp	r0, #0
+ 381              		beq	.L25
+ 382 00a8 E074     		b	.L36
+ 383              	.LVL18:
+ 384 00aa 6269     	.L15:
+ 385 00ac C048     	.LBE9:
+ 386 00ae 0831     	.LBE8:
+ 387 00b0 FFF7FEFF 	.LBB12:
+ 388              	.LBB13:
+ 389              		.loc 1 163 0
+ 390 00b4 BD4C     		ldr	r0, .L73+44
+ 391 00b6 201C     		bl	iprintf
+ 392 00b8 FFF7FEFF 		.loc 1 164 0
+ 393 00bc 0006     		ldr	r4, .L73+48
+ 394 00be 000E     	.LVL19:
+ 395 00c0 0028     		mov	r1, #0
+ 396 00c2 F0D0     		mov	r0, r4
+ 397 00c4 7EE0     		bl	efs_init
+ 398              		lsl	r0, r0, #24
+ 399              		lsr	r1, r0, #24
+ 400              	.LVL20:
+ 401              		cmp	r1, #0
+ 402              		bne	.L66
+ 403              	.LBB14:
+ 404              	.LBB15:
+ 405 00c6 B348     		.loc 1 37 0
+ 406 00c8 FFF7FEFF 		ldr	r2, .L73+4
+ 407              		mov	r3, #128
+ 408 00cc B24C     		lsl	r3, r3, #11
+ 409              		str	r3, [r2, #52]
+ 410 00ce 0021     	.LBE15:
+ 411 00d0 201C     	.LBE14:
+ 412 00d2 FFF7FEFF 		.loc 1 169 0
+ 413 00d6 0006     		ldr	r0, .L73+52
+ 414 00d8 010E     		bl	iprintf
+ 415              	.LVL21:
+ 416 00da 0029     		.loc 1 170 0
+ 417 00dc 3AD1     		ldr	r3, .L73+60
+ 418              		add	r1, r4, r3
+ 419              		ldr	r4, .L73+76
+ 420              		ldr	r0, .L73+80
+ 421 00de A34A     		mov	r2, r4
+ 422 00e0 8023     		mov	r3, #114
+ 423 00e2 DB02     		bl	file_fopen
+ 424 00e4 5363     		lsl	r0, r0, #24
+ 425              		cmp	r0, #0
+ 426              		bne	.L36
+ 427              		.loc 1 171 0
+ 428 00e6 AD48     		mov	r1, r4
+ 429 00e8 FFF7FEFF 		ldr	r0, .L73+84
+ 430              		bl	iprintf
+ 431              		b	.L31
+ 432 00ec AD4B     	.L32:
+ 433 00ee E118     		.loc 1 173 0
+ 434 00f0 B04C     		mov	r3, #0
+ 435 00f2 B148     		strb	r3, [r0, r4]
+ 436 00f4 221C     		.loc 1 174 0
+ 437 00f6 7223     		mov	r0, r4
+ 438 00f8 FFF7FEFF 		bl	AT91F_DBGU_Printk
+ 439 00fc 0006     	.L31:
+ 440 00fe 0028     		.loc 1 172 0
+ 441 0100 60D1     		ldr	r5, .L73+80
+ 442              		ldr	r4, .L73+88
+ 443 0102 211C     		mov	r1, #128
+ 444 0104 AD48     		mov	r0, r5
+ 445 0106 FFF7FEFF 		lsl	r1, r1, #2
+ 446 010a 04E0     		mov	r2, r4
+ 447              		bl	file_read
+ 448              		ldr	r3, .L73+92
+ 449 010c 0023     		lsl	r0, r0, #16
+ 450 010e 0355     		lsr	r0, r0, #16
+ 451              		strh	r0, [r3]
+ 452 0110 201C     		cmp	r0, #0
+ 453 0112 FFF7FEFF 		bne	.L32
+ 454              		.loc 1 176 0
+ 455              		ldr	r0, .L73+96
+ 456 0116 A84D     		bl	iprintf
+ 457 0118 A94C     		.loc 1 177 0
+ 458 011a 8021     		mov	r0, r5
+ 459 011c 281C     		b	.L72
+ 460 011e 8900     	.LVL22:
+ 461 0120 221C     	.L16:
+ 462 0122 FFF7FEFF 	.LBE13:
+ 463 0126 A74B     	.LBE12:
+ 464 0128 0004     	.LBB16:
+ 465 012a 000C     	.LBB17:
+ 466 012c 1880     		.loc 1 188 0
+ 467 012e 0028     		ldr	r0, .L73+44
+ 468 0130 ECD1     		bl	iprintf
+ 469              		.loc 1 189 0
+ 470 0132 A548     		ldr	r4, .L73+48
+ 471 0134 FFF7FEFF 	.LVL23:
+ 472              		mov	r1, #0
+ 473 0138 281C     		mov	r0, r4
+ 474 013a 41E0     		bl	efs_init
+ 475              		lsl	r0, r0, #24
+ 476              		lsr	r1, r0, #24
+ 477              	.LVL24:
+ 478              		cmp	r1, #0
+ 479              		beq	.L34
+ 480              	.LVL25:
+ 481              	.L66:
+ 482 013c 9548     		.loc 1 190 0
+ 483 013e FFF7FEFF 		ldr	r0, .L73+100
+ 484              		b	.L69
+ 485 0142 954C     	.LVL26:
+ 486              	.L34:
+ 487 0144 0021     	.LBB18:
+ 488 0146 201C     	.LBB19:
+ 489 0148 FFF7FEFF 		.loc 1 37 0
+ 490 014c 0006     		ldr	r2, .L73+4
+ 491 014e 010E     	.LBE19:
+ 492              	.LBE18:
+ 493 0150 0029     		.loc 1 194 0
+ 494 0152 01D0     		ldr	r7, .L73+52
+ 495              	.LVL27:
+ 496              	.LBB20:
+ 497              	.LBB21:
+ 498 0154 9D48     		.loc 1 37 0
+ 499 0156 47E0     		mov	r3, #128
+ 500              		lsl	r3, r3, #11
+ 501              		str	r3, [r2, #52]
+ 502              	.LBE21:
+ 503              	.LBE20:
+ 504              		.loc 1 194 0
+ 505 0158 844A     		mov	r0, r7
+ 506              		bl	iprintf
+ 507              	.LVL28:
+ 508              		.loc 1 195 0
+ 509 015a 904F     		ldr	r5, .L73+104
+ 510              		ldr	r0, .L73+60
+ 511              		ldr	r6, .L73+76
+ 512              	.LVL29:
+ 513              		add	r1, r4, r0
+ 514 015c 8023     		mov	r2, r6
+ 515 015e DB02     		mov	r0, r5
+ 516 0160 5363     		mov	r3, #97
+ 517              		bl	file_fopen
+ 518              		lsl	r0, r0, #24
+ 519              		cmp	r0, #0
+ 520 0162 381C     		bne	.L36
+ 521 0164 FFF7FEFF 		.loc 1 196 0
+ 522              		mov	r1, r6
+ 523              		ldr	r0, .L73+108
+ 524 0168 994D     		bl	iprintf
+ 525 016a 8E48     		.loc 1 197 0
+ 526 016c 914E     		ldr	r4, .L73+88
+ 527              		ldr	r1, .L73+112
+ 528 016e 2118     		mov	r0, r4
+ 529 0170 321C     		bl	strcpy
+ 530 0172 281C     		.loc 1 198 0
+ 531 0174 6123     		mov	r0, r4
+ 532 0176 FFF7FEFF 		bl	strlen
+ 533 017a 0006     		mov	r2, r4
+ 534 017c 0028     		mov	r1, r0
+ 535 017e 21D1     		mov	r0, r5
+ 536              		bl	file_write
+ 537 0180 311C     		mov	r5, r0
+ 538 0182 9448     		mov	r0, r4
+ 539 0184 FFF7FEFF 		bl	strlen
+ 540              		cmp	r5, r0
+ 541 0188 8D4C     		bne	.L38
+ 542 018a 9349     		.loc 1 199 0
+ 543 018c 201C     		mov	r0, r7
+ 544 018e FFF7FEFF 		bl	iprintf
+ 545              		b	.L40
+ 546 0192 201C     	.L38:
+ 547 0194 FFF7FEFF 		.loc 1 202 0
+ 548 0198 221C     		ldr	r0, .L73+116
+ 549 019a 011C     		mov	r1, r6
+ 550 019c 281C     		bl	iprintf
+ 551 019e FFF7FEFF 	.L40:
+ 552 01a2 051C     		.loc 1 204 0
+ 553 01a4 201C     		ldr	r0, .L73+104
+ 554 01a6 FFF7FEFF 	.LVL30:
+ 555 01aa 8542     	.L72:
+ 556 01ac 03D1     		bl	file_fclose
+ 557              	.L36:
+ 558 01ae 381C     		.loc 1 206 0
+ 559 01b0 FFF7FEFF 		ldr	r0, .L73+120
+ 560 01b4 03E0     		bl	fs_umount
+ 561              		b	.L20
+ 562              	.LVL31:
+ 563 01b6 8948     	.L17:
+ 564 01b8 311C     	.LBE17:
+ 565 01ba FFF7FEFF 	.LBE16:
+ 566              	.LBB22:
+ 567              	.LBB23:
+ 568 01be 8448     		.loc 1 44 0
+ 569              		ldr	r3, .L73+124
+ 570              		.loc 1 49 0
+ 571 01c0 FFF7FEFF 		ldr	r5, .L73+48
+ 572              		.loc 1 44 0
+ 573              		mov	r2, sp
+ 574 01c4 8648     		ldmia	r3!, {r0, r1}
+ 575 01c6 FFF7FEFF 		stmia	r2!, {r0, r1}
+ 576 01ca C3E0     		.loc 1 49 0
+ 577              		mov	r1, #0
+ 578              		mov	r0, r5
+ 579              		bl	efs_init
+ 580              		lsl	r0, r0, #24
+ 581              		lsr	r1, r0, #24
+ 582              	.LVL32:
+ 583              		cmp	r1, #0
+ 584 01cc 854B     		beq	.L41
+ 585              		.loc 1 50 0
+ 586 01ce 724D     		ldr	r0, .L73+128
+ 587              	.LVL33:
+ 588 01d0 6A46     	.L69:
+ 589 01d2 03CB     	.LVL34:
+ 590 01d4 03C2     		lsl	r1, r1, #24
+ 591              	.LVL35:
+ 592 01d6 0021     		asr	r1, r1, #24
+ 593 01d8 281C     		bl	iprintf
+ 594 01da FFF7FEFF 		b	.L10
+ 595 01de 0006     	.LVL36:
+ 596 01e0 010E     	.L41:
+ 597              		.loc 1 54 0
+ 598 01e2 0029     		ldr	r1, .L73+60
+ 599 01e4 05D0     	.LVL37:
+ 600              		add	r5, r5, r1
+ 601 01e6 8048     		mov	r0, r5
+ 602              		mov	r1, sp
+ 603              		bl	rmfile
+ 604              		.loc 1 56 0
+ 605 01e8 0906     		ldr	r0, .L73+104
+ 606              		mov	r1, r5
+ 607 01ea 0916     		mov	r2, sp
+ 608 01ec FFF7FEFF 		mov	r3, #119
+ 609 01f0 21E7     		bl	file_fopen
+ 610              		lsl	r0, r0, #24
+ 611              		cmp	r0, #0
+ 612              		bne	.L71
+ 613 01f2 6C49     		.loc 1 62 0
+ 614              		mov	r1, sp
+ 615 01f4 6D18     		mov	r2, #100
+ 616 01f6 281C     		ldr	r0, .L73+132
+ 617 01f8 6946     		bl	iprintf
+ 618 01fa FFF7FEFF 		.loc 1 67 0
+ 619              		bl	systime_get
+ 620 01fe 7448     		mov	r7, #0
+ 621 0200 291C     		mov	r6, r0
+ 622 0202 6A46     	.LVL38:
+ 623 0204 7723     		mov	r4, #0
+ 624 0206 FFF7FEFF 	.LVL39:
+ 625 020a 0006     	.L45:
+ 626 020c 0028     		.loc 1 70 0
+ 627 020e 48D1     		ldr	r0, .L73+104
+ 628              		mov	r1, #100
+ 629 0210 6946     		ldr	r2, .L73+88
+ 630 0212 6422     		bl	file_write
+ 631 0214 7548     		cmp	r0, #100
+ 632 0216 FFF7FEFF 		beq	.L46
+ 633              		mov	r4, #1
+ 634 021a FFF7FEFF 		b	.L48
+ 635 021e 0027     	.L46:
+ 636 0220 061C     		.loc 1 74 0
+ 637              		add	r7, r7, #100
+ 638 0222 0024     	.L48:
+ 639              		.loc 1 76 0
+ 640              		bl	systime_get
+ 641              		.loc 1 77 0
+ 642 0224 6A48     		ldr	r3, .L73+136
+ 643 0226 6421     		sub	r0, r0, r6
+ 644 0228 654A     		cmp	r0, r3
+ 645 022a FFF7FEFF 		bhi	.L49
+ 646 022e 6428     		cmp	r4, #0
+ 647 0230 01D0     		beq	.L45
+ 648 0232 0124     	.L49:
+ 649 0234 00E0     		.loc 1 79 0
+ 650              		ldr	r0, .L73+104
+ 651              		bl	file_fclose
+ 652 0236 6437     		.loc 1 80 0
+ 653              		ldr	r5, .L73+120
+ 654              		mov	r0, r5
+ 655 0238 FFF7FEFF 		bl	fs_flushFs
+ 656              		.loc 1 82 0
+ 657 023c 6C4B     		bl	systime_get
+ 658 023e 801B     		sub	r6, r0, r6
+ 659 0240 9842     	.LVL40:
+ 660 0242 01D8     		.loc 1 83 0
+ 661 0244 002C     		cmp	r4, #0
+ 662 0246 EDD0     		beq	.L51
+ 663              		.loc 1 84 0
+ 664              		ldr	r0, .L73+140
+ 665 0248 6148     		bl	iprintf
+ 666 024a FFF7FEFF 	.L51:
+ 667              		.loc 1 86 0
+ 668 024e 644D     		mov	r1, r6
+ 669 0250 281C     		mov	r0, r7
+ 670 0252 FFF7FEFF 		bl	__udivsi3
+ 671              		lsl	r3, r0, #5
+ 672 0256 FFF7FEFF 		sub	r3, r3, r0
+ 673 025a 861B     		lsl	r3, r3, #2
+ 674              		ldr	r4, .L73+144
+ 675              	.LVL41:
+ 676 025c 002C     		add	r3, r3, r0
+ 677 025e 02D0     		lsl	r3, r3, #3
+ 678              		lsr	r3, r3, #10
+ 679 0260 6448     		mov	r1, r7
+ 680 0262 FFF7FEFF 		mov	r2, r6
+ 681              		mov	r0, r4
+ 682              		bl	iprintf
+ 683 0266 311C     		.loc 1 90 0
+ 684 0268 381C     		mov	r1, sp
+ 685 026a FFF7FEFF 		mov	r2, #100
+ 686 026e 4301     		ldr	r0, .L73+148
+ 687 0270 1B1A     		bl	iprintf
+ 688 0272 9B00     		.loc 1 93 0
+ 689 0274 604C     		ldr	r0, .L73+80
+ 690              		mov	r1, r5
+ 691 0276 1B18     		mov	r2, sp
+ 692 0278 DB00     		mov	r3, #114
+ 693 027a 9B0A     		bl	file_fopen
+ 694 027c 391C     		lsl	r0, r0, #24
+ 695 027e 321C     		cmp	r0, #0
+ 696 0280 201C     		beq	.L53
+ 697 0282 FFF7FEFF 	.LVL42:
+ 698              	.L71:
+ 699 0286 6946     		.loc 1 94 0
+ 700 0288 6422     		ldr	r0, .L73+152
+ 701 028a 5C48     		mov	r1, sp
+ 702 028c FFF7FEFF 		bl	iprintf
+ 703              		.loc 1 95 0
+ 704 0290 4948     		mov	r0, r5
+ 705 0292 291C     		b	.L68
+ 706 0294 6A46     	.LVL43:
+ 707 0296 7223     	.L53:
+ 708 0298 FFF7FEFF 		.loc 1 101 0
+ 709 029c 0006     		bl	systime_get
+ 710 029e 0028     		mov	r6, #0
+ 711 02a0 05D0     	.LVL44:
+ 712              		mov	r5, r0
+ 713              	.LVL45:
+ 714              		b	.L55
+ 715 02a2 5748     	.L56:
+ 716 02a4 6946     		.loc 1 104 0
+ 717 02a6 FFF7FEFF 		add	r6, r6, r0
+ 718              	.L55:
+ 719 02aa 281C     		.loc 1 103 0
+ 720 02ac 28E0     		ldr	r4, .L73+80
+ 721              		mov	r1, #100
+ 722              		mov	r0, r4
+ 723              		ldr	r2, .L73+88
+ 724 02ae FFF7FEFF 		bl	file_read
+ 725 02b2 0026     		ldr	r3, .L73+92
+ 726              		lsl	r0, r0, #16
+ 727 02b4 051C     		lsr	r0, r0, #16
+ 728              		strh	r0, [r3]
+ 729 02b6 00E0     		cmp	r0, #0
+ 730              		bne	.L56
+ 731              		.loc 1 107 0
+ 732 02b8 3618     		mov	r0, r4
+ 733              		bl	file_fclose
+ 734              		.loc 1 109 0
+ 735 02ba 3F4C     		bl	systime_get
+ 736 02bc 6421     		sub	r4, r0, r5
+ 737 02be 201C     	.LVL46:
+ 738 02c0 3F4A     		.loc 1 110 0
+ 739 02c2 FFF7FEFF 		mov	r1, r4
+ 740 02c6 3F4B     		mov	r0, r6
+ 741 02c8 0004     		bl	__udivsi3
+ 742 02ca 000C     		lsl	r3, r0, #5
+ 743 02cc 1880     		sub	r3, r3, r0
+ 744 02ce 0028     		lsl	r3, r3, #2
+ 745 02d0 F2D1     		ldr	r5, .L73+156
+ 746              	.LVL47:
+ 747 02d2 201C     		add	r3, r3, r0
+ 748 02d4 FFF7FEFF 		lsl	r3, r3, #3
+ 749              		lsr	r3, r3, #10
+ 750 02d8 FFF7FEFF 		mov	r0, r5
+ 751 02dc 441B     		mov	r1, r6
+ 752              		mov	r2, r4
+ 753              		bl	iprintf
+ 754 02de 211C     		.loc 1 113 0
+ 755 02e0 301C     		ldr	r0, .L73+120
+ 756 02e2 FFF7FEFF 	.LVL48:
+ 757 02e6 4301     	.L68:
+ 758 02e8 1B1A     		bl	fs_umount
+ 759 02ea 9B00     		b	.L10
+ 760 02ec 454D     	.L18:
+ 761              	.LBE23:
+ 762 02ee 1B18     	.LBE22:
+ 763 02f0 DB00     	.LBB24:
+ 764 02f2 9B0A     	.LBB25:
+ 765 02f4 281C     		.loc 1 228 0
+ 766 02f6 311C     		ldr	r4, .L73+4
+ 767 02f8 221C     	.LVL49:
+ 768 02fa FFF7FEFF 		mov	r5, #128
+ 769              		.loc 1 231 0
+ 770 02fe 3848     		mov	r6, #128
+ 771              	.LVL50:
+ 772              		.loc 1 236 0
+ 773 0300 FFF7FEFF 		mov	r3, #192
+ 774 0304 97E6     		lsl	r3, r3, #9
+ 775              		.loc 1 228 0
+ 776              		lsl	r5, r5, #8
+ 777              		.loc 1 231 0
+ 778              		lsl	r6, r6, #9
+ 779              		.loc 1 228 0
+ 780              		str	r5, [r4, #96]
+ 781 0306 194C     		.loc 1 240 0
+ 782              		ldr	r0, .L73+160
+ 783 0308 8025     		.loc 1 231 0
+ 784              		str	r6, [r4, #96]
+ 785 030a 8026     		.loc 1 236 0
+ 786              		str	r3, [r4, #20]
+ 787              		.loc 1 238 0
+ 788 030c C023     		str	r3, [r4]
+ 789 030e 5B02     		.loc 1 240 0
+ 790              		bl	iprintf
+ 791 0310 2D02     		.loc 1 245 0
+ 792              		ldr	r4, [r4, #60]
+ 793 0312 7602     	.LVL51:
+ 794              		.loc 1 247 0
+ 795 0314 2566     		ldr	r0, .L73+164
+ 796              		bl	iprintf
+ 797 0316 3C48     		.loc 1 248 0
+ 798              		tst	r4, r5
+ 799 0318 2666     		beq	.L58
+ 800              		.loc 1 249 0
+ 801 031a 6361     		ldr	r0, .L73+168
+ 802              		b	.L67
+ 803 031c 2360     	.L58:
+ 804              		.loc 1 252 0
+ 805 031e FFF7FEFF 		ldr	r0, .L73+172
+ 806              		bl	iprintf
+ 807 0322 E46B     		.loc 1 253 0
+ 808              		ldr	r0, .L73+176
+ 809              		bl	iprintf
+ 810 0324 3948     		.loc 1 254 0
+ 811 0326 FFF7FEFF 		tst	r4, r6
+ 812              		beq	.L60
+ 813 032a 2C42     		.loc 1 255 0
+ 814 032c 01D0     		ldr	r0, .L73+180
+ 815              		b	.L67
+ 816 032e 3848     	.L60:
+ 817 0330 16E0     		.loc 1 258 0
+ 818              		ldr	r0, .L73+184
+ 819              		b	.L67
+ 820 0332 3848     	.LVL52:
+ 821 0334 FFF7FEFF 	.L19:
+ 822              	.LBE25:
+ 823 0338 3748     	.LBE24:
+ 824 033a FFF7FEFF 	.LBB26:
+ 825              	.LBB27:
+ 826 033e 3442     		.loc 1 37 0
+ 827 0340 01D0     		mov	r3, #128
+ 828              		ldr	r2, .L73+4
+ 829 0342 3648     		lsl	r3, r3, #11
+ 830 0344 0CE0     		str	r3, [r2, #52]
+ 831              		b	.L10
+ 832              	.L20:
+ 833 0346 3648     	.LBE27:
+ 834 0348 0AE0     	.LBE26:
+ 835              	.LBB28:
+ 836              	.LBB29:
+ 837              		.loc 1 38 0
+ 838              		mov	r3, #128
+ 839              		ldr	r2, .L73+4
+ 840              		lsl	r3, r3, #11
+ 841              		str	r3, [r2, #48]
+ 842 034a 8023     		b	.L10
+ 843 034c 074A     	.LVL53:
+ 844 034e DB02     	.L12:
+ 845 0350 5363     	.LBE29:
+ 846 0352 70E6     	.LBE28:
+ 847              		.loc 1 353 0
+ 848              		ldr	r0, .L73+188
+ 849              	.LVL54:
+ 850              	.L67:
+ 851              		bl	iprintf
+ 852              		b	.L10
+ 853 0354 8023     	.L74:
+ 854 0356 054A     		.align	2
+ 855 0358 DB02     	.L73:
+ 856 035a 1363     		.word	-1024
+ 857 035c 6BE6     		.word	-3072
+ 858              		.word	-1526726655
+ 859              		.word	-768
+ 860              		.word	.LC8
+ 861              		.word	AT91F_DBGU_putc
+ 330:main.c        **** 			break;
+ 331:main.c        **** 		case 2 :
+ 332:main.c        **** 			listrootdir();
+ 333:main.c        **** 			break;
+ 334:main.c        **** 		case 3 :
+ 335:main.c        **** 			listfilecontent();
+ 336:main.c        **** 			break;
+ 337:main.c        **** 		case 4 :
+ 338:main.c        **** 			append();
+ 339:main.c        **** 			break;
+ 340:main.c        **** 		case 5 :
+ 341:main.c        **** 			benchmark();
+ 342:main.c        **** 			break;
+ 343:main.c        **** 		case 6 :
+ 344:main.c        **** 			check_wpcp();
+ 345:main.c        **** 			break;
+ 346:main.c        **** 		case 7 : 
+ 347:main.c        **** 			led1(1);
+ 348:main.c        **** 			break;
+ 349:main.c        **** 		case 8 :
+ 350:main.c        **** 			led1(0);
+ 351:main.c        **** 			break;
+ 352:main.c        **** 		default:
+ 353:main.c        **** 			iprintf("Invalid Choice\n");
+ 862              	ord	.LC34
+ 863 035e 3148     		.word	buf
+ 864              		.word	e
+ 865              		.word	.LC38
+ 866 0360 FFF7FEFF 		.word	.LC3
+ 867 0364 67E6     		.word	filew
+ 868              		.word	.LC41
+ 869 0366 0000     		.word	.LC43
+ 870              		.word	.LC45
+ 871 0368 00FCFFFF 		.word	efs+3364
+ 872 036c 00F4FFFF 		.word	.LC47
+ 873 0370 010000A5 		.word	.LC49
+ 874 0374 00FDFFFF 		.word	.LC53
+ 875 0378 24000000 		.word	4999
+ 876 037c 00000000 		.word	.LC55
+ 877 0380 B4000000 		.word	.LC57
+ 878 0384 00000000 		.word	.LC59
+ 879 0388 D0000000 		.word	.LC51
+ 880 038c D4000000 		.word	.LC61
+ 881 0390 00000000 		.word	.LC63
+ 882 0394 00000000 		.word	.LC65
+ 883 0398 00000000 		.word	.LC67
+ 884 039c 20000000 		.word	.LC69
+ 885 03a0 E4000000 		.word	.LC71
+ 886 03a4 240D0000 		.word	.LC73
+ 887 03a8 FC000000 		.word	.LC75
+ 888 03ac 00000000 		.word	.LC77
+ 889 03b0 00010000 	.L9:
+ 890 03b4 00000000 		.loc 1 305 0
+ 891 03b8 00000000 		ldr	r1, .L75
+ 892 03bc 14010000 		ldr	r0, .L75+4
+ 893 03c0 00000000 		bl	iprintf
+ 894 03c4 00000000 		.loc 1 306 0
+ 895 03c8 30010000 		ldr	r0, .L75+8
+ 896 03cc 10000000 		bl	iprintf
+ 897 03d0 00000000 		.loc 1 307 0
+ 898 03d4 34010000 		ldr	r0, .L75+12
+ 899 03d8 5C010000 		bl	iprintf
+ 900 03dc 78010000 		.loc 1 308 0
+ 901 03e0 240D0000 		ldr	r0, .L75+16
+ 902 03e4 CC040000 		bl	iprintf
+ 903 03e8 80010000 		.loc 1 309 0
+ 904 03ec B8010000 		ldr	r0, .L75+20
+ 905 03f0 87130000 		bl	iprintf
+ 906 03f4 F4010000 		.loc 1 310 0
+ 907 03f8 14020000 		ldr	r0, .L75+24
+ 908 03fc 44020000 		bl	iprintf
+ 909 0400 9C010000 		.loc 1 311 0
+ 910 0404 80020000 		ldr	r0, .L75+28
+ 911 0408 AC020000 		bl	iprintf
+ 912 040c 28030000 		.loc 1 312 0
+ 913 0410 54030000 		ldr	r0, .L75+32
+ 914 0414 64030000 		bl	iprintf
+ 915 0418 70030000 		.loc 1 313 0
+ 916 041c A0030000 		ldr	r0, .L75+36
+ 917 0420 AC030000 		bl	iprintf
+ 918 0424 BC030000 		.loc 1 314 0
+ 919              		ldr	r0, .L75+40
+ 920              		b	.L70
+ 921 0428 0E49     	.L76:
+ 922 042a 0F48     		.align	2
+ 923 042c FFF7FEFF 	.L75:
+ 924              		.word	LogFileName
+ 925 0430 0E48     		.word	.LC79
+ 926 0432 FFF7FEFF 		.word	.LC81
+ 927              		.word	.LC83
+ 928 0436 0E48     		.word	.LC85
+ 929 0438 FFF7FEFF 		.word	.LC87
+ 930              		.word	.LC89
+ 931 043c 0D48     		.word	.LC91
+ 932 043e FFF7FEFF 		.word	.LC93
+ 933              		.word	.LC95
+ 934 0442 0D48     		.word	.LC97
+ 935 0444 FFF7FEFF 	.LFE305:
+ 937 0448 0C48     		.comm	buf,513,1
+ 938 044a FFF7FEFF 		.comm	e,2,2
+ 939              		.comm	list,52,4
+ 940 044e 0C48     		.comm	filew,80,4
+ 941 0450 FFF7FEFF 		.comm	filer,80,4
+ 942              		.comm	efs,3428,4
+ 943 0454 0B48     		.section	.debug_frame,"",%progbits
+ 944 0456 FFF7FEFF 	.Lframe0:
+ 945              		.4byte	.LECIE0-.LSCIE0
+ 946 045a 0B48     	.LSCIE0:
+ 947 045c FFF7FEFF 		.4byte	0xffffffff
+ 948              		.byte	0x1
+ 949 0460 0A48     		.ascii	"\000"
+ 950 0462 E9E5     		.uleb128 0x1
+ 951              		.sleb128 -4
+ 952              		.byte	0xe
+ 953              		.byte	0xc
+ 954 0464 00000000 		.uleb128 0xd
+ 955 0468 CC030000 		.uleb128 0x0
+ 956 046c EC030000 		.align	2
+ 957 0470 FC030000 	.LECIE0:
+ 958 0474 18040000 	.LSFDE0:
+ 959 0478 38040000 		.4byte	.LEFDE0-.LASFDE0
+ 960 047c 58040000 	.LASFDE0:
+ 961 0480 7C040000 		.4byte	.Lframe0
+ 962 0484 A0040000 		.4byte	.LFB300
+ 963 0488 B0040000 		.4byte	.LFE300-.LFB300
+ 964 048c C0040000 		.byte	0x4
+ 965              		.4byte	.LCFI0-.LFB300
+ 966              		.byte	0xe
+ 967              		.uleb128 0x10
+ 968              		.byte	0x84
+ 969              		.uleb128 0x4
+ 970              		.byte	0x85
+ 971              		.uleb128 0x3
+ 972              		.byte	0x86
+ 1049              		.sleb128 -12
+DEFINED SYMBOLS
+                            *ABS*:00000000 main.c
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccwPaaaa.s:1      .text:00000000 $t
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccwPaaaa.s:15     .data.LogFileName:00000000 LogFileName
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccwPaaaa.s:33     .text.initcard:00000000 initcard
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccwPaaaa.s:30     .text.initcard:00000000 $t
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccwPaaaa.s:101    .text.initcard:0000004c $d
+                            *COM*:00000d64 efs
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccwPaaaa.s:238    .text.main:00000000 main
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccwPaaaa.s:235    .text.main:00000000 $t
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccwPaaaa.s:324    .rodata.main:00000000 $d
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccwPaaaa.s:871    .text.main:00000368 $d
+                            *COM*:00000034 list
+                            *COM*:00000050 filer
+                            *COM*:00000201 buf
+                            *COM*:00000002 e
+                            *COM*:00000050 filew
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccwPaaaa.s:921    .text.main:00000428 $t
+C:\DOCUME~1\Agustin_\LOCALS~1\Temp/ccwPaaaa.s:954    .text.main:00000464 $d
+
+UNDEFINED SYMBOLS
+iprintf
+efs_init
+fs_umount
+__udivsi3
+systime_init
+AT91F_DBGU_Init
+efsl_debug_devopen_arm
+fflush
+AT91F_DBGU_scanf
+ls_openDir
+ls_getNext
+file_fopen
+AT91F_DBGU_Printk
+file_read
+strcpy
+strlen
+file_write
+file_fclose
+rmfile
+systime_get
+fs_flushFs
+AT91F_DBGU_putc
+_impure_ptr

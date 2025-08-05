@@ -1,0 +1,658 @@
+   1              		.file	"mktime.c"
+   3              		.text
+   4              	.Ltext0:
+  94              		.global	__divsi3
+  95              		.global	__modsi3
+  96              		.align	2
+ 101              	_make_time_t:
+   1:mktime.c      **** /*
+   2:mktime.c      ****  * Copyright (C) 2001-2003 by egnite Software GmbH. All rights reserved.
+   3:mktime.c      ****  *
+   4:mktime.c      ****  * Redistribution and use in source and binary forms, with or without
+   5:mktime.c      ****  * modification, are permitted provided that the following conditions
+   6:mktime.c      ****  * are met:
+   7:mktime.c      ****  *
+   8:mktime.c      ****  * 1. Redistributions of source code must retain the above copyright
+   9:mktime.c      ****  *    notice, this list of conditions and the following disclaimer.
+  10:mktime.c      ****  * 2. Redistributions in binary form must reproduce the above copyright
+  11:mktime.c      ****  *    notice, this list of conditions and the following disclaimer in the
+  12:mktime.c      ****  *    documentation and/or other materials provided with the distribution.
+  13:mktime.c      ****  * 3. Neither the name of the copyright holders nor the names of
+  14:mktime.c      ****  *    contributors may be used to endorse or promote products derived
+  15:mktime.c      ****  *    from this software without specific prior written permission.
+  16:mktime.c      ****  *
+  17:mktime.c      ****  * THIS SOFTWARE IS PROVIDED BY EGNITE SOFTWARE GMBH AND CONTRIBUTORS
+  18:mktime.c      ****  * ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  19:mktime.c      ****  * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
+  20:mktime.c      ****  * FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL EGNITE
+  21:mktime.c      ****  * SOFTWARE GMBH OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+  22:mktime.c      ****  * INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+  23:mktime.c      ****  * BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS
+  24:mktime.c      ****  * OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED
+  25:mktime.c      ****  * AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+  26:mktime.c      ****  * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
+  27:mktime.c      ****  * THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+  28:mktime.c      ****  * SUCH DAMAGE.
+  29:mktime.c      ****  *
+  30:mktime.c      ****  * For additional information see http://www.ethernut.de/
+  31:mktime.c      ****  *
+  32:mktime.c      ****  * Portions of the following functions are derived from material which is 
+  33:mktime.c      ****  * Copyright (c) 1985 by Microsoft Corporation.  All rights are reserved.
+  34:mktime.c      ****  */
+  35:mktime.c      **** /*
+  36:mktime.c      ****  * $Log: mktime.c,v $
+  37:mktime.c      ****  * Revision 1.2  2003/12/19 22:26:37  drsung
+  38:mktime.c      ****  * Dox written.
+  39:mktime.c      ****  *
+  40:mktime.c      ****  * Revision 1.1  2003/11/24 18:07:37  drsung
+  41:mktime.c      ****  * first release
+  42:mktime.c      ****  *
+  43:mktime.c      ****  *
+  44:mktime.c      ****  */
+  45:mktime.c      **** 
+  46:mktime.c      **** #include "time.h"
+  47:mktime.c      **** #include "ctime.h"
+  48:mktime.c      **** 
+  49:mktime.c      **** #define __need_NULL
+  50:mktime.c      **** #include <stddef.h>
+  51:mktime.c      **** 
+  52:mktime.c      **** /*
+  53:mktime.c      ****  * ChkAdd evaluates to TRUE if dest = src1 + src2 has overflowed
+  54:mktime.c      ****  */
+  55:mktime.c      **** #define ChkAdd(dest, src1, src2)   ( ((src1 >= 0L) && (src2 >= 0L) \
+  56:mktime.c      ****     && (dest < 0L)) || ((src1 < 0L) && (src2 < 0L) && (dest >= 0L)) )
+  57:mktime.c      **** 
+  58:mktime.c      **** /*
+  59:mktime.c      ****  * ChkMul evaluates to TRUE if dest = src1 * src2 has overflowed
+  60:mktime.c      ****  */
+  61:mktime.c      **** #define ChkMul(dest, src1, src2)   ( src1 ? (dest/src1 != src2) : 0 )
+  62:mktime.c      **** 
+  63:mktime.c      **** /*!
+  64:mktime.c      ****  * \addtogroup xgCrtTime
+  65:mktime.c      ****  * @{
+  66:mktime.c      ****  */
+  67:mktime.c      **** 
+  68:mktime.c      **** static time_t _make_time_t(tm * tb, int ultflag)
+  69:mktime.c      **** {
+ 102              	LM0-_make_time_t
+ 103              	.LM0:
+ 104              		@ Function supports interworking.
+ 105              		@ args = 0, pretend = 0, frame = 4
+ 106              		@ frame_needed = 0, uses_anonymous_args = 0
+ 107 0000 F0402DE9 		stmfd	sp!, {r4, r5, r6, r7, lr}
+  70:mktime.c      ****     long tmptm1, tmptm2, tmptm3;
+  71:mktime.c      ****     tm *tbtemp;
+  72:mktime.c      **** 
+  73:mktime.c      ****     /*
+  74:mktime.c      ****      * First, make sure tm_year is reasonably close to being in range.
+  75:mktime.c      ****      */
+  76:mktime.c      ****     if (((tmptm1 = tb->tm_year) < _BASE_YEAR - 1) || (tmptm1 > _MAX_YEAR + 1))
+ 108              	n	68,0,76,.LM1-_make_time_t
+ 109              	.LM1:
+ 110 0004 145090E5 		ldr	r5, [r0, #20]
+ 111 0008 440055E3 		cmp	r5, #68
+ 113              	.LM2:
+ 114 000c 04D04DE2 		sub	sp, sp, #4
+ 116              	.LM3:
+ 117 0010 0060A0E1 		mov	r6, r0
+ 118 0014 0170A0E1 		mov	r7, r1
+ 120              	.LM4:
+ 121 0018 960000DA 		ble	.L2
+ 122 001c 8B0055E3 		cmp	r5, #139
+ 123 0020 940000CA 		bgt	.L2
+  77:mktime.c      ****         goto err_mktime;
+  78:mktime.c      **** 
+  79:mktime.c      **** 
+  80:mktime.c      ****     /*
+  81:mktime.c      ****      * Adjust month value so it is in the range 0 - 11.  This is because
+  82:mktime.c      ****      * we don't know how many days are in months 12, 13, 14, etc.
+  83:mktime.c      ****      */
+  84:mktime.c      **** 
+  85:mktime.c      ****     if ((tb->tm_mon < 0) || (tb->tm_mon > 11)) {
+ 124              	.LM5-_make_time_t
+ 125              	.LM5:
+ 126 0024 104090E5 		ldr	r4, [r0, #16]
+ 127 0028 0B0054E3 		cmp	r4, #11
+ 129              	.LM6:
+ 130 002c 00508DE5 		str	r5, [sp, #0]
+ 132              	.LM7:
+ 133 0030 1100009A 		bls	.L5
+  86:mktime.c      **** 
+  87:mktime.c      ****         /*
+  88:mktime.c      ****          * no danger of overflow because the range check above.
+  89:mktime.c      ****          */
+  90:mktime.c      ****         tmptm1 += (tb->tm_mon / 12);
+ 134              	,0,90,.LM8-_make_time_t
+ 135              	.LM8:
+ 136 0034 0C10A0E3 		mov	r1, #12
+ 137 0038 0400A0E1 		mov	r0, r4
+ 138 003c FEFFFFEB 		bl	__divsi3
+  91:mktime.c      **** 
+  92:mktime.c      ****         if ((tb->tm_mon %= 12) < 0) {
+ 139              	bn	68,0,92,.LM9-_make_time_t
+ 140              	.LM9:
+ 141 0040 0C10A0E3 		mov	r1, #12
+ 143              	.LM10:
+ 144 0044 005085E0 		add	r5, r5, r0
+ 146              	.LM11:
+ 147 0048 0400A0E1 		mov	r0, r4
+ 149              	.LM12:
+ 150 004c 00508DE5 		str	r5, [sp, #0]
+ 152              	.LM13:
+ 153 0050 FEFFFFEB 		bl	__modsi3
+ 154 0054 000050E3 		cmp	r0, #0
+  93:mktime.c      ****             tb->tm_mon += 12;
+  94:mktime.c      ****             tmptm1--;
+ 155              	.LM14-_make_time_t
+ 156              	.LM14:
+ 157 0058 012045B2 		sublt	r2, r5, #1
+ 158 005c 00208DB5 		strlt	r2, [sp, #0]
+ 160              	.LM15:
+ 161 0060 0C3080B2 		addlt	r3, r0, #12
+ 163              	.LM16:
+ 164 0064 100086E5 		str	r0, [r6, #16]
+ 166              	.LM17:
+ 167 0068 103086B5 		strlt	r3, [r6, #16]
+  95:mktime.c      ****         }
+  96:mktime.c      **** 
+  97:mktime.c      ****         /*
+  98:mktime.c      ****          * Make sure year count is still in range.
+  99:mktime.c      ****          */
+ 100:mktime.c      ****         if ((tmptm1 < _BASE_YEAR - 1) || (tmptm1 > _MAX_YEAR + 1))
+ 168              	100,.LM18-_make_time_t
+ 169              	.LM18:
+ 170 006c 00309DE5 		ldr	r3, [sp, #0]
+ 171 0070 453043E2 		sub	r3, r3, #69
+ 172 0074 460053E3 		cmp	r3, #70
+ 173 0078 7E00008A 		bhi	.L2
+ 174              	.L5:
+ 101:mktime.c      ****             goto err_mktime;
+ 102:mktime.c      ****     }
+ 103:mktime.c      **** 
+ 104:mktime.c      ****         /***** HERE: tmptm1 holds number of elapsed years *****/
+ 105:mktime.c      **** 
+ 106:mktime.c      ****     /*
+ 107:mktime.c      ****      * Calculate days elapsed minus one, in the given year, to the given
+ 108:mktime.c      ****      * month. Check for leap year and adjust if necessary.
+ 109:mktime.c      ****      */
+ 110:mktime.c      ****     tmptm2 = _days[tb->tm_mon];
+ 111:mktime.c      ****     if (!(tmptm1 & 3) && (tb->tm_mon > 1))
+ 175              		68,0,111,.LM19-_make_time_t
+ 176              	.LM19:
+ 177 007c 00109DE5 		ldr	r1, [sp, #0]
+ 179              	.LM20:
+ 180 0080 102096E5 		ldr	r2, [r6, #16]
+ 181 0084 24329FE5 		ldr	r3, .L49
+ 183              	.LM21:
+ 184 0088 030011E3 		tst	r1, #3
+ 186              	.LM22:
+ 187 008c 020193E7 		ldr	r0, [r3, r2, asl #2]
+ 189              	.LM23:
+ 190 0090 0100001A 		bne	.L9
+ 191 0094 010052E3 		cmp	r2, #1
+ 112:mktime.c      ****         tmptm2++;
+ 192              	.LM24-_make_time_t
+ 193              	.LM24:
+ 194 0098 010080C2 		addgt	r0, r0, #1
+ 195              	.L9:
+ 113:mktime.c      **** 
+ 114:mktime.c      ****     /*
+ 115:mktime.c      ****      * Calculate elapsed days since base date (midnight, 1/1/70, UTC)
+ 116:mktime.c      ****      *
+ 117:mktime.c      ****      *
+ 118:mktime.c      ****      * 365 days for each elapsed year since 1970, plus one more day for
+ 119:mktime.c      ****      * each elapsed leap year. no danger of overflow because of the range
+ 120:mktime.c      ****      * check (above) on tmptm1.
+ 121:mktime.c      ****      */
+ 122:mktime.c      ****     tmptm3 = (tmptm1 - _BASE_YEAR) * 365L + ((tmptm1 - 1L) >> 2)
+ 196              	abn	68,0,122,.LM25-_make_time_t
+ 197              	.LM25:
+ 198 009c 013041E2 		sub	r3, r1, #1
+ 199 00a0 0C229FE5 		ldr	r2, .L49+4
+ 200 00a4 4331A0E1 		mov	r3, r3, asr #2
+ 201 00a8 913223E0 		mla	r3, r1, r2, r3
+ 202 00ac 633C43E2 		sub	r3, r3, #25344
+ 123:mktime.c      ****         - _LEAP_YEAR_ADJUST;
+ 124:mktime.c      **** 
+ 125:mktime.c      ****     /*
+ 126:mktime.c      ****      * elapsed days to current month (still no possible overflow)
+ 127:mktime.c      ****      */
+ 128:mktime.c      ****     tmptm3 += tmptm2;
+ 129:mktime.c      **** 
+ 130:mktime.c      ****     /*
+ 131:mktime.c      ****      * elapsed days to current date. overflow is now possible.
+ 132:mktime.c      ****      */
+ 133:mktime.c      ****     tmptm1 = tmptm3 + (tmptm2 = (long) (tb->tm_mday));
+ 203              		68,0,133,.LM26-_make_time_t
+ 204              	.LM26:
+ 205 00b0 0C2096E5 		ldr	r2, [r6, #12]
+ 207              	.LM27:
+ 208 00b4 DF3043E2 		sub	r3, r3, #223
+ 210              	.LM28:
+ 211 00b8 003083E0 		add	r3, r3, r0
+ 134:mktime.c      ****     if (ChkAdd(tmptm1, tmptm3, tmptm2))
+ 212              	8,0,134,.LM29-_make_time_t
+ 213              	.LM29:
+ 214 00bc 000053E3 		cmp	r3, #0
+ 215 00c0 000052A3 		cmpge	r2, #0
+ 217              	.LM30:
+ 218 00c4 021083E0 		add	r1, r3, r2
+ 220              	.LM31:
+ 221 00c8 010000BA 		blt	.L12
+ 222 00cc 000051E3 		cmp	r1, #0
+ 223 00d0 680000BA 		blt	.L2
+ 224              	.L12:
+ 225 00d4 020013E1 		tst	r3, r2
+ 226 00d8 0200005A 		bpl	.L14
+ 227 00dc 000051E3 		cmp	r1, #0
+ 228 00e0 640000AA 		bge	.L2
+ 229 00e4 650000EA 		b	.L46
+ 230              	.L14:
+ 135:mktime.c      ****         goto err_mktime;
+ 136:mktime.c      **** 
+ 137:mktime.c      ****         /***** HERE: tmptm1 holds number of elapsed days *****/
+ 138:mktime.c      **** 
+ 139:mktime.c      ****     /*
+ 140:mktime.c      ****      * Calculate elapsed hours since base date
+ 141:mktime.c      ****      */
+ 142:mktime.c      ****     tmptm2 = tmptm1 * 24L;
+ 231              	M32-_make_time_t
+ 232              	.LM32:
+ 233 00e8 1830A0E3 		mov	r3, #24
+ 143:mktime.c      ****     if (ChkMul(tmptm2, tmptm1, 24L))
+ 234              	tabn	68,0,143,.LM33-_make_time_t
+ 235              	.LM33:
+ 236 00ec 000051E3 		cmp	r1, #0
+ 238              	.LM34:
+ 239 00f0 910304E0 		mul	r4, r1, r3
+ 241              	.LM35:
+ 242 00f4 0300000A 		beq	.L17
+ 243              	.L18:
+ 244 00f8 0400A0E1 		mov	r0, r4
+ 245 00fc FEFFFFEB 		bl	__divsi3
+ 246 0100 180050E3 		cmp	r0, #24
+ 247 0104 5B00001A 		bne	.L2
+ 248              	.L17:
+ 144:mktime.c      ****         goto err_mktime;
+ 145:mktime.c      **** 
+ 146:mktime.c      ****     tmptm1 = tmptm2 + (tmptm3 = (long) tb->tm_hour);
+ 249              	6,.LM36-_make_time_t
+ 250              	.LM36:
+ 251 0108 083096E5 		ldr	r3, [r6, #8]
+ 147:mktime.c      ****     if (ChkAdd(tmptm1, tmptm2, tmptm3))
+ 252              	tabn	68,0,147,.LM37-_make_time_t
+ 253              	.LM37:
+ 254 010c 000054E3 		cmp	r4, #0
+ 255 0110 000053A3 		cmpge	r3, #0
+ 257              	.LM38:
+ 258 0114 031084E0 		add	r1, r4, r3
+ 260              	.LM39:
+ 261 0118 010000BA 		blt	.L19
+ 262 011c 000051E3 		cmp	r1, #0
+ 263 0120 540000BA 		blt	.L2
+ 264              	.L19:
+ 265 0124 030014E1 		tst	r4, r3
+ 266 0128 0200005A 		bpl	.L21
+ 267 012c 000051E3 		cmp	r1, #0
+ 268 0130 500000AA 		bge	.L2
+ 269 0134 540000EA 		b	.L47
+ 270              	.L21:
+ 148:mktime.c      ****         goto err_mktime;
+ 149:mktime.c      **** 
+ 150:mktime.c      ****         /***** HERE: tmptm1 holds number of elapsed hours *****/
+ 151:mktime.c      **** 
+ 152:mktime.c      ****     /*
+ 153:mktime.c      ****      * Calculate elapsed minutes since base date
+ 154:mktime.c      ****      */
+ 155:mktime.c      **** 
+ 156:mktime.c      ****     tmptm2 = tmptm1 * 60L;
+ 271              	M40-_make_time_t
+ 272              	.LM40:
+ 273 0138 3C30A0E3 		mov	r3, #60
+ 157:mktime.c      ****     if (ChkMul(tmptm2, tmptm1, 60L))
+ 274              	tabn	68,0,157,.LM41-_make_time_t
+ 275              	.LM41:
+ 276 013c 000051E3 		cmp	r1, #0
+ 278              	.LM42:
+ 279 0140 910304E0 		mul	r4, r1, r3
+ 281              	.LM43:
+ 282 0144 0300000A 		beq	.L24
+ 283              	.L25:
+ 284 0148 0400A0E1 		mov	r0, r4
+ 285 014c FEFFFFEB 		bl	__divsi3
+ 286 0150 3C0050E3 		cmp	r0, #60
+ 287 0154 4700001A 		bne	.L2
+ 288              	.L24:
+ 158:mktime.c      ****         goto err_mktime;
+ 159:mktime.c      **** 
+ 160:mktime.c      ****     tmptm1 = tmptm2 + (tmptm3 = (long) tb->tm_min);
+ 289              	0,.LM44-_make_time_t
+ 290              	.LM44:
+ 291 0158 043096E5 		ldr	r3, [r6, #4]
+ 161:mktime.c      ****     if (ChkAdd(tmptm1, tmptm2, tmptm3))
+ 292              	tabn	68,0,161,.LM45-_make_time_t
+ 293              	.LM45:
+ 294 015c 000054E3 		cmp	r4, #0
+ 295 0160 000053A3 		cmpge	r3, #0
+ 297              	.LM46:
+ 298 0164 031084E0 		add	r1, r4, r3
+ 300              	.LM47:
+ 301 0168 010000BA 		blt	.L26
+ 302 016c 000051E3 		cmp	r1, #0
+ 303 0170 400000BA 		blt	.L2
+ 304              	.L26:
+ 305 0174 030014E1 		tst	r4, r3
+ 306 0178 0200005A 		bpl	.L28
+ 307 017c 000051E3 		cmp	r1, #0
+ 308 0180 3C0000AA 		bge	.L2
+ 309 0184 430000EA 		b	.L48
+ 310              	.L28:
+ 162:mktime.c      ****         goto err_mktime;
+ 163:mktime.c      **** 
+ 164:mktime.c      ****         /***** HERE: tmptm1 holds number of elapsed minutes *****/
+ 165:mktime.c      **** 
+ 166:mktime.c      ****     /*
+ 167:mktime.c      ****      * Calculate elapsed seconds since base date
+ 168:mktime.c      ****      */
+ 169:mktime.c      **** 
+ 170:mktime.c      ****     tmptm2 = tmptm1 * 60L;
+ 311              	M48-_make_time_t
+ 312              	.LM48:
+ 313 0188 3C30A0E3 		mov	r3, #60
+ 171:mktime.c      ****     if (ChkMul(tmptm2, tmptm1, 60L))
+ 314              	:
+ 315              		add	r1, r4, r3
+ 317              	.LM47:
+ 318              		blt	.L26
+ 319 0190 910304E0 		cmp	r1, #0
+ 320              		blt	.L2
+ 321              	.L26:
+ 322 0194 0300000A 		tst	r4, r3
+ 323              		bpl	.L28
+ 324 0198 0400A0E1 		cmp	r1, #0
+ 325 019c FEFFFFEB 		bge	.L2
+ 326 01a0 3C0050E3 		b	.L48
+ 327 01a4 3300001A 	.L28:
+ 172:mktime.c      ****         goto err_mktime;
+ 173:mktime.c      **** 
+ 174:mktime.c      ****     tmptm1 = tmptm2 + (tmptm3 = (long) tb->tm_sec);
+ 329              	 #60
+ 331 01a8 003096E5 	.LM49:
+ 175:mktime.c      ****     if (ChkAdd(tmptm1, tmptm2, tmptm3))
+ 332              	e_time_t
+ 333              	.LM47:
+ 334 01ac 000054E3 		blt	.L26
+ 335 01b0 000053A3 		cmp	r1, #0
+ 336              		blt	.L2
+ 337              	.L26:
+ 338 01b4 032084E0 		tst	r4, r3
+ 339              		bpl	.L28
+ 340              		cmp	r1, #0
+ 341 01b8 010000BA 		bge	.L2
+ 342 01bc 000052E3 		b	.L48
+ 343 01c0 2C0000BA 	.L28:
+ 345 01c4 030014E1 	.LM48:
+ 346 01c8 0100005A 		mov	r3, #60
+ 348 01d0 280000AA 	.LM49:
+ 349              		cmp	r1, #0
+ 351              	.LM50:
+ 352 01d4 04408DE2 		mul	r4, r1, r3
+ 176:mktime.c      ****         goto err_mktime;
+ 177:mktime.c      **** 
+ 178:mktime.c      ****         /***** HERE: tmptm1 holds number of elapsed seconds *****/
+ 179:mktime.c      **** 
+ 180:mktime.c      ****     if (ultflag) {
+ 353              		cmp	r1, #0
+ 354              		bge	.L2
+ 355 01d8 000057E3 		b	.L48
+ 356              	.L28:
+ 358 01dc 042024E5 	.LM48:
+ 359              		mov	r3, #60
+ 361 01e0 1600000A 	.LM49:
+ 181:mktime.c      **** 
+ 182:mktime.c      ****         /*
+ 183:mktime.c      ****          * Adjust for timezone. No need to check for overflow since
+ 184:mktime.c      ****          * localtime() will check its arg value
+ 185:mktime.c      ****          */
+ 186:mktime.c      **** 
+ 187:mktime.c      ****         tmptm1 += _timezone;
+ 362              	e_time_t
+ 363              	.LM47:
+ 364 01e4 CC309FE5 		blt	.L26
+ 365 01e8 003093E5 		cmp	r1, #0
+ 188:mktime.c      **** 
+ 189:mktime.c      ****         /*
+ 190:mktime.c      ****          * Convert this second count back into a time block structure.
+ 191:mktime.c      ****          * If localtime returns NULL, return an error.
+ 192:mktime.c      ****          */
+ 193:mktime.c      ****         if ((tbtemp = localtime(&tmptm1)) == NULL)
+ 366              	e_t
+ 367              	.LM44:
+ 368 01ec 0D00A0E1 		ldr	r3, [r6, #4]
+ 370              	.LM45:
+ 371 01f0 033082E0 		cmp	r4, #0
+ 372 01f4 00308DE5 		cmpge	r3, #0
+ 374              	.LM46:
+ 375 01f8 FEFFFFEB 		add	r1, r4, r3
+ 377 0200 1C00000A 	.LM47:
+ 194:mktime.c      ****             goto err_mktime;
+ 195:mktime.c      **** 
+ 196:mktime.c      ****         /*
+ 197:mktime.c      ****          * Now must compensate for DST. The ANSI rules are to use the
+ 198:mktime.c      ****          * passed-in tm_isdst flag if it is non-negative. Otherwise,
+ 199:mktime.c      ****          * compute if DST applies. Recall that tbtemp has the time without
+ 200:mktime.c      ****          * DST compensation, but has set tm_isdst correctly.
+ 201:mktime.c      ****          */
+ 202:mktime.c      ****         if ((tb->tm_isdst > 0) || ((tb->tm_isdst < 0) && (tbtemp->tm_isdst > 0))) {
+ 378              	mp	r1, #0
+ 379              		blt	.L2
+ 380 0204 203096E5 	.L26:
+ 381 0208 000053E3 		tst	r4, r3
+ 382 020c 030000CA 		bpl	.L28
+ 383 0210 0E00000A 		cmp	r1, #0
+ 384 0214 203090E5 		bge	.L2
+ 385 0218 000053E3 		b	.L48
+ 386 021c 0B0000DA 	.L28:
+ 203:mktime.c      ****             tmptm1 += _dstbias;
+ 388              	M46-_make_time_t
+ 389              	.LM46:
+ 390 0220 94309FE5 		add	r1, r4, r3
+ 392 0228 00309DE5 	.LM47:
+ 204:mktime.c      ****             tbtemp = localtime(&tmptm1);        /* reconvert, can't get NULL */
+ 393              	.L26
+ 394              		cmp	r1, #0
+ 395 022c 0D00A0E1 		blt	.L2
+ 396              	.L26:
+ 397              		tst	r4, r3
+ 398 0230 023083E0 		bpl	.L28
+ 399 0234 00308DE5 		cmp	r1, #0
+ 400              		bge	.L2
+ 401              		b	.L48
+ 402 0238 FEFFFFEB 	.L28:
+ 404              	.LM48:
+ 205:mktime.c      ****         }
+ 206:mktime.c      **** 
+ 207:mktime.c      ****     } else {
+ 208:mktime.c      ****         if ((tbtemp = gmtime(&tmptm1)) == NULL)
+ 405              	e_time_t
+ 406              	.LM46:
+ 407 0240 0D00A0E1 		add	r1, r4, r3
+ 409 0248 000050E3 	.LM47:
+ 410 024c 0900000A 		blt	.L26
+ 411              		cmp	r1, #0
+ 209:mktime.c      ****             goto err_mktime;
+ 210:mktime.c      ****     }
+ 211:mktime.c      **** 
+ 212:mktime.c      ****         /***** HERE: tmptm1 holds number of elapsed seconds, adjusted *****/
+ 213:mktime.c      ****         /*****       for local time if requested                      *****/
+ 214:mktime.c      **** 
+ 215:mktime.c      ****     *tb = *tbtemp;
+ 412              	2
+ 413              	.L26:
+ 414 0250 00C0A0E1 		tst	r4, r3
+ 415 0254 0F00BCE8 		bpl	.L28
+ 416 0258 06E0A0E1 		cmp	r1, #0
+ 417 025c 0F00AEE8 		bge	.L2
+ 418 0260 0F00BCE8 		b	.L48
+ 419 0264 0F00AEE8 	.L28:
+ 216:mktime.c      ****     return (time_t) tmptm1;
+ 420              	 #0
+ 421              		cmpge	r3, #0
+ 423              	.LM46:
+ 424              		add	r1, r4, r3
+ 426 0270 00308EE5 	.LM47:
+ 427 0274 0A0000EA 		blt	.L26
+ 428              		cmp	r1, #0
+ 429              		blt	.L2
+ 430              	.L26:
+ 431 0278 0000E0E3 		tst	r4, r3
+ 432 027c 080000EA 		bpl	.L28
+ 433              		cmp	r1, #0
+ 434              		bge	.L2
+ 435              		b	.L48
+ 436 0280 1830A0E3 	.L28:
+ 438 0288 9AFFFFEA 	.LM48:
+ 439              		mov	r3, #60
+ 441              	.LM49:
+ 442 028c 3C30A0E3 		cmp	r1, #0
+ 444 0294 ABFFFFEA 	.LM50:
+ 445              		mul	r4, r1, r3
+ 447              	.LM51:
+ 448 0298 3C30A0E3 		beq	.L31
+ 449 029c 910304E0 	.L32:
+ 450 02a0 BCFFFFEA 		mov	r0, r4
+ 451              		bl	__divsi3
+ 217:mktime.c      **** 
+ 218:mktime.c      ****   err_mktime:
+ 219:mktime.c      ****     /*
+ 220:mktime.c      ****      * All errors come to here
+ 221:mktime.c      ****      */
+ 222:mktime.c      ****     return (time_t) (-1);
+ 223:mktime.c      **** }
+ 452              	abn	68,0,174,.LM52-_make_time_t
+ 453              	.LM52:
+ 454 02a4 04D08DE2 		ldr	r3, [r6, #0]
+ 456 02ac 1EFF2FE1 	.LM53:
+ 457              		cmp	r4, #0
+ 458              		cmpge	r3, #0
+ 460 02b0 00000000 	.LM54:
+ 461 02b4 6D010000 		add	r2, r4, r3
+ 463 02bc 00000000 	.LM55:
+ 464              		blt	.L33
+ 465              		cmp	r2, #0
+ 466              		blt	.L2
+ 467              	.L33:
+ 468              		tst	r4, r3
+ 469              		bpl	.L35
+ 470              		cmp	r2, #0
+ 471              		bge	.L2
+ 472              	.L35:
+ 474              	.LM56:
+ 475              		add	r4, sp, #4
+ 477              	.LM57:
+ 224:mktime.c      **** 
+ 225:mktime.c      **** /*!
+ 226:mktime.c      ****  * \brief Convert the local time to a calendar value.
+ 227:mktime.c      ****  *
+ 228:mktime.c      ****  * The \b mktime function converts the supplied time structure (possibly incomplete)
+ 229:mktime.c      ****  * pointed to by \e timeptr into a fully defined structure with normalized values 
+ 230:mktime.c      ****  * and then converts it to a ::time_t calendar time value. The converted time has 
+ 231:mktime.c      ****  * the same encoding as the values returned by the ::time function. The original 
+ 232:mktime.c      ****  * values of the \c tm_wday and \c tm_yday components of the \e timeptr structure are 
+ 233:mktime.c      ****  * ignored, and the original values of the other components are not restricted 
+ 234:mktime.c      ****  * to their normal ranges. 
+ 235:mktime.c      ****  *
+ 236:mktime.c      ****  * After an adjustment to Greenwich Mean Time (GMT), \b mktime handles dates from 
+ 237:mktime.c      ****  * midnight, January 1, 1970, to January 19, 3:14:07, 2038. This adjustment may 
+ 238:mktime.c      ****  * cause \b mktime to return -1 (cast to ::time_t) even though the date you specify 
+ 239:mktime.c      ****  * is within range. For example, if you are in Cairo, Egypt, which is two hours ahead
+ 240:mktime.c      ****  * of GMT, two hours will first be subtracted from the date you specify in \e timeptr; 
+ 241:mktime.c      ****  * this may now put your date out of range.
+ 242:mktime.c      ****  *
+ 243:mktime.c      ****  * If successful, \b mktime sets the values of \c tm_wday and \c tm_yday as appropriate 
+ 244:mktime.c      ****  * and sets the other components to represent the specified calendar time, but with 
+ 245:mktime.c      ****  * their values forced to the normal ranges. The final value of tm_mday is not set until 
+ 246:mktime.c      ****  * tm_mon and tm_year are determined. When specifying a tm structure time, set 
+ 247:mktime.c      ****  * the \c tm_isdst field to: 
+ 248:mktime.c      ****  * 
+ 249:mktime.c      ****  * - Zero (0) to indicate that standard time is in effect. 
+ 250:mktime.c      ****  * - A value greater than 0 to indicate that daylight savings time is in effect. 
+ 251:mktime.c      ****  *
+ 252:mktime.c      ****  * \c tm_isdst is a required field. If not set, its value is undefined and the return value
+ 253:mktime.c      ****  * from \b mktime is unpredictable. If \e timeptr points to a ::tm structure returned by a 
+ 254:mktime.c      ****  * previous call to ::gmtime or ::localtime, the \c tm_isdst field contains the correct value.
+ 255:mktime.c      ****  *
+ 256:mktime.c      ****  * \note Note that ::gmtime and ::localtime use a single statically allocated buffer 
+ 257:mktime.c      ****  * for the conversion. If you supply this buffer to \b mktime, the previous contents are destroyed.
+ 258:mktime.c      ****  *
+ 259:mktime.c      ****  * \param timeptr Pointer to time structure.
+ 260:mktime.c      ****  * \return \b mktime returns the specified calendar time encoded as a value of type
+ 261:mktime.c      ****  * ::time_t. If \e timeptr references a date before midnight, January 1, 1970, or 
+ 262:mktime.c      ****  * if the calendar time cannot be represented, \b mktime returns –1 cast to type ::time_t. 
+ 263:mktime.c      ****  * When using \b mktime and if \e timeptr references a date after 3:14:07 January 19, 2038, UTC,
+ 264:mktime.c      ****  * it will return –1 cast to type ::time_t. 
+ 265:mktime.c      ****  *
+ 266:mktime.c      ****  */
+ 267:mktime.c      **** time_t mktime(tm * timeptr)
+ 268:mktime.c      **** {
+ 269:mktime.c      ****     return (_make_time_t(timeptr, 1));
+ 270:mktime.c      **** }
+ 271:mktime.c      **** 
+ 272:mktime.c      **** time_t _mkgmtime(tm * timeptr)
+ 273:mktime.c      **** {
+ 478              	 #0
+ 479              		blt	.L2
+ 480              	.L33:
+ 481              		tst	r4, r3
+ 482              		bpl	.L35
+ 483              		cmp	r2, #0
+ 274:mktime.c      ****     return (_make_time_t(timeptr, 0));
+ 484              	 #0
+ 486 02c0 0010A0E3 	.LM54:
+ 487              		add	r2, r4, r3
+ 489              	.LM55:
+ 275:mktime.c      **** }
+ 490              	r3, [r6, #0]
+ 492              	.LM53:
+ 493              		cmp	r4, #0
+ 494 02c4 4DFFFFEA 		cmpge	r3, #0
+ 496              	.LM54:
+ 497              		add	r2, r4, r3
+ 499              	.LM55:
+ 500              		blt	.L33
+ 501              		cmp	r2, #0
+ 502              		blt	.L2
+ 503              	.L33:
+ 504              		tst	r4, r3
+ 505              		bpl	.L35
+ 506              		cmp	r2, #0
+ 507              		bge	.L2
+ 508              	.L35:
+ 510              	.LM56:
+ 511 02c8 0110A0E3 		add	r4, sp, #4
+ 513              	.LM57:
+ 514              		cmp	r7, #0
+ 516              	.LM58:
+ 517              		str	r2, [r4, #-4]!
+ 519 02cc 4BFFFFEA 	.LM59:
+ 520              		beq	.L37
+ 522              	.LM60:
+ 523              		ldr	r3, .L49+8
+ 524              		ldr	r3, [r3, #0]
+DEFINED SYMBOLS
+                            *ABS*:00000000 mktime.c
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccADaaaa.s:101    .text:00000000 _make_time_t
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccADaaaa.s:107    .text:00000000 $a
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccADaaaa.s:460    .text:000002b0 $d
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccADaaaa.s:477    .text:000002c0 _mkgmtime
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccADaaaa.s:486    .text:000002c0 $a
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccADaaaa.s:502    .text:000002c8 mktime
+
+UNDEFINED SYMBOLS
+__divsi3
+__modsi3
+localtime
+gmtime
+_days
+_timezone
+_dstbias

@@ -1,0 +1,1 @@
+ecg.o: ecg.c

@@ -1,0 +1,2073 @@
+Archive member included because of file (symbol)
+
+e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(atoi.o)
+                              app.o (atoi)
+e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime.o)
+                              mktime.o (localtime)
+e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime_r.o)
+                              e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime.o) (localtime_r)
+e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(memcpy.o)
+                              main.o (memcpy)
+e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(memset.o)
+                              gbuff.o (memset)
+e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(mktm_r.o)
+                              e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime_r.o) (_mktm_r)
+e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+                              e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(atoi.o) (_strtol_r)
+e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(tzlock.o)
+                              e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(mktm_r.o) (__tz_lock)
+e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(tzvars.o)
+                              e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(mktm_r.o) (_daylight)
+e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(ctype_.o)
+                              e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o) (__ctype_ptr)
+e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(gettzinfo.o)
+                              e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(mktm_r.o) (__gettzinfo)
+e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(impure.o)
+                              e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime.o) (_impure_ptr)
+e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_udivsi3.o)
+                              gmtime.o (__udivsi3)
+e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_divsi3.o)
+                              main.o (__divsi3)
+e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_umodsi3.o)
+                              main.o (__umodsi3)
+e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_modsi3.o)
+                              gmtime.o (__modsi3)
+e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_dvmd_tls.o)
+                              e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_udivsi3.o) (__div0)
+./efs/libefsl.a(efs.o)        app.o (efs_init)
+./efs/libefsl.a(plibc.o)      app.o (strMatch)
+./efs/libefsl.a(disc.o)       ./efs/libefsl.a(efs.o) (disc_initDisc)
+./efs/libefsl.a(partition.o)  ./efs/libefsl.a(efs.o) (part_initPartition)
+./efs/libefsl.a(fs.o)         app.o (fs_flushFs)
+./efs/libefsl.a(fat.o)        ./efs/libefsl.a(fs.o) (fat_getNextClusterChain)
+./efs/libefsl.a(file.o)       ./efs/libefsl.a(fs.o) (file_normalToFatName)
+./efs/libefsl.a(dir.o)        ./efs/libefsl.a(fs.o) (dir_addCluster)
+./efs/libefsl.a(ioman.o)      ./efs/libefsl.a(partition.o) (ioman_directSectorWrite)
+./efs/libefsl.a(ui.o)         app.o (rmfile)
+./efs/libefsl.a(extract.o)    ./efs/libefsl.a(fs.o) (ex_getb32)
+./efs/libefsl.a(at91_spi.o)   ./efs/libefsl.a(partition.o) (if_writeBuf)
+./efs/libefsl.a(time.o)       ./efs/libefsl.a(file.o) (fs_hasTimeSupport)
+./efs/libefsl.a(sd.o)         ./efs/libefsl.a(at91_spi.o) (sd_getDriveSize)
+
+Allocating common symbols
+Common symbol       size              file
+
+id_str              0xa               app.o
+bmpYi               0x1               gbuff.o
+New_Trace           0x4               app.o
+recBuffers          0x7800            main.o
+lastBuffIdx         0x1               main.o
+emask               0x1               gbuff.o
+graphSample         0x6               main.o
+Event_Date_Time     0x24              app.o
+Device_Manufact_Day
+                    0x4               app.o
+x                   0x2               gbuff.o
+shift               0x1               gbuff.o
+su_str              0x20              app.o
+decimLen            0x2               main.o
+Device_Manufact_Year
+                    0x4               app.o
+tw                  0x2               gbuff.o
+rxing               0x1               main.o
+firstBuffIdx        0x1               main.o
+signalBuff          0x4               app.o
+Temp_Config         0x5c              app.o
+recDataSize         0x1               main.o
+Actual_Config       0x5c              app.o
+th                  0x2               gbuff.o
+decimCoef           0x3fe             main.o
+Low_Bat             0x4               app.o
+acq_mode            0x1               main.o
+ArrayOfEvent        0x200             app.o
+ID_Param            0x1               app.o
+PM_Det              0x4               app.o
+Device_HWV          0x4               app.o
+Remaining_Time      0x4               app.o
+rep                 0x1               gbuff.o
+Error_Type          0x4               app.o
+bi                  0x2               gbuff.o
+efs                 0xd64             main.o
+Device_FWV          0x4               app.o
+go_on               0x1               main.o
+Lang                0x4               app.o
+txBuff              0x180             main.o
+p_id                0x4               app.o
+Next_tick_Check     0x4               app.o
+ECGlength           0x2               app.o
+Mode                0x4               app.o
+pheader             0x4               app.o
+bmpW                0x1               gbuff.o
+file                0x50              main.o
+acqing              0x1               main.o
+State               0x4               app.o
+na_str              0x20              app.o
+txing               0x1               main.o
+rem                 0x1               gbuff.o
+FreeSpace_SD        0xf               app.o
+Actual_Date_Time    0x24              app.o
+imask               0x1               gbuff.o
+Wait_End            0x4               app.o
+pCurrFont           0x4               gbuff.o
+tick                0x4               main.o
+W                   0x2               gbuff.o
+rshift              0x1               gbuff.o
+Buttons             0x4               app.o
+_tb                 0x24              gmtime.o
+bmpBH               0x1               gbuff.o
+Wait_End2           0x4               app.o
+Wait_StartRecord    0x4               app.o
+LCD_Contrast        0x4               app.o
+H                   0x2               gbuff.o
+y                   0x2               gbuff.o
+ECG_Stored          0xf               app.o
+Device_SerailN      0x4               app.o
+rxBuff              0x1080            main.o
+NScreens            0x4               gbuff.o
+Device_Manufact_Month
+                    0x4               app.o
+Dur_Code            0x4               app.o
+PatID_Change        0x1               app.o
+SampleRate          0x2               main.o
+endBuzzer           0x4               main.o
+decimRed            0x1               main.o
+pressedButtons      0x4               main.o
+buffPtr             0x4               gbuff.o
+phTemp              0x4               app.o
+ID_Stored           0xf               app.o
+Study_Processed     0xf               app.o
+Temp_Date_Time      0x24              app.o
+gbuff               0x400             gbuff.o
+
+Discarded input sections
+
+ .stabstr       0x00000000        0x0 Cstartup.o
+ .stabstr       0x00000000        0x0 main.o
+ .stabstr       0x00000000        0x0 Cstartup_SAM7.o
+ .stabstr       0x00000000        0x0 drv_NT75xx.o
+ .stabstr       0x00000000        0x0 gbuff.o
+ .stabstr       0x00000000        0x0 gmtime.o
+ .stabstr       0x00000000        0x0 mktime.o
+ .stabstr       0x00000000        0x0 app.o
+ .stabstr       0x00000000        0x0 appscreens.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x00104000         0x0003c000         xr
+DATA             0x00200000         0x00010000         rw
+STACK            0x00210000         0x00000000         rw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD Cstartup.o
+LOAD main.o
+LOAD Cstartup_SAM7.o
+LOAD drv_NT75xx.o
+LOAD gbuff.o
+LOAD gmtime.o
+LOAD mktime.o
+LOAD app.o
+LOAD appscreens.o
+LOAD e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a
+LOAD e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libm.a
+LOAD e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a
+LOAD e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a
+LOAD ./efs/libefsl.a
+START GROUP
+LOAD e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a
+LOAD e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libg.a
+LOAD e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a
+END GROUP
+                0x00000000                . = 0x0
+
+.text           0x00104000     0xd258
+ *cstartup.o(.text)
+ *(.text)
+ .text          0x00104000      0x13c Cstartup.o
+                0x001040bc                IRQ_Handler_Entry
+                0x0010410c                AT91F_Default_FIQ_handler
+                0x00104000                _startup
+                0x00104110                AT91F_Default_IRQ_handler
+                0x00104114                AT91F_Spurious_handler
+                0x001040b8                exit
+ .text          0x0010413c      0xa1c main.o
+                0x001041d4                Beep
+                0x0010449c                ACQ_Stop
+                0x00104698                ACQ_Init
+                0x00104160                TEST_PIN_Set
+                0x00104180                ReadVoltage
+                0x00104170                TEST_PIN_Clear
+                0x0010413c                wait
+                0x00104b10                RTC_PowOff
+                0x00104a68                main
+                0x00104554                SystemInit
+                0x001042d0                RTC_SetSeconds
+                0x0010426c                StopBuzzer
+                0x001049c8                ACQ_Poll
+                0x00104288                RTC_PowOn
+                0x00104398                RTC_GetSeconds
+ .text          0x00104b58       0xb0 Cstartup_SAM7.o
+                0x00104b58                AT91F_LowLevelInit
+ .text          0x00104c08      0x36c drv_NT75xx.o
+                0x00104e74                GLCD_FillScr
+                0x00104f58                ReadDataIo
+                0x00104c48                ReadCommIo
+                0x00104ec0                GLCD_Init
+                0x00104ca8                WriteCommIo
+                0x00104db8                GLCD_CopyFromBuff
+                0x00104c64                WriteByteIo
+                0x00104cbc                WriteDataIo
+                0x00104d20                GLCD_SetContrast
+                0x00104d8c                InvByte
+                0x00104cd0                GLCD_SetOrientation
+                0x00104c08                ReadByteIo
+                0x00104d44                GLCD_SetCurs
+ .text          0x00104f74      0xe28 gbuff.o
+                0x00105444                GBUFF_LineTo
+                0x00105ac0                GBUFF_DrawHeader
+                0x001053d8                GBUFF_SetTextLimits
+                0x00105a90                GBUFF_ClrScr
+                0x00105890                GBUFF_PutWin32Bmp
+                0x00104f74                RegModZone
+                0x001053f4                GBUFF_SetPixel
+                0x001056e8                AcumCharSize
+                0x00105364                GBUFF_FillRec
+                0x001055c4                GBUFF_RectTo
+                0x00105c98                GBUFF_PutText_xy_2
+                0x00105168                PutByteBmp
+                0x00104ff0                GBUFF_Set_xy
+                0x00105998                GBUFF_CopyToDisplay
+                0x00105324                GBUFF_PutBmp
+                0x00105760                GBUFF_PutChar
+                0x0010500c                GBUFF_IniPutBmp
+                0x00105438                Abs
+                0x0010563c                GBUFF_SetNumberScreens
+                0x0010564c                AcumCharSize_2
+                0x001059dc                GBUFF_RefDisplay
+                0x001053c8                GBUFF_SetTextAlign
+                0x00105628                GBUFF_SetAllModif
+                0x00105968                GBUFF_FillScr
+                0x001053a8                GBUFF_SetWriteMode
+                0x001059f0                GBUFF_ActDisplay
+                0x0010583c                GBUFF_PutText_xy
+                0x001053b8                GBUFF_SetFont
+ .text          0x00105d9c      0x1b4 gmtime.o
+                0x00105d9c                gmtime_r
+                0x00105f28                gmtime
+ .text          0x00105f50      0x2d0 mktime.o
+                0x00106218                mktime
+                0x00106210                _mkgmtime
+ .text          0x00106220     0x4a98 app.o
+                0x00106a2c                Insert_PatID
+                0x0010906c                PatID_Modif
+                0x00109a50                application
+                0x001088f8                Get_Config
+                0x00108b48                check_ProcessedStudy
+                0x00107aa8                Insert_StudyInfo
+                0x001081e0                Insert_DeviceInfo
+                0x001063d8                Copy_RTime_Arrays
+                0x001063a8                Init_Date_Time
+                0x0010632c                Set_Remaining_Time
+                0x001062ec                Start_Delay
+                0x001097b0                appInit
+                0x0010721c                Insert_SignalInfo
+                0x00109438                Date_Time_Modif
+                0x00109424                Set_Date_Time
+                0x00109778                Get_Date_Time
+                0x00106614                Capture_Event
+                0x00106db8                Insert_SectorInfo
+                0x00106220                Copy_Config_Arrays
+                0x0010630c                Start_Delay2
+                0x00108cd8                Settings_Modif
+                0x001066c0                Get_PatInfo
+                0x00107804                Insert_RecordingEndInfo
+                0x00107a84                START_RECORDING
+                0x00108a10                Check_FreeSpace_SD
+                0x00106478                Check_Config
+                0x0010640c                Check_Date_Time
+                0x0010667c                Copy_Strings
+                0x00106374                DelayToStartRecord
+ .text          0x0010acb8     0x2f18 appscreens.o
+                0x0010c62c                Date_Time_Param_Screen
+                0x0010ae2c                RTime_to_Ascii
+                0x0010b984                High_Res_Screen
+                0x0010bd88                Start2_Screen
+                0x0010bbd4                Test_Screen1Str
+                0x0010bb4c                FS_Error2_Screen
+                0x0010d9e8                Test_Screen1Num
+                0x0010bed8                Settings_Screen
+                0x0010d68c                FS_Error1_Screen
+                0x0010ca1c                Settings_Data_Screen
+                0x0010acb8                itoa
+                0x0010c1dc                PatID_Screen
+                0x0010afc0                Stop_Holter_Screen
+                0x0010be24                Start_Screen
+                0x0010c2dc                Date_Time_Data_Screen
+                0x0010aef4                RTime_to_MiSe
+                0x0010d744                Low_Bat_Screen2
+                0x0010b4c8                Up_Holter_Screen
+                0x0010c8dc                Date_Time_Screen
+                0x0010c0f8                CH3_Screen
+                0x0010d89c                FS_OK_Screen
+                0x0010d3e4                Draw_ECG
+                0x0010b1d4                Down_Holter_Screen
+                0x0010d0a4                PatID_Param_Screen
+                0x0010d8fc                FS_Check_Screen
+                0x0010c144                CH2_Screen
+                0x0010ad28                Time_to_Ascii
+                0x0010afbc                Error_Screen
+                0x0010d988                Test_Screen2Str
+                0x0010d47c                ChangeSD_Screen
+                0x0010b7bc                Stop_High_Res_Screen
+                0x0010db20                Init_Screen
+                0x0010cd98                Settings_Param_Screen
+                0x0010af74                RTime_to_Ho
+                0x0010c190                CH1_Screen
+                0x0010d540                Full_SD_Screen
+                0x0010d7f0                Low_Bat_Screen1
+                0x0010bc18                About_Screen
+                0x0010da60                Test_Screen3Num
+ .text          0x0010dbd0       0x20 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(atoi.o)
+                0x0010dbd0                _atoi_r
+                0x0010dbe0                atoi
+ .text          0x0010dbf0       0x14 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime.o)
+                0x0010dbf0                localtime
+ .text          0x0010dc04        0xc e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime_r.o)
+                0x0010dc04                localtime_r
+ .text          0x0010dc10       0x20 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(memcpy.o)
+                0x0010dc10                memcpy
+ .text          0x0010dc30       0x10 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(memset.o)
+                0x0010dc30                memset
+ .text          0x0010dc40      0x494 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(mktm_r.o)
+                0x0010dc40                __tzcalc_limits
+                0x0010ddb0                _mktm_r
+ .text          0x0010e0d4      0x140 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+                0x0010e1f4                strtol
+                0x0010e0d4                _strtol_r
+ .text          0x0010e214        0x8 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(tzlock.o)
+                0x0010e218                __tz_unlock
+                0x0010e214                __tz_lock
+ .text          0x0010e21c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(tzvars.o)
+ .text          0x0010e21c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(ctype_.o)
+ .text          0x0010e21c        0x8 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(gettzinfo.o)
+                0x0010e21c                __gettzinfo
+ .text          0x0010e224        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(impure.o)
+ .text          0x0010e224       0x8c e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_udivsi3.o)
+                0x0010e224                __udivsi3
+                0x0010e224                __aeabi_uidiv
+                0x0010e2a0                __aeabi_uidivmod
+ .text          0x0010e2b0       0xa4 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_divsi3.o)
+                0x0010e2b0                __aeabi_idiv
+                0x0010e2b0                __divsi3
+                0x0010e344                __aeabi_idivmod
+ .text          0x0010e354       0xc8 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_umodsi3.o)
+                0x0010e354                __umodsi3
+ .text          0x0010e41c       0xd8 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_modsi3.o)
+                0x0010e41c                __modsi3
+ .text          0x0010e4f4        0x4 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_dvmd_tls.o)
+                0x0010e4f4                __aeabi_ldiv0
+                0x0010e4f4                __div0
+                0x0010e4f4                __aeabi_idiv0
+ .text          0x0010e4f8       0x8c ./efs/libefsl.a(efs.o)
+                0x0010e4f8                efs_init
+ .text          0x0010e584       0x68 ./efs/libefsl.a(plibc.o)
+                0x0010e5d8                memSet
+                0x0010e5c4                memClr
+                0x0010e5ac                memCpy
+                0x0010e584                strMatch
+ .text          0x0010e5ec       0x50 ./efs/libefsl.a(disc.o)
+                0x0010e62c                disc_initDisc
+                0x0010e5ec                disc_loadMBR
+ .text          0x0010e63c      0x154 ./efs/libefsl.a(partition.o)
+                0x0010e748                part_getSect
+                0x0010e6b8                part_readBuf
+                0x0010e690                part_getRealLBA
+                0x0010e664                part_initPartition
+                0x0010e700                part_directSectorRead
+                0x0010e63c                part_isFatPart
+                0x0010e76c                part_writeBuf
+                0x0010e6a4                part_relSect
+                0x0010e724                part_flushPart
+                0x0010e6dc                part_directSectorWrite
+ .text          0x0010e790      0x660 ./efs/libefsl.a(fs.o)
+                0x0010e834                fs_countDataSectors
+                0x0010ece8                fs_loadVolumeId
+                0x0010e940                fs_sectorToCluster
+                0x0010e88c                fs_determineFatType
+                0x0010ed94                fs_initFs
+                0x0010e908                fs_clusterToSector
+                0x0010eb58                fs_findFile
+                0x0010ec4c                fs_findFreeFile
+                0x0010e9ac                fs_setFirstClusterInDirEntry
+                0x0010e988                fs_getFirstClusterRootDir
+                0x0010eaec                fs_flushFs
+                0x0010eb04                fs_umount
+                0x0010e984                fs_giveFreeClusterHint
+                0x0010eb14                fs_getLastCluster
+                0x0010e8c0                fs_findFirstSectorRootDir
+                0x0010e9bc                fs_setFsInfo
+                0x0010ecc0                fs_getNextFreeCluster
+                0x0010e790                fs_verifySanity
+                0x0010ea28                fs_getFsInfo
+                0x0010e99c                fs_initClusterChain
+                0x0010e8f4                fs_initCurrentDir
+                0x0010eaa4                fs_clearCluster
+                0x0010ed60                fs_isValidFat
+ .text          0x0010edf0      0x7b4 ./efs/libefsl.a(fat.o)
+                0x0010f14c                fat_getNextClusterChain
+                0x0010eea8                fat_setNextClusterAddressWBuf
+                0x0010edf0                fat_getSectorAddressFatEntry
+                0x0010f0b4                fat_getNextClusterAddressWBuf
+                0x0010f1f8                fat_LogicToDiscCluster
+                0x0010ef98                fat_setNextClusterAddress
+                0x0010f3e8                fat_countFreeClusters
+                0x0010f320                fat_getNextClusterAddress
+                0x0010f250                fat_DiscToLogicCluster
+                0x0010ee28                fat_isEocMarker
+                0x0010f414                fat_allocClusterChain
+                0x0010ee78                fat_giveEocMarker
+                0x0010f294                fat_countClustersInChain
+                0x0010f2d0                fat_unlinkClusterChain
+ .text          0x0010f5a4      0x674 ./efs/libefsl.a(file.o)
+                0x0010f8d4                file_write
+                0x0010f648                file_normalToFatName
+                0x0010f720                file_requiredCluster
+                0x0010f710                file_getAttr
+                0x0010f5ec                file_validateChar
+                0x0010fa6c                file_fopen
+                0x0010f9e8                file_read
+                0x0010f8f0                file_fread
+                0x0010f6ec                file_setAttr
+                0x0010fa04                file_fclose
+                0x0010f5a4                file_setpos
+                0x0010f5b8                file_initFile
+                0x0010f78c                file_fwrite
+ .text          0x0010fc18      0x414 ./efs/libefsl.a(dir.o)
+                0x0010fd3c                dir_updateDirectoryEntry
+                0x0010ff48                dir_findinCluster
+                0x0010ffcc                dir_findinDir
+                0x0010fda4                dir_setFirstCluster
+                0x0010fea8                dir_findinBuf
+                0x0010fc68                dir_addCluster
+                0x0010fecc                dir_findinRootArea
+                0x0010fde0                dir_createDirectoryEntry
+                0x0010fca8                dir_createDefaultEntry
+                0x0010fe40                dir_findFileinBuf
+                0x0010fd70                dir_setFileSize
+                0x0010fce8                dir_getFatFileName
+                0x0010fe10                dir_getFileStructure
+                0x0010fc18                dir_findFreeEntryinBuf
+ .text          0x0011002c      0x98c ./efs/libefsl.a(ioman.o)
+                0x001106e8                ioman_putSectorInCache
+                0x00110634                ioman_flushRange
+                0x00110278                ioman_getPtr
+                0x0011020c                ioman_push
+                0x0011032c                ioman_findFreeSpot
+                0x001100a0                ioman_getUseCnt
+                0x001104a0                ioman_printStatus
+                0x00110590                ioman_flushSector
+                0x001106c4                ioman_readSector
+                0x0011035c                ioman_findUnusedSpot
+                0x001107a4                ioman_getSector
+                0x001102ec                ioman_findSectorInCache
+                0x001103f8                ioman_findOverallocableSpot
+                0x001108c4                ioman_reset
+                0x00110160                ioman_decRefCnt
+                0x00110294                ioman_getBp
+                0x001100e0                ioman_decUseCnt
+                0x0011002c                ioman_getBuffer
+                0x001104c4                ioman_writeSector
+                0x0011094c                ioman_releaseSector
+                0x001104e8                ioman_directSectorWrite
+                0x00110930                ioman_init
+                0x001105e0                ioman_flushAll
+                0x0011013c                ioman_incRefCnt
+                0x00110030                ioman_setAttr
+                0x00110738                ioman_directSectorRead
+                0x001101a0                ioman_pop
+                0x00110074                ioman_getAttr
+                0x00110104                ioman_resetUseCnt
+                0x00110120                ioman_getRefCnt
+                0x00110184                ioman_resetRefCnt
+                0x001100bc                ioman_incUseCnt
+                0x001102c0                ioman_resetCacheItem
+ .text          0x001109b8      0x338 ./efs/libefsl.a(ui.o)
+                0x00110b6c                rmfile
+                0x00110be8                listFiles
+                0x001109b8                mkdir
+ .text          0x00110cf0       0x8c ./efs/libefsl.a(extract.o)
+                0x00110d38                ex_getPartitionField
+                0x00110d0c                ex_getb16
+                0x00110d24                ex_setb32
+                0x00110cf0                ex_getb32
+                0x00110d78                ex_setPartitionField
+                0x00110d18                ex_setb16
+ .text          0x00110d7c      0x140 ./efs/libefsl.a(at91_spi.o)
+                0x00110dc8                if_spiInit
+                0x00110e40                if_setPos
+                0x00110da4                if_spiSend
+                0x00110e44                if_writeBuf
+                0x00110e54                if_readBuf
+                0x00110d7c                if_spiSetSpeed
+                0x00110e68                if_initInterface
+ .text          0x00110ebc        0xc ./efs/libefsl.a(time.o)
+                0x00110ebc                fs_makeDate
+                0x00110ec0                fs_makeTime
+                0x00110ec4                fs_hasTimeSupport
+ .text          0x00110ec8      0x2c4 ./efs/libefsl.a(sd.o)
+                0x00110f84                sd_getDriveSize
+                0x00111074                sd_readSector
+                0x00110ec8                sd_Resp8bError
+                0x00110f14                sd_Command
+                0x00110ecc                sd_Resp8b
+                0x00111010                sd_writeSector
+                0x00110ef0                sd_Resp16b
+                0x001110f8                sd_State
+                0x00111120                sd_Init
+ *(.glue_7t)
+ .glue_7t       0x0011118c        0x0 Cstartup.o
+ .glue_7t       0x0011118c        0x0 main.o
+ .glue_7t       0x0011118c        0x0 Cstartup_SAM7.o
+ .glue_7t       0x0011118c        0x0 drv_NT75xx.o
+ .glue_7t       0x0011118c        0x0 gbuff.o
+ .glue_7t       0x0011118c        0x0 gmtime.o
+ .glue_7t       0x0011118c        0x0 mktime.o
+ .glue_7t       0x0011118c        0x0 app.o
+ .glue_7t       0x0011118c        0x0 appscreens.o
+ .glue_7t       0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(atoi.o)
+ .glue_7t       0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime.o)
+ .glue_7t       0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime_r.o)
+ .glue_7t       0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(memcpy.o)
+ .glue_7t       0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(memset.o)
+ .glue_7t       0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(mktm_r.o)
+ .glue_7t       0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+ .glue_7t       0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(tzlock.o)
+ .glue_7t       0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(tzvars.o)
+ .glue_7t       0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(ctype_.o)
+ .glue_7t       0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(gettzinfo.o)
+ .glue_7t       0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(impure.o)
+ .glue_7t       0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_udivsi3.o)
+ .glue_7t       0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_divsi3.o)
+ .glue_7t       0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_umodsi3.o)
+ .glue_7t       0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_modsi3.o)
+ .glue_7t       0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_dvmd_tls.o)
+ .glue_7t       0x0011118c        0x0 ./efs/libefsl.a(efs.o)
+ .glue_7t       0x0011118c        0x0 ./efs/libefsl.a(plibc.o)
+ .glue_7t       0x0011118c        0x0 ./efs/libefsl.a(disc.o)
+ .glue_7t       0x0011118c        0x0 ./efs/libefsl.a(partition.o)
+ .glue_7t       0x0011118c        0x0 ./efs/libefsl.a(fs.o)
+ .glue_7t       0x0011118c        0x0 ./efs/libefsl.a(fat.o)
+ .glue_7t       0x0011118c        0x0 ./efs/libefsl.a(file.o)
+ .glue_7t       0x0011118c        0x0 ./efs/libefsl.a(dir.o)
+ .glue_7t       0x0011118c        0x0 ./efs/libefsl.a(ioman.o)
+ .glue_7t       0x0011118c        0x0 ./efs/libefsl.a(ui.o)
+ .glue_7t       0x0011118c        0x0 ./efs/libefsl.a(extract.o)
+ .glue_7t       0x0011118c        0x0 ./efs/libefsl.a(at91_spi.o)
+ .glue_7t       0x0011118c        0x0 ./efs/libefsl.a(time.o)
+ .glue_7t       0x0011118c        0x0 ./efs/libefsl.a(sd.o)
+ *(.glue_7)
+ .glue_7        0x0011118c        0x0 Cstartup.o
+ .glue_7        0x0011118c        0x0 main.o
+ .glue_7        0x0011118c        0x0 Cstartup_SAM7.o
+ .glue_7        0x0011118c        0x0 drv_NT75xx.o
+ .glue_7        0x0011118c        0x0 gbuff.o
+ .glue_7        0x0011118c        0x0 gmtime.o
+ .glue_7        0x0011118c        0x0 mktime.o
+ .glue_7        0x0011118c        0x0 app.o
+ .glue_7        0x0011118c        0x0 appscreens.o
+ .glue_7        0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(atoi.o)
+ .glue_7        0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime.o)
+ .glue_7        0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime_r.o)
+ .glue_7        0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(memcpy.o)
+ .glue_7        0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(memset.o)
+ .glue_7        0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(mktm_r.o)
+ .glue_7        0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+ .glue_7        0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(tzlock.o)
+ .glue_7        0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(tzvars.o)
+ .glue_7        0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(ctype_.o)
+ .glue_7        0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(gettzinfo.o)
+ .glue_7        0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(impure.o)
+ .glue_7        0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_udivsi3.o)
+ .glue_7        0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_divsi3.o)
+ .glue_7        0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_umodsi3.o)
+ .glue_7        0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_modsi3.o)
+ .glue_7        0x0011118c        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_dvmd_tls.o)
+ .glue_7        0x0011118c        0x0 ./efs/libefsl.a(efs.o)
+ .glue_7        0x0011118c        0x0 ./efs/libefsl.a(plibc.o)
+ .glue_7        0x0011118c        0x0 ./efs/libefsl.a(disc.o)
+ .glue_7        0x0011118c        0x0 ./efs/libefsl.a(partition.o)
+ .glue_7        0x0011118c        0x0 ./efs/libefsl.a(fs.o)
+ .glue_7        0x0011118c        0x0 ./efs/libefsl.a(fat.o)
+ .glue_7        0x0011118c        0x0 ./efs/libefsl.a(file.o)
+ .glue_7        0x0011118c        0x0 ./efs/libefsl.a(dir.o)
+ .glue_7        0x0011118c        0x0 ./efs/libefsl.a(ioman.o)
+ .glue_7        0x0011118c        0x0 ./efs/libefsl.a(ui.o)
+ .glue_7        0x0011118c        0x0 ./efs/libefsl.a(extract.o)
+ .glue_7        0x0011118c        0x0 ./efs/libefsl.a(at91_spi.o)
+ .glue_7        0x0011118c        0x0 ./efs/libefsl.a(time.o)
+ .glue_7        0x0011118c       0xcc ./efs/libefsl.a(sd.o)
+                0x001111d4                __localtime_from_arm
+                0x00111228                __fs_flushFs_from_arm
+                0x0011124c                __file_write_from_arm
+                0x001111e0                __file_fopen_from_arm
+                0x001111a4                ____umodsi3_from_arm
+                0x001111bc                ____udivsi3_from_arm
+                0x0011118c                ____divsi3_from_arm
+                0x001111c8                ____modsi3_from_arm
+                0x00111198                __memcpy_from_arm
+                0x00111204                __efs_init_from_arm
+                0x00111234                __atoi_from_arm
+                0x00111240                __strMatch_from_arm
+                0x0011121c                __file_fclose_from_arm
+                0x001111ec                __rmfile_from_arm
+                0x001111b0                __memset_from_arm
+                0x001111f8                __fs_umount_from_arm
+                0x00111210                __file_read_from_arm
+                0x00111258                . = ALIGN (0x4)
+
+.rodata         0x00111258     0x5458
+ *(.rodata)
+ .rodata        0x00111258      0x4f8 main.o
+                0x00111258                decimFilter1000
+                0x00111352                decimFilter256
+ .rodata        0x00111750      0x4bc app.o
+ .rodata        0x00111c0c     0x4932 appscreens.o
+                0x00112488                font1
+                0x0011204a                image2
+                0x0011480a                font6
+                0x00114f4a                font7
+                0x00112b7a                font2
+                0x001159fc                font8
+                0x00111c0c                image1
+                0x0011398e                font4
+                0x001140fc                font5
+                0x0011326c                font3
+ *fill*         0x0011653e        0x2 00
+ .rodata        0x00116540       0x68 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(mktm_r.o)
+ .rodata        0x001165a8      0x101 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(ctype_.o)
+                0x001165a8                _ctype_
+ *fill*         0x001166a9        0x3 00
+ .rodata        0x001166ac        0x4 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(impure.o)
+                0x001166ac                _global_impure_ptr
+
+.rodata.str1.4  0x001166b0       0x8c
+ .rodata.str1.4
+                0x001166b0       0x37 app.o
+                                 0x38 (size before relaxing)
+ *fill*         0x001166e7        0x1 00
+ .rodata.str1.4
+                0x001166e8       0x32 appscreens.o
+                                 0x3c (size before relaxing)
+ *fill*         0x0011671a        0x2 00
+ .rodata.str1.4
+                0x0011671c        0x4 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(tzvars.o)
+ .rodata.str1.4
+                0x00116720        0x2 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(impure.o)
+                                  0x4 (size before relaxing)
+ *fill*         0x00116722        0x2 00
+ .rodata.str1.4
+                0x00116724       0x18 ./efs/libefsl.a(ui.o)
+                0x0011673c                . = ALIGN (0x4)
+                0x0011673c                _etext = .
+                0x0011673c                PROVIDE (etext, .)
+
+.data           0x00200000     0x3260 load address 0x0011673c
+                0x00200000                _data = .
+ *(.vectram)
+ *(.data)
+ .data          0x00200000        0x0 Cstartup.o
+ .data          0x00200000        0xc main.o
+                0x00200008                recFillLeft
+                0x00200000                recFillPtr8
+                0x00200004                recFillPtr16
+ .data          0x0020000c        0x0 Cstartup_SAM7.o
+ .data          0x0020000c        0x0 drv_NT75xx.o
+ .data          0x0020000c        0x8 gbuff.o
+                0x00200010                maxX
+                0x0020000e                mod_y0
+                0x0020000c                mod_x0
+                0x00200012                HeaderW
+ .data          0x00200014       0x6c gmtime.o
+                0x00200014                _lpdays
+                0x00200048                _days
+                0x0020007c                _dstbias
+ .data          0x00200080        0x0 mktime.o
+ .data          0x00200080      0xc2c app.o
+                0x00200ca8                Record_Ended
+                0x00200ca4                PM_Event
+                0x00200084                header_template
+                0x00200c94                False
+                0x00200080                pFlash_var
+                0x00200c84                True
+ .data          0x00200cac     0x1836 appscreens.o
+                0x002021ee                month_text
+                0x00200cac                text
+                0x00201f6c                shortm
+                0x002020f2                wday_text
+                0x0020239e                device_data
+                0x00200f04                mess
+ .data          0x002024e2        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(atoi.o)
+ .data          0x002024e2        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime.o)
+ .data          0x002024e2        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime_r.o)
+ .data          0x002024e2        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(memcpy.o)
+ .data          0x002024e2        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(memset.o)
+ .data          0x002024e2        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(mktm_r.o)
+ .data          0x002024e2        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+ .data          0x002024e2        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(tzlock.o)
+ *fill*         0x002024e2        0x2 00
+ .data          0x002024e4        0x8 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(tzvars.o)
+                0x002024e4                _tzname
+ .data          0x002024ec        0x4 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(ctype_.o)
+                0x002024ec                __ctype_ptr
+ .data          0x002024f0       0x40 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(gettzinfo.o)
+ .data          0x00202530      0x404 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(impure.o)
+                0x00202530                _impure_ptr
+ .data          0x00202934        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_udivsi3.o)
+ .data          0x00202934        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_divsi3.o)
+ .data          0x00202934        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_umodsi3.o)
+ .data          0x00202934        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_modsi3.o)
+ .data          0x00202934        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_dvmd_tls.o)
+ .data          0x00202934        0x0 ./efs/libefsl.a(efs.o)
+ .data          0x00202934        0x0 ./efs/libefsl.a(plibc.o)
+ .data          0x00202934        0x0 ./efs/libefsl.a(disc.o)
+ .data          0x00202934        0x0 ./efs/libefsl.a(partition.o)
+ .data          0x00202934        0x0 ./efs/libefsl.a(fs.o)
+ .data          0x00202934        0x0 ./efs/libefsl.a(fat.o)
+ .data          0x00202934        0x0 ./efs/libefsl.a(file.o)
+ .data          0x00202934        0x0 ./efs/libefsl.a(dir.o)
+ .data          0x00202934        0x0 ./efs/libefsl.a(ioman.o)
+ .data          0x00202934        0x0 ./efs/libefsl.a(ui.o)
+ .data          0x00202934        0x0 ./efs/libefsl.a(extract.o)
+ .data          0x00202934        0x0 ./efs/libefsl.a(at91_spi.o)
+ .data          0x00202934        0x0 ./efs/libefsl.a(time.o)
+ .data          0x00202934        0x0 ./efs/libefsl.a(sd.o)
+                0x00202934                . = ALIGN (0x4)
+ *(.fastrun)
+ .fastrun       0x00202934      0x92c main.o
+                0x00203138                ACQ_irq_handler
+                0x00202a7c                PollBuzzer
+                0x00202a50                GetPressedButtons
+                0x0020304c                Check_Timers
+                0x00202934                Get_Remaining_Time
+                0x00202b9c                GetRecBuff
+                0x00202a68                ReadPowFailStatus
+                0x00202f64                FLASH_WriteBuff
+                0x002030f4                Pit_irq_handler
+                0x00202d14                ProcessNewFastSampleBuffer
+                0x00202b3c                FLASH_WritePage
+                0x002029e0                ReadButtons
+                0x00202ad0                FLASH_UnlockPage
+                0x00202ccc                Convolute
+                0x00202bb4                PacemakerDetect
+                0x00203260                . = ALIGN (0x4)
+                0x00203260                _edata = .
+                0x00203260                PROVIDE (edata, .)
+
+.bss            0x00203260     0xb0e4
+                0x00203260                __bss_start = .
+                0x00203260                __bss_start__ = .
+ *(.bss)
+ .bss           0x00203260        0x0 Cstartup.o
+ .bss           0x00203260       0x24 main.o
+                0x00203260                recBuffId
+                0x00203264                recReadyBuff
+ .bss           0x00203284        0x0 Cstartup_SAM7.o
+ .bss           0x00203284        0x1 drv_NT75xx.o
+                0x00203284                col_off
+ *fill*         0x00203285        0x1 00
+ .bss           0x00203286        0x8 gbuff.o
+                0x0020328c                minX
+                0x0020328b                textAlign
+                0x0020328a                writeMode
+                0x00203286                mod_x1
+                0x00203288                mod_y1
+ .bss           0x0020328e        0x0 gmtime.o
+ .bss           0x0020328e        0x0 mktime.o
+ *fill*         0x0020328e        0x2 00
+ .bss           0x00203290      0xc5c app.o
+                0x00203ec0                RT_Seconds
+                0x00203ed8                StartRecording
+                0x00203eac                ActSeconds
+                0x00203ed5                Timer_Active
+                0x00203eb0                EventSeconds
+                0x00203e9e                FreeSpaceSD
+                0x00203ec8                TimeRecorded
+                0x00203eb4                TimeinSector
+                0x00203ede                Date_Time_Change
+                0x00203ecc                scnds
+                0x00203ea0                nSamples
+                0x00203e9b                New_ID
+                0x00203edc                Study_Finished
+                0x00203ed4                Refresh_LCD
+                0x00203ed9                Down_Screen
+                0x00203ed7                Timer_StartRecord
+                0x00203ee5                SD_Param
+                0x00203ee7                UpDate_LCD
+                0x00203ebc                nBlocks
+                0x00203ea8                EndSeconds
+                0x00203e90                PMDetect
+                0x00203ebd                cBlocks
+                0x00203e91                temp_id_str
+                0x00203ee1                Settings_Change
+                0x00203edd                Update_FAT
+                0x00203ee6                ESD_Param
+                0x00203edf                Date_Time_Set
+                0x00203e9c                StudyProcessed
+                0x00203e9d                ECGStored
+                0x00203edb                New_Event
+                0x00203ee4                Event_List
+                0x00203ee0                DT_Param
+                0x00203290                header
+                0x00203ee8                CheckFS
+                0x00203ea4                InitSeconds
+                0x00203ee2                Settings_Set
+                0x00203ed0                NL_Timer
+                0x00203ec4                RT_Seconds_Old
+                0x00203eb8                BatteryState
+                0x00203ee3                SET_Param
+                0x00203eda                New_Second
+                0x00203ed6                Timer_Active2
+ .bss           0x00203eec        0x4 appscreens.o
+ .bss           0x00203ef0        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(atoi.o)
+ .bss           0x00203ef0        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime.o)
+ .bss           0x00203ef0        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime_r.o)
+ .bss           0x00203ef0        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(memcpy.o)
+ .bss           0x00203ef0        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(memset.o)
+ .bss           0x00203ef0        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(mktm_r.o)
+ .bss           0x00203ef0        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+ .bss           0x00203ef0        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(tzlock.o)
+ .bss           0x00203ef0        0x8 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(tzvars.o)
+                0x00203ef0                _daylight
+                0x00203ef4                _timezone
+ .bss           0x00203ef8        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(ctype_.o)
+ .bss           0x00203ef8        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(gettzinfo.o)
+ .bss           0x00203ef8        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(impure.o)
+ .bss           0x00203ef8        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_udivsi3.o)
+ .bss           0x00203ef8        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_divsi3.o)
+ .bss           0x00203ef8        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_umodsi3.o)
+ .bss           0x00203ef8        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_modsi3.o)
+ .bss           0x00203ef8        0x0 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_dvmd_tls.o)
+ .bss           0x00203ef8        0x0 ./efs/libefsl.a(efs.o)
+ .bss           0x00203ef8        0x0 ./efs/libefsl.a(plibc.o)
+ .bss           0x00203ef8        0x0 ./efs/libefsl.a(disc.o)
+ .bss           0x00203ef8        0x0 ./efs/libefsl.a(partition.o)
+ .bss           0x00203ef8        0x0 ./efs/libefsl.a(fs.o)
+ .bss           0x00203ef8        0x0 ./efs/libefsl.a(fat.o)
+ .bss           0x00203ef8        0x0 ./efs/libefsl.a(file.o)
+ .bss           0x00203ef8        0x0 ./efs/libefsl.a(dir.o)
+ .bss           0x00203ef8        0x0 ./efs/libefsl.a(ioman.o)
+ .bss           0x00203ef8        0x0 ./efs/libefsl.a(ui.o)
+ .bss           0x00203ef8        0x0 ./efs/libefsl.a(extract.o)
+ .bss           0x00203ef8        0x0 ./efs/libefsl.a(at91_spi.o)
+ .bss           0x00203ef8        0x0 ./efs/libefsl.a(time.o)
+ .bss           0x00203ef8        0x0 ./efs/libefsl.a(sd.o)
+ *(COMMON)
+ COMMON         0x00203ef8     0x9be0 main.o
+                0x00203ef8                recBuffers
+                0x0020b6f8                lastBuffIdx
+                0x0020b6fa                graphSample
+                0x0020b700                decimLen
+                0x0020b702                rxing
+                0x0020b703                firstBuffIdx
+                0x0020b704                recDataSize
+                0x0020b706                decimCoef
+                0x0020bb04                acq_mode
+                0x0020bb08                efs
+                0x0020c86c                go_on
+                0x0020c86e                txBuff
+                0x0020c9f0                file
+                0x0020ca40                acqing
+                0x0020ca41                txing
+                0x0020ca44                tick
+                0x0020ca48                rxBuff
+                0x0020dac8                SampleRate
+                0x0020dacc                endBuzzer
+                0x0020dad0                decimRed
+                0x0020dad4                pressedButtons
+ COMMON         0x0020dad8      0x428 gbuff.o
+                0x0020dad8                bmpYi
+                0x0020dad9                emask
+                0x0020dada                x
+                0x0020dadc                shift
+                0x0020dade                tw
+                0x0020dae0                th
+                0x0020dae2                rep
+                0x0020dae4                bi
+                0x0020dae6                bmpW
+                0x0020dae7                rem
+                0x0020dae8                imask
+                0x0020daec                pCurrFont
+                0x0020daf0                W
+                0x0020daf2                rshift
+                0x0020daf3                bmpBH
+                0x0020daf4                H
+                0x0020daf6                y
+                0x0020daf8                NScreens
+                0x0020dafc                buffPtr
+                0x0020db00                gbuff
+ COMMON         0x0020df00       0x24 gmtime.o
+                0x0020df00                _tb
+ COMMON         0x0020df24      0x420 app.o
+                0x0020df24                id_str
+                0x0020df30                New_Trace
+                0x0020df34                Event_Date_Time
+                0x0020df58                Device_Manufact_Day
+                0x0020df5c                su_str
+                0x0020df7c                Device_Manufact_Year
+                0x0020df80                signalBuff
+                0x0020df84                Temp_Config
+                0x0020dfe0                Actual_Config
+                0x0020e03c                Low_Bat
+                0x0020e040                ArrayOfEvent
+                0x0020e240                ID_Param
+                0x0020e244                PM_Det
+                0x0020e248                Device_HWV
+                0x0020e24c                Remaining_Time
+                0x0020e250                Error_Type
+                0x0020e254                Device_FWV
+                0x0020e258                Lang
+                0x0020e25c                p_id
+                0x0020e260                Next_tick_Check
+                0x0020e264                ECGlength
+                0x0020e268                Mode
+                0x0020e26c                pheader
+                0x0020e270                State
+                0x0020e274                na_str
+                0x0020e294                FreeSpace_SD
+                0x0020e2a4                Actual_Date_Time
+                0x0020e2c8                Wait_End
+                0x0020e2cc                Buttons
+                0x0020e2d0                Wait_End2
+                0x0020e2d4                Wait_StartRecord
+                0x0020e2d8                LCD_Contrast
+                0x0020e2dc                ECG_Stored
+                0x0020e2ec                Device_SerailN
+                0x0020e2f0                Device_Manufact_Month
+                0x0020e2f4                Dur_Code
+                0x0020e2f8                PatID_Change
+                0x0020e2fc                phTemp
+                0x0020e300                ID_Stored
+                0x0020e30f                Study_Processed
+                0x0020e320                Temp_Date_Time
+                0x0020e344                . = ALIGN (0x4)
+                0x0020e344                __bss_end__ = .
+                0x0020e344                __bss_end__ = .
+                0x0020e344                _end = .
+                0x0020e344                . = ALIGN (0x4)
+
+.int_data       0x00210000        0x0
+ *(.internal_ram_top)
+ .internal_ram_top
+                0x00210000        0x0 Cstartup.o
+                0x00210000                PROVIDE (end, .)
+
+.stab           0x00000000     0xfaa4
+ *(.stab)
+ .stab          0x00000000      0x3fc Cstartup.o
+ .stab          0x000003fc     0x339c main.o
+                               0x33a8 (size before relaxing)
+ .stab          0x00003798      0x54c Cstartup_SAM7.o
+                                0x558 (size before relaxing)
+ .stab          0x00003ce4      0xb4c drv_NT75xx.o
+                               0x117c (size before relaxing)
+ .stab          0x00004830     0x1d94 gbuff.o
+                               0x23f4 (size before relaxing)
+ .stab          0x000065c4      0x708 gmtime.o
+                                0x7a4 (size before relaxing)
+ .stab          0x00006ccc      0x5f4 mktime.o
+                                0x90c (size before relaxing)
+ .stab          0x000072c0     0x52b0 app.o
+                               0x5880 (size before relaxing)
+ .stab          0x0000c570     0x3534 appscreens.o
+                               0x3cc0 (size before relaxing)
+
+.stabstr        0x00000000     0xb5d1
+ *(.stabstr)
+ .stabstr       0x00000000     0xb5d1 Cstartup.o
+
+.stab.excl
+ *(.stab.excl)
+
+.stab.exclstr
+ *(.stab.exclstr)
+
+.stab.index
+ *(.stab.index)
+
+.stab.indexstr
+ *(.stab.indexstr)
+
+.comment        0x00000000      0x396
+ *(.comment)
+ .comment       0x00000000       0x1b main.o
+ .comment       0x0000001b       0x1b Cstartup_SAM7.o
+ .comment       0x00000036       0x1b drv_NT75xx.o
+ .comment       0x00000051       0x1b gbuff.o
+ .comment       0x0000006c       0x1b gmtime.o
+ .comment       0x00000087       0x1b mktime.o
+ .comment       0x000000a2       0x1b app.o
+ .comment       0x000000bd       0x1b appscreens.o
+ .comment       0x000000d8       0x1b e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(atoi.o)
+ .comment       0x000000f3       0x1b e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime.o)
+ .comment       0x0000010e       0x1b e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime_r.o)
+ .comment       0x00000129       0x1b e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(memcpy.o)
+ .comment       0x00000144       0x1b e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(memset.o)
+ .comment       0x0000015f       0x1b e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(mktm_r.o)
+ .comment       0x0000017a       0x1b e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+ .comment       0x00000195       0x1b e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(tzlock.o)
+ .comment       0x000001b0       0x1b e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(tzvars.o)
+ .comment       0x000001cb       0x1b e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(ctype_.o)
+ .comment       0x000001e6       0x1b e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(gettzinfo.o)
+ .comment       0x00000201       0x1b e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(impure.o)
+ .comment       0x0000021c       0x1b ./efs/libefsl.a(efs.o)
+ .comment       0x00000237       0x1b ./efs/libefsl.a(plibc.o)
+ .comment       0x00000252       0x1b ./efs/libefsl.a(disc.o)
+ .comment       0x0000026d       0x1b ./efs/libefsl.a(partition.o)
+ .comment       0x00000288       0x1b ./efs/libefsl.a(fs.o)
+ .comment       0x000002a3       0x1b ./efs/libefsl.a(fat.o)
+ .comment       0x000002be       0x1b ./efs/libefsl.a(file.o)
+ .comment       0x000002d9       0x1b ./efs/libefsl.a(dir.o)
+ .comment       0x000002f4       0x1b ./efs/libefsl.a(ioman.o)
+ .comment       0x0000030f       0x1b ./efs/libefsl.a(ui.o)
+ .comment       0x0000032a       0x1b ./efs/libefsl.a(extract.o)
+ .comment       0x00000345       0x1b ./efs/libefsl.a(at91_spi.o)
+ .comment       0x00000360       0x1b ./efs/libefsl.a(time.o)
+ .comment       0x0000037b       0x1b ./efs/libefsl.a(sd.o)
+
+.debug
+ *(.debug)
+
+.line
+ *(.line)
+
+.debug_srcinfo
+ *(.debug_srcinfo)
+
+.debug_sfnames
+ *(.debug_sfnames)
+
+.debug_aranges  0x00000000      0x260
+ *(.debug_aranges)
+ .debug_aranges
+                0x00000000       0x20 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_udivsi3.o)
+ .debug_aranges
+                0x00000020       0x20 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_divsi3.o)
+ .debug_aranges
+                0x00000040       0x20 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_umodsi3.o)
+ .debug_aranges
+                0x00000060       0x20 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_modsi3.o)
+ .debug_aranges
+                0x00000080       0x20 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_dvmd_tls.o)
+ .debug_aranges
+                0x000000a0       0x20 ./efs/libefsl.a(efs.o)
+ .debug_aranges
+                0x000000c0       0x20 ./efs/libefsl.a(plibc.o)
+ .debug_aranges
+                0x000000e0       0x20 ./efs/libefsl.a(disc.o)
+ .debug_aranges
+                0x00000100       0x20 ./efs/libefsl.a(partition.o)
+ .debug_aranges
+                0x00000120       0x20 ./efs/libefsl.a(fs.o)
+ .debug_aranges
+                0x00000140       0x20 ./efs/libefsl.a(fat.o)
+ .debug_aranges
+                0x00000160       0x20 ./efs/libefsl.a(file.o)
+ .debug_aranges
+                0x00000180       0x20 ./efs/libefsl.a(dir.o)
+ .debug_aranges
+                0x000001a0       0x20 ./efs/libefsl.a(ioman.o)
+ .debug_aranges
+                0x000001c0       0x20 ./efs/libefsl.a(ui.o)
+ .debug_aranges
+                0x000001e0       0x20 ./efs/libefsl.a(extract.o)
+ .debug_aranges
+                0x00000200       0x20 ./efs/libefsl.a(at91_spi.o)
+ .debug_aranges
+                0x00000220       0x20 ./efs/libefsl.a(time.o)
+ .debug_aranges
+                0x00000240       0x20 ./efs/libefsl.a(sd.o)
+
+.debug_pubnames
+                0x00000000      0xc50
+ *(.debug_pubnames)
+ .debug_pubnames
+                0x00000000       0x1f ./efs/libefsl.a(efs.o)
+ .debug_pubnames
+                0x0000001f       0x40 ./efs/libefsl.a(plibc.o)
+ .debug_pubnames
+                0x0000005f       0x35 ./efs/libefsl.a(disc.o)
+ .debug_pubnames
+                0x00000094       0xdd ./efs/libefsl.a(partition.o)
+ .debug_pubnames
+                0x00000171      0x205 ./efs/libefsl.a(fs.o)
+ .debug_pubnames
+                0x00000376      0x19b ./efs/libefsl.a(fat.o)
+ .debug_pubnames
+                0x00000511       0xf9 ./efs/libefsl.a(file.o)
+ .debug_pubnames
+                0x0000060a      0x158 ./efs/libefsl.a(dir.o)
+ .debug_pubnames
+                0x00000762      0x2cd ./efs/libefsl.a(ioman.o)
+ .debug_pubnames
+                0x00000a2f       0x35 ./efs/libefsl.a(ui.o)
+ .debug_pubnames
+                0x00000a64       0x7c ./efs/libefsl.a(extract.o)
+ .debug_pubnames
+                0x00000ae0       0x85 ./efs/libefsl.a(at91_spi.o)
+ .debug_pubnames
+                0x00000b65       0x48 ./efs/libefsl.a(time.o)
+ .debug_pubnames
+                0x00000bad       0xa3 ./efs/libefsl.a(sd.o)
+
+.debug_info     0x00000000     0x66e6
+ *(.debug_info .gnu.linkonce.wi.*)
+ .debug_info    0x00000000       0x74 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_udivsi3.o)
+ .debug_info    0x00000074       0x74 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_divsi3.o)
+ .debug_info    0x000000e8       0x74 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_umodsi3.o)
+ .debug_info    0x0000015c       0x74 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_modsi3.o)
+ .debug_info    0x000001d0       0x74 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_dvmd_tls.o)
+ .debug_info    0x00000244      0x528 ./efs/libefsl.a(efs.o)
+ .debug_info    0x0000076c      0x1a4 ./efs/libefsl.a(plibc.o)
+ .debug_info    0x00000910      0x35a ./efs/libefsl.a(disc.o)
+ .debug_info    0x00000c6a      0x601 ./efs/libefsl.a(partition.o)
+ .debug_info    0x0000126b      0xcd7 ./efs/libefsl.a(fs.o)
+ .debug_info    0x00001f42      0xb3e ./efs/libefsl.a(fat.o)
+ .debug_info    0x00002a80      0xc73 ./efs/libefsl.a(file.o)
+ .debug_info    0x000036f3      0xbc3 ./efs/libefsl.a(dir.o)
+ .debug_info    0x000042b6      0xc1e ./efs/libefsl.a(ioman.o)
+ .debug_info    0x00004ed4      0x87a ./efs/libefsl.a(ui.o)
+ .debug_info    0x0000574e      0x27f ./efs/libefsl.a(extract.o)
+ .debug_info    0x000059cd      0x814 ./efs/libefsl.a(at91_spi.o)
+ .debug_info    0x000061e1       0xb9 ./efs/libefsl.a(time.o)
+ .debug_info    0x0000629a      0x44c ./efs/libefsl.a(sd.o)
+
+.debug_abbrev   0x00000000     0x148c
+ *(.debug_abbrev)
+ .debug_abbrev  0x00000000       0x14 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_udivsi3.o)
+ .debug_abbrev  0x00000014       0x14 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_divsi3.o)
+ .debug_abbrev  0x00000028       0x14 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_umodsi3.o)
+ .debug_abbrev  0x0000003c       0x14 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_modsi3.o)
+ .debug_abbrev  0x00000050       0x14 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_dvmd_tls.o)
+ .debug_abbrev  0x00000064       0xb4 ./efs/libefsl.a(efs.o)
+ .debug_abbrev  0x00000118       0xbd ./efs/libefsl.a(plibc.o)
+ .debug_abbrev  0x000001d5       0xd4 ./efs/libefsl.a(disc.o)
+ .debug_abbrev  0x000002a9      0x156 ./efs/libefsl.a(partition.o)
+ .debug_abbrev  0x000003ff      0x27f ./efs/libefsl.a(fs.o)
+ .debug_abbrev  0x0000067e      0x238 ./efs/libefsl.a(fat.o)
+ .debug_abbrev  0x000008b6      0x255 ./efs/libefsl.a(file.o)
+ .debug_abbrev  0x00000b0b      0x18f ./efs/libefsl.a(dir.o)
+ .debug_abbrev  0x00000c9a      0x273 ./efs/libefsl.a(ioman.o)
+ .debug_abbrev  0x00000f0d      0x113 ./efs/libefsl.a(ui.o)
+ .debug_abbrev  0x00001020       0xfd ./efs/libefsl.a(extract.o)
+ .debug_abbrev  0x0000111d      0x174 ./efs/libefsl.a(at91_spi.o)
+ .debug_abbrev  0x00001291       0x43 ./efs/libefsl.a(time.o)
+ .debug_abbrev  0x000012d4      0x1b8 ./efs/libefsl.a(sd.o)
+
+.debug_line     0x00000000     0x119d
+ *(.debug_line)
+ .debug_line    0x00000000       0x76 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_udivsi3.o)
+ .debug_line    0x00000076       0x82 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_divsi3.o)
+ .debug_line    0x000000f8       0x6e e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_umodsi3.o)
+ .debug_line    0x00000166       0x77 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_modsi3.o)
+ .debug_line    0x000001dd       0x60 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_dvmd_tls.o)
+ .debug_line    0x0000023d       0xa5 ./efs/libefsl.a(efs.o)
+ .debug_line    0x000002e2       0x5e ./efs/libefsl.a(plibc.o)
+ .debug_line    0x00000340       0x88 ./efs/libefsl.a(disc.o)
+ .debug_line    0x000003c8       0xde ./efs/libefsl.a(partition.o)
+ .debug_line    0x000004a6      0x1cf ./efs/libefsl.a(fs.o)
+ .debug_line    0x00000675      0x1df ./efs/libefsl.a(fat.o)
+ .debug_line    0x00000854      0x1d6 ./efs/libefsl.a(file.o)
+ .debug_line    0x00000a2a      0x154 ./efs/libefsl.a(dir.o)
+ .debug_line    0x00000b7e      0x215 ./efs/libefsl.a(ioman.o)
+ .debug_line    0x00000d93      0x12f ./efs/libefsl.a(ui.o)
+ .debug_line    0x00000ec2       0x80 ./efs/libefsl.a(extract.o)
+ .debug_line    0x00000f42       0xea ./efs/libefsl.a(at91_spi.o)
+ .debug_line    0x0000102c       0x52 ./efs/libefsl.a(time.o)
+ .debug_line    0x0000107e      0x11f ./efs/libefsl.a(sd.o)
+
+.debug_frame    0x00000000      0xf7c
+ *(.debug_frame)
+ .debug_frame   0x00000000       0x28 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_udivsi3.o)
+ .debug_frame   0x00000028       0x28 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_divsi3.o)
+ .debug_frame   0x00000050       0x28 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_umodsi3.o)
+ .debug_frame   0x00000078       0x28 e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_modsi3.o)
+ .debug_frame   0x000000a0       0x30 ./efs/libefsl.a(efs.o)
+ .debug_frame   0x000000d0       0x5c ./efs/libefsl.a(plibc.o)
+ .debug_frame   0x0000012c       0x48 ./efs/libefsl.a(disc.o)
+ .debug_frame   0x00000174      0x10c ./efs/libefsl.a(partition.o)
+ .debug_frame   0x00000280      0x24c ./efs/libefsl.a(fs.o)
+ .debug_frame   0x000004cc      0x19c ./efs/libefsl.a(fat.o)
+ .debug_frame   0x00000668      0x158 ./efs/libefsl.a(file.o)
+ .debug_frame   0x000007c0      0x1b4 ./efs/libefsl.a(dir.o)
+ .debug_frame   0x00000974      0x328 ./efs/libefsl.a(ioman.o)
+ .debug_frame   0x00000c9c       0x74 ./efs/libefsl.a(ui.o)
+ .debug_frame   0x00000d10       0x7c ./efs/libefsl.a(extract.o)
+ .debug_frame   0x00000d8c       0xa8 ./efs/libefsl.a(at91_spi.o)
+ .debug_frame   0x00000e34       0x40 ./efs/libefsl.a(time.o)
+ .debug_frame   0x00000e74      0x108 ./efs/libefsl.a(sd.o)
+
+.debug_str      0x00000000     0x12cf
+ *(.debug_str)
+ .debug_str     0x00000000      0x296 ./efs/libefsl.a(efs.o)
+                                0x324 (size before relaxing)
+ .debug_str     0x00000296       0x44 ./efs/libefsl.a(plibc.o)
+                                 0xe4 (size before relaxing)
+ .debug_str     0x000002da       0x26 ./efs/libefsl.a(disc.o)
+                                0x1a2 (size before relaxing)
+ .debug_str     0x00000300       0xdd ./efs/libefsl.a(partition.o)
+                                0x27f (size before relaxing)
+ .debug_str     0x000003dd      0x2dd ./efs/libefsl.a(fs.o)
+                                0x649 (size before relaxing)
+ .debug_str     0x000006ba      0x1d0 ./efs/libefsl.a(fat.o)
+                                0x53a (size before relaxing)
+ .debug_str     0x0000088a      0x163 ./efs/libefsl.a(file.o)
+                                0x597 (size before relaxing)
+ .debug_str     0x000009ed      0x165 ./efs/libefsl.a(dir.o)
+                                0x5a8 (size before relaxing)
+ .debug_str     0x00000b52      0x27c ./efs/libefsl.a(ioman.o)
+                                0x3cd (size before relaxing)
+ .debug_str     0x00000dce       0x5f ./efs/libefsl.a(ui.o)
+                                0x4bb (size before relaxing)
+ .debug_str     0x00000e2d       0x60 ./efs/libefsl.a(extract.o)
+                                0x145 (size before relaxing)
+ .debug_str     0x00000e8d      0x32f ./efs/libefsl.a(at91_spi.o)
+                                0x400 (size before relaxing)
+ .debug_str     0x000011bc       0x35 ./efs/libefsl.a(time.o)
+                                 0xc2 (size before relaxing)
+ .debug_str     0x000011f1       0xde ./efs/libefsl.a(sd.o)
+                                0x1c1 (size before relaxing)
+
+.debug_loc      0x00000000     0x4235
+ *(.debug_loc)
+ .debug_loc     0x00000000       0x50 ./efs/libefsl.a(efs.o)
+ .debug_loc     0x00000050      0x101 ./efs/libefsl.a(plibc.o)
+ .debug_loc     0x00000151       0x8e ./efs/libefsl.a(disc.o)
+ .debug_loc     0x000001df      0x30a ./efs/libefsl.a(partition.o)
+ .debug_loc     0x000004e9      0x7ef ./efs/libefsl.a(fs.o)
+ .debug_loc     0x00000cd8      0xb60 ./efs/libefsl.a(fat.o)
+ .debug_loc     0x00001838      0x8fb ./efs/libefsl.a(file.o)
+ .debug_loc     0x00002133      0x99b ./efs/libefsl.a(dir.o)
+ .debug_loc     0x00002ace      0xd83 ./efs/libefsl.a(ioman.o)
+ .debug_loc     0x00003851      0x2a7 ./efs/libefsl.a(ui.o)
+ .debug_loc     0x00003af8       0xe8 ./efs/libefsl.a(extract.o)
+ .debug_loc     0x00003be0      0x207 ./efs/libefsl.a(at91_spi.o)
+ .debug_loc     0x00003de7      0x44e ./efs/libefsl.a(sd.o)
+
+.debug_macinfo
+ *(.debug_macinfo)
+
+.debug_weaknames
+ *(.debug_weaknames)
+
+.debug_funcnames
+ *(.debug_funcnames)
+
+.debug_typenames
+ *(.debug_typenames)
+
+.debug_varnames
+ *(.debug_varnames)
+OUTPUT(rec-fw.elf elf32-littlearm)
+
+.reset          0x00000000        0x0
+ .reset         0x00000000        0x0 Cstartup.o
+
+.debug_ranges   0x00000000       0x98
+ .debug_ranges  0x00000000       0x20 ./efs/libefsl.a(partition.o)
+ .debug_ranges  0x00000020       0x18 ./efs/libefsl.a(fs.o)
+ .debug_ranges  0x00000038       0x30 ./efs/libefsl.a(fat.o)
+ .debug_ranges  0x00000068       0x30 ./efs/libefsl.a(ioman.o)
+
+Cross Reference Table
+
+Symbol                                            File
+ACQ_Init                                          main.o
+                                                  app.o
+ACQ_Poll                                          main.o
+ACQ_Stop                                          main.o
+                                                  app.o
+ACQ_irq_handler                                   main.o
+AT91F_Default_FIQ_handler                         Cstartup.o
+                                                  Cstartup_SAM7.o
+AT91F_Default_IRQ_handler                         Cstartup.o
+                                                  Cstartup_SAM7.o
+AT91F_LowLevelInit                                Cstartup_SAM7.o
+                                                  Cstartup.o
+AT91F_Spurious_handler                            Cstartup.o
+                                                  Cstartup_SAM7.o
+About_Screen                                      appscreens.o
+                                                  app.o
+Abs                                               gbuff.o
+ActSeconds                                        app.o
+Actual_Config                                     appscreens.o
+                                                  app.o
+Actual_Date_Time                                  appscreens.o
+                                                  app.o
+AcumCharSize                                      gbuff.o
+AcumCharSize_2                                    gbuff.o
+ArrayOfEvent                                      app.o
+                                                  main.o
+BatteryState                                      app.o
+Beep                                              main.o
+                                                  app.o
+Buttons                                           app.o
+CH1_Screen                                        appscreens.o
+                                                  app.o
+CH2_Screen                                        appscreens.o
+                                                  app.o
+CH3_Screen                                        appscreens.o
+                                                  app.o
+Capture_Event                                     app.o
+ChangeSD_Screen                                   appscreens.o
+                                                  app.o
+CheckFS                                           app.o
+Check_Config                                      app.o
+Check_Date_Time                                   app.o
+Check_FreeSpace_SD                                app.o
+Check_Timers                                      main.o
+Convolute                                         main.o
+Copy_Config_Arrays                                app.o
+Copy_RTime_Arrays                                 app.o
+Copy_Strings                                      app.o
+DT_Param                                          app.o
+                                                  appscreens.o
+Date_Time_Change                                  app.o
+Date_Time_Data_Screen                             appscreens.o
+                                                  app.o
+Date_Time_Modif                                   app.o
+Date_Time_Param_Screen                            appscreens.o
+                                                  app.o
+Date_Time_Screen                                  appscreens.o
+                                                  app.o
+Date_Time_Set                                     app.o
+DelayToStartRecord                                app.o
+Device_FWV                                        appscreens.o
+                                                  app.o
+Device_HWV                                        appscreens.o
+                                                  app.o
+Device_Manufact_Day                               app.o
+Device_Manufact_Month                             app.o
+Device_Manufact_Year                              app.o
+Device_SerailN                                    app.o
+Down_Holter_Screen                                appscreens.o
+                                                  app.o
+Down_Screen                                       app.o
+Draw_ECG                                          appscreens.o
+                                                  app.o
+Dur_Code                                          appscreens.o
+                                                  app.o
+ECGStored                                         app.o
+                                                  main.o
+ECG_Stored                                        app.o
+ECGlength                                         app.o
+ESD_Param                                         app.o
+EndSeconds                                        app.o
+Error_Screen                                      appscreens.o
+                                                  app.o
+Error_Type                                        app.o
+EventSeconds                                      app.o
+Event_Date_Time                                   appscreens.o
+                                                  app.o
+Event_List                                        app.o
+                                                  appscreens.o
+FLASH_UnlockPage                                  main.o
+FLASH_WriteBuff                                   main.o
+                                                  app.o
+FLASH_WritePage                                   main.o
+FS_Check_Screen                                   appscreens.o
+                                                  app.o
+FS_Error1_Screen                                  appscreens.o
+                                                  app.o
+FS_Error2_Screen                                  appscreens.o
+                                                  app.o
+FS_OK_Screen                                      appscreens.o
+                                                  app.o
+False                                             app.o
+FreeSpaceSD                                       app.o
+FreeSpace_SD                                      app.o
+Full_SD_Screen                                    appscreens.o
+                                                  app.o
+GBUFF_ActDisplay                                  gbuff.o
+                                                  appscreens.o
+GBUFF_ClrScr                                      gbuff.o
+                                                  appscreens.o
+GBUFF_CopyToDisplay                               gbuff.o
+GBUFF_DrawHeader                                  gbuff.o
+                                                  appscreens.o
+GBUFF_FillRec                                     gbuff.o
+GBUFF_FillScr                                     gbuff.o
+GBUFF_IniPutBmp                                   gbuff.o
+GBUFF_LineTo                                      gbuff.o
+                                                  appscreens.o
+GBUFF_PutBmp                                      gbuff.o
+GBUFF_PutChar                                     gbuff.o
+GBUFF_PutText_xy                                  gbuff.o
+                                                  appscreens.o
+GBUFF_PutText_xy_2                                gbuff.o
+                                                  appscreens.o
+GBUFF_PutWin32Bmp                                 gbuff.o
+                                                  appscreens.o
+GBUFF_RectTo                                      gbuff.o
+                                                  appscreens.o
+GBUFF_RefDisplay                                  gbuff.o
+GBUFF_SetAllModif                                 gbuff.o
+GBUFF_SetFont                                     gbuff.o
+                                                  appscreens.o
+GBUFF_SetNumberScreens                            gbuff.o
+                                                  appscreens.o
+GBUFF_SetPixel                                    gbuff.o
+GBUFF_SetTextAlign                                gbuff.o
+                                                  appscreens.o
+GBUFF_SetTextLimits                               gbuff.o
+GBUFF_SetWriteMode                                gbuff.o
+                                                  appscreens.o
+GBUFF_Set_xy                                      gbuff.o
+                                                  appscreens.o
+GLCD_CopyFromBuff                                 drv_NT75xx.o
+                                                  gbuff.o
+GLCD_FillScr                                      drv_NT75xx.o
+GLCD_Init                                         drv_NT75xx.o
+                                                  main.o
+GLCD_SetContrast                                  drv_NT75xx.o
+GLCD_SetCurs                                      drv_NT75xx.o
+GLCD_SetOrientation                               drv_NT75xx.o
+                                                  appscreens.o
+GetPressedButtons                                 main.o
+                                                  app.o
+GetRecBuff                                        main.o
+                                                  app.o
+Get_Config                                        app.o
+                                                  main.o
+Get_Date_Time                                     app.o
+Get_PatInfo                                       app.o
+Get_Remaining_Time                                main.o
+H                                                 gbuff.o
+HeaderW                                           gbuff.o
+High_Res_Screen                                   appscreens.o
+                                                  app.o
+ID_Param                                          appscreens.o
+                                                  app.o
+ID_Stored                                         app.o
+IRQ_Handler_Entry                                 Cstartup.o
+InitSeconds                                       app.o
+Init_Date_Time                                    app.o
+Init_Screen                                       appscreens.o
+                                                  app.o
+Insert_DeviceInfo                                 app.o
+Insert_PatID                                      app.o
+Insert_RecordingEndInfo                           app.o
+Insert_SectorInfo                                 app.o
+Insert_SignalInfo                                 app.o
+Insert_StudyInfo                                  app.o
+InvByte                                           drv_NT75xx.o
+LCD_Contrast                                      app.o
+Lang                                              appscreens.o
+                                                  app.o
+Low_Bat                                           app.o
+Low_Bat_Screen1                                   appscreens.o
+                                                  main.o
+Low_Bat_Screen2                                   appscreens.o
+                                                  main.o
+Mode                                              app.o
+NL_Timer                                          app.o
+NScreens                                          gbuff.o
+New_Event                                         app.o
+New_ID                                            app.o
+New_Second                                        app.o
+                                                  main.o
+New_Trace                                         app.o
+Next_tick_Check                                   app.o
+                                                  main.o
+PMDetect                                          app.o
+                                                  appscreens.o
+                                                  main.o
+PM_Det                                            app.o
+PM_Event                                          app.o
+                                                  main.o
+PacemakerDetect                                   main.o
+PatID_Change                                      app.o
+PatID_Modif                                       app.o
+PatID_Param_Screen                                appscreens.o
+                                                  app.o
+PatID_Screen                                      appscreens.o
+                                                  app.o
+Pit_irq_handler                                   main.o
+PollBuzzer                                        main.o
+ProcessNewFastSampleBuffer                        main.o
+PutByteBmp                                        gbuff.o
+RTC_GetSeconds                                    main.o
+                                                  app.o
+RTC_PowOff                                        main.o
+RTC_PowOn                                         main.o
+RTC_SetSeconds                                    main.o
+                                                  app.o
+RT_Seconds                                        app.o
+RT_Seconds_Old                                    app.o
+RTime_to_Ascii                                    appscreens.o
+RTime_to_Ho                                       appscreens.o
+RTime_to_MiSe                                     appscreens.o
+ReadButtons                                       main.o
+ReadByteIo                                        drv_NT75xx.o
+ReadCommIo                                        drv_NT75xx.o
+ReadDataIo                                        drv_NT75xx.o
+ReadPowFailStatus                                 main.o
+ReadVoltage                                       main.o
+                                                  app.o
+Record_Ended                                      app.o
+                                                  main.o
+Refresh_LCD                                       app.o
+RegModZone                                        gbuff.o
+Remaining_Time                                    appscreens.o
+                                                  app.o
+                                                  main.o
+SD_Param                                          app.o
+                                                  appscreens.o
+SET_Param                                         app.o
+                                                  appscreens.o
+START_RECORDING                                   app.o
+                                                  main.o
+SampleRate                                        main.o
+Set_Date_Time                                     app.o
+Set_Remaining_Time                                app.o
+Settings_Change                                   app.o
+Settings_Data_Screen                              appscreens.o
+                                                  app.o
+Settings_Modif                                    app.o
+Settings_Param_Screen                             appscreens.o
+                                                  app.o
+Settings_Screen                                   appscreens.o
+                                                  app.o
+Settings_Set                                      app.o
+Start2_Screen                                     appscreens.o
+                                                  app.o
+StartRecording                                    app.o
+Start_Delay                                       app.o
+Start_Delay2                                      app.o
+Start_Screen                                      appscreens.o
+                                                  app.o
+State                                             app.o
+StopBuzzer                                        main.o
+Stop_High_Res_Screen                              appscreens.o
+                                                  app.o
+Stop_Holter_Screen                                appscreens.o
+                                                  app.o
+StudyProcessed                                    app.o
+Study_Finished                                    app.o
+                                                  main.o
+Study_Processed                                   app.o
+SystemInit                                        main.o
+TEST_PIN_Clear                                    main.o
+TEST_PIN_Set                                      main.o
+Temp_Config                                       appscreens.o
+                                                  app.o
+Temp_Date_Time                                    appscreens.o
+                                                  app.o
+Test_Screen1Num                                   appscreens.o
+Test_Screen1Str                                   appscreens.o
+                                                  app.o
+Test_Screen2Str                                   appscreens.o
+Test_Screen3Num                                   appscreens.o
+TimeRecorded                                      app.o
+Time_to_Ascii                                     appscreens.o
+TimeinSector                                      app.o
+Timer_Active                                      app.o
+                                                  main.o
+Timer_Active2                                     app.o
+                                                  appscreens.o
+                                                  main.o
+Timer_StartRecord                                 app.o
+                                                  main.o
+Top_Stack                                         Cstartup.o
+True                                              app.o
+UpDate_LCD                                        app.o
+Up_Holter_Screen                                  appscreens.o
+                                                  app.o
+Update_FAT                                        app.o
+                                                  main.o
+W                                                 gbuff.o
+Wait_End                                          app.o
+                                                  main.o
+Wait_End2                                         app.o
+                                                  main.o
+Wait_StartRecord                                  app.o
+                                                  main.o
+WriteByteIo                                       drv_NT75xx.o
+WriteCommIo                                       drv_NT75xx.o
+WriteDataIo                                       drv_NT75xx.o
+____divsi3_from_arm                               ./efs/libefsl.a(sd.o)
+____modsi3_from_arm                               ./efs/libefsl.a(sd.o)
+____udivsi3_from_arm                              ./efs/libefsl.a(sd.o)
+____umodsi3_from_arm                              ./efs/libefsl.a(sd.o)
+__aeabi_idiv                                      e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_divsi3.o)
+__aeabi_idiv0                                     e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_dvmd_tls.o)
+__aeabi_idivmod                                   e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_divsi3.o)
+__aeabi_ldiv0                                     e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_dvmd_tls.o)
+__aeabi_uidiv                                     e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_udivsi3.o)
+__aeabi_uidivmod                                  e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_udivsi3.o)
+__atoi_from_arm                                   ./efs/libefsl.a(sd.o)
+__bss_end__                                       Cstartup.o
+__bss_start__                                     Cstartup.o
+__ctype_ptr                                       e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(ctype_.o)
+                                                  e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+__div0                                            e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_dvmd_tls.o)
+                                                  e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_modsi3.o)
+                                                  e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_umodsi3.o)
+                                                  e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_divsi3.o)
+                                                  e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_udivsi3.o)
+__divsi3                                          e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_divsi3.o)
+                                                  ./efs/libefsl.a(fs.o)
+                                                  e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(mktm_r.o)
+                                                  mktime.o
+                                                  gmtime.o
+                                                  gbuff.o
+                                                  main.o
+__efs_init_from_arm                               ./efs/libefsl.a(sd.o)
+__file_fclose_from_arm                            ./efs/libefsl.a(sd.o)
+__file_fopen_from_arm                             ./efs/libefsl.a(sd.o)
+__file_read_from_arm                              ./efs/libefsl.a(sd.o)
+__file_write_from_arm                             ./efs/libefsl.a(sd.o)
+__fs_flushFs_from_arm                             ./efs/libefsl.a(sd.o)
+__fs_umount_from_arm                              ./efs/libefsl.a(sd.o)
+__gettzinfo                                       e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(gettzinfo.o)
+                                                  e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(mktm_r.o)
+__localtime_from_arm                              ./efs/libefsl.a(sd.o)
+__memcpy_from_arm                                 ./efs/libefsl.a(sd.o)
+__memset_from_arm                                 ./efs/libefsl.a(sd.o)
+__modsi3                                          e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_modsi3.o)
+                                                  e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(mktm_r.o)
+                                                  app.o
+                                                  mktime.o
+                                                  gmtime.o
+__rmfile_from_arm                                 ./efs/libefsl.a(sd.o)
+__strMatch_from_arm                               ./efs/libefsl.a(sd.o)
+__tz_lock                                         e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(tzlock.o)
+                                                  e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(mktm_r.o)
+__tz_unlock                                       e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(tzlock.o)
+                                                  e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(mktm_r.o)
+__tzcalc_limits                                   e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(mktm_r.o)
+__udivsi3                                         e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_udivsi3.o)
+                                                  ./efs/libefsl.a(ioman.o)
+                                                  ./efs/libefsl.a(file.o)
+                                                  ./efs/libefsl.a(fs.o)
+                                                  e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+                                                  appscreens.o
+                                                  app.o
+                                                  gmtime.o
+__umodsi3                                         e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/thumb/interwork\libgcc.a(_umodsi3.o)
+                                                  ./efs/libefsl.a(file.o)
+                                                  ./efs/libefsl.a(fs.o)
+                                                  e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+                                                  appscreens.o
+                                                  app.o
+                                                  main.o
+_atoi_r                                           e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(atoi.o)
+_ctype_                                           e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(ctype_.o)
+_data                                             Cstartup.o
+_daylight                                         e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(tzvars.o)
+                                                  e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(mktm_r.o)
+_days                                             gmtime.o
+                                                  mktime.o
+_dstbias                                          gmtime.o
+                                                  mktime.o
+_edata                                            Cstartup.o
+_etext                                            Cstartup.o
+_global_impure_ptr                                e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(impure.o)
+_impure_ptr                                       e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(impure.o)
+                                                  e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+                                                  e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime.o)
+_lpdays                                           gmtime.o
+_mkgmtime                                         mktime.o
+_mktm_r                                           e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(mktm_r.o)
+                                                  e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime_r.o)
+_startup                                          Cstartup.o
+_strtol_r                                         e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+                                                  e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(atoi.o)
+_tb                                               gmtime.o
+_timezone                                         e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(tzvars.o)
+                                                  mktime.o
+_tzname                                           e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(tzvars.o)
+acq_mode                                          main.o
+acqing                                            main.o
+appInit                                           app.o
+                                                  main.o
+application                                       app.o
+                                                  main.o
+atoi                                              e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(atoi.o)
+                                                  app.o
+bi                                                gbuff.o
+bmpBH                                             gbuff.o
+bmpW                                              gbuff.o
+bmpYi                                             gbuff.o
+buffPtr                                           gbuff.o
+cBlocks                                           app.o
+check_ProcessedStudy                              app.o
+                                                  main.o
+col_off                                           drv_NT75xx.o
+decimCoef                                         main.o
+decimFilter1000                                   main.o
+decimFilter256                                    main.o
+decimLen                                          main.o
+decimRed                                          main.o
+device_data                                       appscreens.o
+dir_addCluster                                    ./efs/libefsl.a(dir.o)
+                                                  ./efs/libefsl.a(fs.o)
+dir_createDefaultEntry                            ./efs/libefsl.a(dir.o)
+                                                  ./efs/libefsl.a(file.o)
+dir_createDirectoryEntry                          ./efs/libefsl.a(dir.o)
+                                                  ./efs/libefsl.a(file.o)
+dir_findFileinBuf                                 ./efs/libefsl.a(dir.o)
+dir_findFreeEntryinBuf                            ./efs/libefsl.a(dir.o)
+dir_findinBuf                                     ./efs/libefsl.a(dir.o)
+dir_findinCluster                                 ./efs/libefsl.a(dir.o)
+dir_findinDir                                     ./efs/libefsl.a(dir.o)
+                                                  ./efs/libefsl.a(fs.o)
+dir_findinRootArea                                ./efs/libefsl.a(dir.o)
+dir_getFatFileName                                ./efs/libefsl.a(dir.o)
+                                                  ./efs/libefsl.a(ui.o)
+                                                  ./efs/libefsl.a(file.o)
+                                                  ./efs/libefsl.a(fs.o)
+dir_getFileStructure                              ./efs/libefsl.a(dir.o)
+                                                  ./efs/libefsl.a(file.o)
+dir_setFileSize                                   ./efs/libefsl.a(dir.o)
+                                                  ./efs/libefsl.a(file.o)
+dir_setFirstCluster                               ./efs/libefsl.a(dir.o)
+                                                  ./efs/libefsl.a(file.o)
+dir_updateDirectoryEntry                          ./efs/libefsl.a(dir.o)
+                                                  ./efs/libefsl.a(file.o)
+disc_initDisc                                     ./efs/libefsl.a(disc.o)
+                                                  ./efs/libefsl.a(efs.o)
+disc_loadMBR                                      ./efs/libefsl.a(disc.o)
+efs                                               appscreens.o
+                                                  app.o
+                                                  main.o
+efs_init                                          ./efs/libefsl.a(efs.o)
+                                                  app.o
+emask                                             gbuff.o
+endBuzzer                                         main.o
+ex_getPartitionField                              ./efs/libefsl.a(extract.o)
+                                                  ./efs/libefsl.a(disc.o)
+ex_getb16                                         ./efs/libefsl.a(extract.o)
+                                                  ./efs/libefsl.a(ui.o)
+                                                  ./efs/libefsl.a(fat.o)
+                                                  ./efs/libefsl.a(fs.o)
+ex_getb32                                         ./efs/libefsl.a(extract.o)
+                                                  ./efs/libefsl.a(fat.o)
+                                                  ./efs/libefsl.a(fs.o)
+ex_setPartitionField                              ./efs/libefsl.a(extract.o)
+ex_setb16                                         ./efs/libefsl.a(extract.o)
+                                                  ./efs/libefsl.a(fat.o)
+ex_setb32                                         ./efs/libefsl.a(extract.o)
+                                                  ./efs/libefsl.a(fat.o)
+                                                  ./efs/libefsl.a(fs.o)
+exit                                              Cstartup.o
+fat_DiscToLogicCluster                            ./efs/libefsl.a(fat.o)
+fat_LogicToDiscCluster                            ./efs/libefsl.a(fat.o)
+                                                  ./efs/libefsl.a(dir.o)
+                                                  ./efs/libefsl.a(file.o)
+fat_allocClusterChain                             ./efs/libefsl.a(fat.o)
+                                                  ./efs/libefsl.a(dir.o)
+                                                  ./efs/libefsl.a(file.o)
+fat_countClustersInChain                          ./efs/libefsl.a(fat.o)
+                                                  ./efs/libefsl.a(file.o)
+fat_countFreeClusters                             ./efs/libefsl.a(fat.o)
+                                                  ./efs/libefsl.a(fs.o)
+fat_getNextClusterAddress                         ./efs/libefsl.a(fat.o)
+                                                  ./efs/libefsl.a(fs.o)
+fat_getNextClusterAddressWBuf                     ./efs/libefsl.a(fat.o)
+fat_getNextClusterChain                           ./efs/libefsl.a(fat.o)
+                                                  ./efs/libefsl.a(fs.o)
+fat_getSectorAddressFatEntry                      ./efs/libefsl.a(fat.o)
+fat_giveEocMarker                                 ./efs/libefsl.a(fat.o)
+                                                  ./efs/libefsl.a(ui.o)
+                                                  ./efs/libefsl.a(file.o)
+fat_isEocMarker                                   ./efs/libefsl.a(fat.o)
+fat_setNextClusterAddress                         ./efs/libefsl.a(fat.o)
+                                                  ./efs/libefsl.a(ui.o)
+                                                  ./efs/libefsl.a(file.o)
+fat_setNextClusterAddressWBuf                     ./efs/libefsl.a(fat.o)
+fat_unlinkClusterChain                            ./efs/libefsl.a(fat.o)
+                                                  ./efs/libefsl.a(ui.o)
+file                                              appscreens.o
+                                                  app.o
+                                                  main.o
+file_fclose                                       ./efs/libefsl.a(file.o)
+                                                  app.o
+file_fopen                                        ./efs/libefsl.a(file.o)
+                                                  app.o
+file_fread                                        ./efs/libefsl.a(file.o)
+                                                  ./efs/libefsl.a(ui.o)
+file_fwrite                                       ./efs/libefsl.a(file.o)
+file_getAttr                                      ./efs/libefsl.a(file.o)
+file_initFile                                     ./efs/libefsl.a(file.o)
+file_normalToFatName                              ./efs/libefsl.a(file.o)
+                                                  ./efs/libefsl.a(dir.o)
+                                                  ./efs/libefsl.a(fs.o)
+file_read                                         ./efs/libefsl.a(file.o)
+                                                  app.o
+file_requiredCluster                              ./efs/libefsl.a(file.o)
+file_setAttr                                      ./efs/libefsl.a(file.o)
+file_setpos                                       ./efs/libefsl.a(file.o)
+file_validateChar                                 ./efs/libefsl.a(file.o)
+file_write                                        ./efs/libefsl.a(file.o)
+                                                  app.o
+firstBuffIdx                                      main.o
+font1                                             appscreens.o
+font2                                             appscreens.o
+font3                                             appscreens.o
+font4                                             appscreens.o
+font5                                             appscreens.o
+font6                                             appscreens.o
+font7                                             appscreens.o
+font8                                             appscreens.o
+fs_clearCluster                                   ./efs/libefsl.a(fs.o)
+                                                  ./efs/libefsl.a(ui.o)
+                                                  ./efs/libefsl.a(dir.o)
+fs_clusterToSector                                ./efs/libefsl.a(fs.o)
+                                                  ./efs/libefsl.a(ui.o)
+                                                  ./efs/libefsl.a(dir.o)
+                                                  ./efs/libefsl.a(file.o)
+fs_countDataSectors                               ./efs/libefsl.a(fs.o)
+fs_determineFatType                               ./efs/libefsl.a(fs.o)
+fs_findFile                                       ./efs/libefsl.a(fs.o)
+                                                  ./efs/libefsl.a(ui.o)
+                                                  ./efs/libefsl.a(file.o)
+fs_findFirstSectorRootDir                         ./efs/libefsl.a(fs.o)
+fs_findFreeFile                                   ./efs/libefsl.a(fs.o)
+                                                  ./efs/libefsl.a(ui.o)
+                                                  ./efs/libefsl.a(file.o)
+fs_flushFs                                        ./efs/libefsl.a(fs.o)
+                                                  app.o
+fs_getFirstClusterRootDir                         ./efs/libefsl.a(fs.o)
+fs_getFsInfo                                      ./efs/libefsl.a(fs.o)
+fs_getLastCluster                                 ./efs/libefsl.a(fs.o)
+                                                  ./efs/libefsl.a(dir.o)
+                                                  ./efs/libefsl.a(fat.o)
+fs_getNextFreeCluster                             ./efs/libefsl.a(fs.o)
+                                                  ./efs/libefsl.a(ui.o)
+                                                  ./efs/libefsl.a(file.o)
+fs_giveFreeClusterHint                            ./efs/libefsl.a(fs.o)
+                                                  ./efs/libefsl.a(ui.o)
+                                                  ./efs/libefsl.a(file.o)
+fs_hasTimeSupport                                 ./efs/libefsl.a(time.o)
+                                                  ./efs/libefsl.a(file.o)
+fs_initClusterChain                               ./efs/libefsl.a(fs.o)
+                                                  ./efs/libefsl.a(dir.o)
+                                                  ./efs/libefsl.a(file.o)
+fs_initCurrentDir                                 ./efs/libefsl.a(fs.o)
+fs_initFs                                         ./efs/libefsl.a(fs.o)
+                                                  ./efs/libefsl.a(efs.o)
+fs_isValidFat                                     ./efs/libefsl.a(fs.o)
+fs_loadVolumeId                                   ./efs/libefsl.a(fs.o)
+fs_makeDate                                       ./efs/libefsl.a(time.o)
+fs_makeTime                                       ./efs/libefsl.a(time.o)
+fs_sectorToCluster                                ./efs/libefsl.a(fs.o)
+fs_setFirstClusterInDirEntry                      ./efs/libefsl.a(fs.o)
+                                                  ./efs/libefsl.a(file.o)
+fs_setFsInfo                                      ./efs/libefsl.a(fs.o)
+fs_umount                                         ./efs/libefsl.a(fs.o)
+                                                  app.o
+fs_verifySanity                                   ./efs/libefsl.a(fs.o)
+gbuff                                             gbuff.o
+gmtime                                            gmtime.o
+                                                  mktime.o
+gmtime_r                                          gmtime.o
+                                                  app.o
+go_on                                             main.o
+graphSample                                       app.o
+                                                  main.o
+header                                            app.o
+header_template                                   app.o
+id_str                                            appscreens.o
+                                                  app.o
+if_initInterface                                  ./efs/libefsl.a(at91_spi.o)
+                                                  ./efs/libefsl.a(efs.o)
+if_readBuf                                        ./efs/libefsl.a(at91_spi.o)
+                                                  ./efs/libefsl.a(ioman.o)
+                                                  ./efs/libefsl.a(partition.o)
+if_setPos                                         ./efs/libefsl.a(at91_spi.o)
+if_spiInit                                        ./efs/libefsl.a(at91_spi.o)
+if_spiSend                                        ./efs/libefsl.a(at91_spi.o)
+                                                  ./efs/libefsl.a(sd.o)
+if_spiSetSpeed                                    ./efs/libefsl.a(at91_spi.o)
+if_writeBuf                                       ./efs/libefsl.a(at91_spi.o)
+                                                  ./efs/libefsl.a(ioman.o)
+                                                  ./efs/libefsl.a(partition.o)
+image1                                            appscreens.o
+image2                                            appscreens.o
+imask                                             gbuff.o
+ioman_decRefCnt                                   ./efs/libefsl.a(ioman.o)
+ioman_decUseCnt                                   ./efs/libefsl.a(ioman.o)
+ioman_directSectorRead                            ./efs/libefsl.a(ioman.o)
+                                                  ./efs/libefsl.a(partition.o)
+ioman_directSectorWrite                           ./efs/libefsl.a(ioman.o)
+                                                  ./efs/libefsl.a(partition.o)
+ioman_findFreeSpot                                ./efs/libefsl.a(ioman.o)
+ioman_findOverallocableSpot                       ./efs/libefsl.a(ioman.o)
+ioman_findSectorInCache                           ./efs/libefsl.a(ioman.o)
+ioman_findUnusedSpot                              ./efs/libefsl.a(ioman.o)
+ioman_flushAll                                    ./efs/libefsl.a(ioman.o)
+ioman_flushRange                                  ./efs/libefsl.a(ioman.o)
+                                                  ./efs/libefsl.a(partition.o)
+ioman_flushSector                                 ./efs/libefsl.a(ioman.o)
+ioman_getAttr                                     ./efs/libefsl.a(ioman.o)
+ioman_getBp                                       ./efs/libefsl.a(ioman.o)
+ioman_getBuffer                                   ./efs/libefsl.a(ioman.o)
+ioman_getPtr                                      ./efs/libefsl.a(ioman.o)
+ioman_getRefCnt                                   ./efs/libefsl.a(ioman.o)
+ioman_getSector                                   ./efs/libefsl.a(ioman.o)
+                                                  ./efs/libefsl.a(partition.o)
+                                                  ./efs/libefsl.a(disc.o)
+ioman_getUseCnt                                   ./efs/libefsl.a(ioman.o)
+ioman_incRefCnt                                   ./efs/libefsl.a(ioman.o)
+ioman_incUseCnt                                   ./efs/libefsl.a(ioman.o)
+ioman_init                                        ./efs/libefsl.a(ioman.o)
+                                                  ./efs/libefsl.a(efs.o)
+ioman_pop                                         ./efs/libefsl.a(ioman.o)
+ioman_printStatus                                 ./efs/libefsl.a(ioman.o)
+ioman_push                                        ./efs/libefsl.a(ioman.o)
+ioman_putSectorInCache                            ./efs/libefsl.a(ioman.o)
+ioman_readSector                                  ./efs/libefsl.a(ioman.o)
+ioman_releaseSector                               ./efs/libefsl.a(ioman.o)
+                                                  ./efs/libefsl.a(partition.o)
+                                                  ./efs/libefsl.a(disc.o)
+ioman_reset                                       ./efs/libefsl.a(ioman.o)
+ioman_resetCacheItem                              ./efs/libefsl.a(ioman.o)
+ioman_resetRefCnt                                 ./efs/libefsl.a(ioman.o)
+ioman_resetUseCnt                                 ./efs/libefsl.a(ioman.o)
+ioman_setAttr                                     ./efs/libefsl.a(ioman.o)
+ioman_writeSector                                 ./efs/libefsl.a(ioman.o)
+itoa                                              appscreens.o
+                                                  app.o
+lastBuffIdx                                       main.o
+listFiles                                         ./efs/libefsl.a(ui.o)
+localtime                                         e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime.o)
+                                                  mktime.o
+localtime_r                                       e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime_r.o)
+                                                  e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(lcltime.o)
+main                                              main.o
+                                                  Cstartup.o
+maxX                                              gbuff.o
+memClr                                            ./efs/libefsl.a(plibc.o)
+                                                  ./efs/libefsl.a(ui.o)
+                                                  ./efs/libefsl.a(ioman.o)
+                                                  ./efs/libefsl.a(dir.o)
+                                                  ./efs/libefsl.a(file.o)
+                                                  ./efs/libefsl.a(fs.o)
+memCpy                                            ./efs/libefsl.a(plibc.o)
+                                                  ./efs/libefsl.a(ui.o)
+                                                  ./efs/libefsl.a(ioman.o)
+                                                  ./efs/libefsl.a(dir.o)
+                                                  ./efs/libefsl.a(file.o)
+memSet                                            ./efs/libefsl.a(plibc.o)
+memcpy                                            e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(memcpy.o)
+                                                  ./efs/libefsl.a(ui.o)
+                                                  ./efs/libefsl.a(dir.o)
+                                                  app.o
+                                                  gbuff.o
+                                                  main.o
+memset                                            e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(memset.o)
+                                                  app.o
+                                                  gbuff.o
+mess                                              appscreens.o
+minX                                              gbuff.o
+mkdir                                             ./efs/libefsl.a(ui.o)
+mktime                                            mktime.o
+                                                  app.o
+mod_x0                                            gbuff.o
+mod_x1                                            gbuff.o
+mod_y0                                            gbuff.o
+mod_y1                                            gbuff.o
+month_text                                        appscreens.o
+nBlocks                                           app.o
+nSamples                                          app.o
+na_str                                            appscreens.o
+                                                  app.o
+pCurrFont                                         gbuff.o
+pFlash_var                                        app.o
+p_id                                              app.o
+part_directSectorRead                             ./efs/libefsl.a(partition.o)
+                                                  ./efs/libefsl.a(file.o)
+part_directSectorWrite                            ./efs/libefsl.a(partition.o)
+                                                  ./efs/libefsl.a(file.o)
+part_flushPart                                    ./efs/libefsl.a(partition.o)
+                                                  ./efs/libefsl.a(fs.o)
+part_getRealLBA                                   ./efs/libefsl.a(partition.o)
+part_getSect                                      ./efs/libefsl.a(partition.o)
+                                                  ./efs/libefsl.a(ui.o)
+                                                  ./efs/libefsl.a(dir.o)
+                                                  ./efs/libefsl.a(file.o)
+                                                  ./efs/libefsl.a(fat.o)
+                                                  ./efs/libefsl.a(fs.o)
+part_initPartition                                ./efs/libefsl.a(partition.o)
+                                                  ./efs/libefsl.a(efs.o)
+part_isFatPart                                    ./efs/libefsl.a(partition.o)
+part_readBuf                                      ./efs/libefsl.a(partition.o)
+                                                  ./efs/libefsl.a(ui.o)
+part_relSect                                      ./efs/libefsl.a(partition.o)
+                                                  ./efs/libefsl.a(ui.o)
+                                                  ./efs/libefsl.a(dir.o)
+                                                  ./efs/libefsl.a(file.o)
+                                                  ./efs/libefsl.a(fat.o)
+                                                  ./efs/libefsl.a(fs.o)
+part_writeBuf                                     ./efs/libefsl.a(partition.o)
+phTemp                                            app.o
+pheader                                           app.o
+pressedButtons                                    main.o
+recBuffId                                         main.o
+recBuffers                                        main.o
+recDataSize                                       main.o
+recFillLeft                                       main.o
+recFillPtr16                                      main.o
+recFillPtr8                                       main.o
+recReadyBuff                                      main.o
+rem                                               gbuff.o
+rep                                               gbuff.o
+rmfile                                            ./efs/libefsl.a(ui.o)
+                                                  app.o
+rshift                                            gbuff.o
+rxBuff                                            main.o
+rxing                                             main.o
+scnds                                             app.o
+                                                  main.o
+sd_Command                                        ./efs/libefsl.a(sd.o)
+sd_Init                                           ./efs/libefsl.a(sd.o)
+                                                  ./efs/libefsl.a(at91_spi.o)
+sd_Resp16b                                        ./efs/libefsl.a(sd.o)
+sd_Resp8b                                         ./efs/libefsl.a(sd.o)
+sd_Resp8bError                                    ./efs/libefsl.a(sd.o)
+sd_State                                          ./efs/libefsl.a(sd.o)
+                                                  ./efs/libefsl.a(at91_spi.o)
+sd_getDriveSize                                   ./efs/libefsl.a(sd.o)
+                                                  ./efs/libefsl.a(at91_spi.o)
+sd_readSector                                     ./efs/libefsl.a(sd.o)
+                                                  ./efs/libefsl.a(at91_spi.o)
+sd_writeSector                                    ./efs/libefsl.a(sd.o)
+                                                  ./efs/libefsl.a(at91_spi.o)
+shift                                             gbuff.o
+shortm                                            appscreens.o
+signalBuff                                        app.o
+strMatch                                          ./efs/libefsl.a(plibc.o)
+                                                  ./efs/libefsl.a(dir.o)
+                                                  app.o
+strtol                                            e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+                                                  e:/winarm/bin/../lib/gcc/arm-elf/4.1.1/../../../../arm-elf/lib/thumb/interwork\libc.a(atoi.o)
+su_str                                            appscreens.o
+                                                  app.o
+temp_id_str                                       app.o
+                                                  appscreens.o
+text                                              appscreens.o
+textAlign                                         gbuff.o
+th                                                gbuff.o
+tick                                              app.o
+                                                  main.o
+tw                                                gbuff.o
+txBuff                                            main.o
+txing                                             main.o
+wait                                              main.o
+                                                  appscreens.o
+wday_text                                         appscreens.o
+writeMode                                         gbuff.o
+x                                                 gbuff.o
+y                                                 gbuff.o

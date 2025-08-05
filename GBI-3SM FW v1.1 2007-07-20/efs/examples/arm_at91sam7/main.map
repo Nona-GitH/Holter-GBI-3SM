@@ -1,0 +1,1626 @@
+Archive member included because of file (symbol)
+
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fflush.o)
+                              main.o (fflush)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fflush.o) (__sinit)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fwalk.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fflush.o) (_fwalk)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(impure.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fflush.o) (_global_impure_ptr)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(iprintf.o)
+                              main.o (iprintf)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mallocr.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o) (_malloc_r)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(memset.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o) (memset)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mlock.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mallocr.o) (__malloc_lock)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(siscanf.o)
+                              dbgu.o (siscanf)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(stdio.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o) (__sread)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strcpy.o)
+                              main.o (strcpy)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strlen.o)
+                              main.o (strlen)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(iprintf.o) (_vfiprintf_r)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(siscanf.o) (__svfiscanf_r)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wcrtomb.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o) (_wcrtomb_r)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wcsrtombs.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o) (_wcsrtombs_r)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wctomb_r.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wcrtomb.o) (_wctomb_r)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wsetup.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o) (__swsetup)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(ctype_.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o) (__ctype_ptr)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fclose.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o) (fclose)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fread.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o) (fread)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(freer.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mallocr.o) (_free_r)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fvwrite.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o) (__sfvwrite)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(iswspace.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o) (iswspace)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(locale.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wctomb_r.o) (__lc_ctype)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(makebuf.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wsetup.o) (__smakebuf)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mbrtowc.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o) (_mbrtowc_r)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mbtowc_r.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mbrtowc.o) (_mbtowc_r)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(memchr.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o) (memchr)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(memcpy.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fread.o) (memcpy)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(memmove.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fvwrite.o) (memmove)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(reallocr.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fvwrite.o) (_realloc_r)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(refill.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o) (__srefill)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(sccl.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o) (__sccl)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strcmp.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wctomb_r.o) (strcmp)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o) (_strtol_r)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strtoul.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o) (_strtoul_r)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(ungetc.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o) (ungetc)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_udivsi3.o)
+                              main.o (__udivsi3)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_umodsi3.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o) (__umodsi3)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_dvmd_tls.o)
+                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_udivsi3.o) (__div0)
+../../\libefsl.a(efs.o)       main.o (efs_init)
+../../\libefsl.a(disc.o)      ../../\libefsl.a(efs.o) (disc_initDisc)
+../../\libefsl.a(partition.o)
+                              ../../\libefsl.a(efs.o) (part_initPartition)
+../../\libefsl.a(fs.o)        main.o (fs_flushFs)
+../../\libefsl.a(fat.o)       ../../\libefsl.a(fs.o) (fat_getNextClusterAddress)
+../../\libefsl.a(file.o)      ../../\libefsl.a(fs.o) (file_normalToFatName)
+../../\libefsl.a(dir.o)       ../../\libefsl.a(file.o) (dir_getFileStructure)
+../../\libefsl.a(ioman.o)     ../../\libefsl.a(partition.o) (ioman_flushRange)
+../../\libefsl.a(ui.o)        main.o (rmfile)
+../../\libefsl.a(extract.o)   ../../\libefsl.a(fs.o) (ex_getb32)
+../../\libefsl.a(ls.o)        main.o (ls_openDir)
+../../\libefsl.a(efsl_dbg_printf_arm.o)
+                              main.o (efsl_debug_devopen_arm)
+../../\libefsl.a(at91_spi.o)  ../../\libefsl.a(efs.o) (if_initInterface)
+../../\libefsl.a(plibc.o)     ../../\libefsl.a(dir.o) (strMatch)
+../../\libefsl.a(time.o)      ../../\libefsl.a(file.o) (fs_hasTimeSupport)
+../../\libefsl.a(sd.o)        ../../\libefsl.a(at91_spi.o) (sd_Init)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_divsi3.o)
+                              ../../\libefsl.a(fs.o) (__divsi3)
+c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_modsi3.o)
+                              ../../\libefsl.a(ls.o) (__modsi3)
+
+Allocating common symbols
+Common symbol       size              file
+
+list                0x34              main.o
+efs                 0xd64             main.o
+filer               0x50              main.o
+buf                 0x201             main.o
+filew               0x50              main.o
+systime_value       0x4               systime.o
+e                   0x2               main.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+CODE             0x00100000         0x00040000         xr
+DATA             0x00200000         0x00010000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD common/Cstartup.o
+LOAD common/swi_handler.o
+LOAD common/Cstartup_SAM7.o
+LOAD main.o
+LOAD dbgu.o
+LOAD syscalls.o
+LOAD swi_handler_user.o
+LOAD systime.o
+LOAD c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a
+LOAD c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libm.a
+LOAD c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a
+LOAD c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a
+LOAD ../../\libefsl.a
+LOAD c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a
+LOAD c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libg.a
+LOAD c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a
+LOAD c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a
+                0x00200000                __FIRST_IN_RAM = 0x200000
+                0x00210000                __TOP_STACK = 0x210000
+                0x00100000                . = 0x100000
+
+.text           0x00100000     0x88b8
+ *(.vectorg)
+                0x00100000                . = ALIGN (0x4)
+ *(.init)
+ .init          0x00100000      0x130 common/Cstartup.o
+                0x00100000                _startup
+                0x001000f8                exit
+ *(.text .text.*)
+ .text.AT91F_LowLevelInit
+                0x00100130       0xe4 common/Cstartup_SAM7.o
+                0x00100130                AT91F_LowLevelInit
+ .text.initcard
+                0x00100214       0x64 main.o
+                0x00100214                initcard
+ .text.main     0x00100278      0x490 main.o
+                0x00100278                main
+ .text.AT91F_DBGU_Init
+                0x00100708       0x60 dbgu.o
+                0x00100708                AT91F_DBGU_Init
+ .text.AT91F_DBGU_Printk
+                0x00100768       0x20 dbgu.o
+                0x00100768                AT91F_DBGU_Printk
+ .text.AT91F_DBGU_scanf
+                0x00100788       0x6c dbgu.o
+                0x00100788                AT91F_DBGU_scanf
+ .text.AT91F_DBGU_putc
+                0x001007f4       0x18 dbgu.o
+                0x001007f4                AT91F_DBGU_putc
+ .text._read_r  0x0010080c       0x14 syscalls.o
+                0x0010080c                _read_r
+ .text._close_r
+                0x00100820        0x4 syscalls.o
+                0x00100820                _close_r
+ .text._lseek_r
+                0x00100824        0x4 syscalls.o
+                0x00100824                _lseek_r
+ .text._fstat_r
+                0x00100828        0xc syscalls.o
+                0x00100828                _fstat_r
+ .text.isatty   0x00100834        0x4 syscalls.o
+                0x00100834                isatty
+ .text._sbrk_r  0x00100838       0x1c syscalls.o
+                0x00100838                _sbrk_r
+ .text._write_r
+                0x00100854       0x38 syscalls.o
+                0x00100854                _write_r
+ .text.SWI_Handler_User
+                0x0010088c        0x4 swi_handler_user.o
+                0x0010088c                SWI_Handler_User
+ .text.systime_isr
+                0x00100890       0x48 systime.o
+                0x00100890                systime_isr
+ .text.systime_init
+                0x001008d8       0x38 systime.o
+                0x001008d8                systime_init
+ .text.systime_get
+                0x00100910       0x1c systime.o
+                0x00100910                systime_get
+ .text          0x0010092c       0x90 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fflush.o)
+                0x0010092c                fflush
+ .text          0x001009bc      0x1c0 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+                0x00100a5c                __sinit
+                0x001009f4                __sfmoreglue
+                0x00100a40                _cleanup
+                0x00100a30                _cleanup_r
+                0x00100b4c                __fp_lock_all
+                0x00100a28                __sfp_lock_acquire
+                0x00100ab8                __sfp
+                0x00100a58                __sinit_lock_release
+                0x00100b64                __fp_unlock_all
+                0x00100a2c                __sfp_lock_release
+                0x00100a54                __sinit_lock_acquire
+ .text          0x00100b7c       0xe0 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fwalk.o)
+                0x00100b7c                _fwalk
+                0x00100be8                _fwalk_reent
+ .text          0x00100c5c       0x40 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(iprintf.o)
+                0x00100c80                _iprintf_r
+                0x00100c5c                iprintf
+ .text          0x00100c9c      0x548 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mallocr.o)
+                0x00100c9c                _malloc_r
+ .text          0x001011e4       0x68 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(memset.o)
+                0x001011e4                memset
+ .text          0x0010124c        0x8 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mlock.o)
+                0x00101250                __malloc_unlock
+                0x0010124c                __malloc_lock
+ .text          0x00101254       0xa8 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(siscanf.o)
+                0x001012a8                _siscanf_r
+                0x00101258                siscanf
+ .text          0x001012fc       0xe4 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(stdio.o)
+                0x00101384                __sseek
+                0x001012fc                __sread
+                0x001013c4                __sclose
+                0x00101338                __swrite
+ .text          0x001013e0       0x60 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strcpy.o)
+                0x001013e0                strcpy
+ .text          0x00101440       0x48 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strlen.o)
+                0x00101440                strlen
+ .text          0x00101488      0xd24 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o)
+                0x0010218c                vfiprintf
+                0x001014a8                _vfiprintf_r
+ .text          0x001021ac      0x970 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o)
+                0x00102a98                _vfiscanf_r
+                0x00102ae4                vfiscanf
+                0x001021ac                __svfiscanf_r
+                0x00102ac4                __svfiscanf
+ .text          0x00102b1c       0x54 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wcrtomb.o)
+                0x00102b1c                _wcrtomb_r
+                0x00102b50                wcrtomb
+ .text          0x00102b70       0xf8 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wcsrtombs.o)
+                0x00102b70                _wcsrtombs_r
+                0x00102c40                wcsrtombs
+ .text          0x00102c68      0x2a8 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wctomb_r.o)
+                0x00102c68                _wctomb_r
+ .text          0x00102f10       0xa8 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wsetup.o)
+                0x00102f10                __swsetup
+ .text          0x00102fb8       0xbc c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fclose.o)
+                0x00102fb8                _fclose_r
+                0x0010305c                fclose
+ .text          0x00103074      0x158 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fread.o)
+                0x00103074                fread
+ .text          0x001031cc      0x260 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(freer.o)
+                0x0010326c                _free_r
+                0x001031cc                _malloc_trim_r
+ .text          0x0010342c      0x2a8 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fvwrite.o)
+                0x0010342c                __sfvwrite
+ .text          0x001036d4       0x1c c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(iswspace.o)
+                0x001036d4                iswspace
+ .text          0x001036f0       0xe0 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(makebuf.o)
+                0x001036f0                __smakebuf
+ .text          0x001037d0       0x64 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mbrtowc.o)
+                0x0010380c                mbrtowc
+                0x001037d0                _mbrtowc_r
+ .text          0x00103834       0x2c c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mbtowc_r.o)
+                0x00103834                _mbtowc_r
+ .text          0x00103860       0x90 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(memchr.o)
+                0x00103860                memchr
+ .text          0x001038f0       0x68 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(memcpy.o)
+                0x001038f0                memcpy
+ .text          0x00103958       0x90 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(memmove.o)
+                0x00103958                memmove
+ .text          0x001039e8      0x3ac c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(reallocr.o)
+                0x001039e8                _realloc_r
+ .text          0x00103d94      0x118 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(refill.o)
+                0x00103dac                __srefill
+ .text          0x00103eac       0x80 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(sccl.o)
+                0x00103eac                __sccl
+ .text          0x00103f2c       0x88 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strcmp.o)
+                0x00103f2c                strcmp
+ .text          0x00103fb4      0x178 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+                0x0010410c                strtol
+                0x00103fb4                _strtol_r
+ .text          0x0010412c      0x15c c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strtoul.o)
+                0x00104268                strtoul
+                0x0010412c                _strtoul_r
+ .text          0x00104288      0x16c c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(ungetc.o)
+                0x001043d8                ungetc
+                0x00104288                __submore
+                0x00104304                _ungetc_r
+ .text          0x001043f4       0x8c c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_udivsi3.o)
+                0x001043f4                __udivsi3
+                0x00104470                __aeabi_uidivmod
+ .text          0x00104480       0xc8 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_umodsi3.o)
+                0x00104480                __umodsi3
+ .text          0x00104548        0x4 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_dvmd_tls.o)
+                0x00104548                __aeabi_ldiv0
+                0x00104548                __div0
+                0x00104548                __aeabi_idiv0
+ .text          0x0010454c       0x90 ../../\libefsl.a(efs.o)
+                0x0010454c                efs_init
+ .text          0x001045dc       0x48 ../../\libefsl.a(disc.o)
+                0x00104614                disc_initDisc
+                0x001045dc                disc_loadMBR
+ .text          0x00104624      0x154 ../../\libefsl.a(partition.o)
+                0x001046e8                part_getSect
+                0x00104698                part_readBuf
+                0x00104674                part_getRealLBA
+                0x00104648                part_initPartition
+                0x00104730                part_directSectorRead
+                0x00104624                part_isFatPart
+                0x001046c0                part_writeBuf
+                0x00104684                part_relSect
+                0x0010470c                part_flushPart
+                0x00104754                part_directSectorWrite
+ .text          0x00104778      0x67c ../../\libefsl.a(fs.o)
+                0x00104818                fs_countDataSectors
+                0x00104920                fs_loadVolumeId
+                0x001049f0                fs_sectorToCluster
+                0x00104870                fs_determineFatType
+                0x00104c40                fs_initFs
+                0x001049ac                fs_clusterToSector
+                0x00104c90                fs_findFile
+                0x00104d84                fs_findFreeFile
+                0x00104ac4                fs_setFirstClusterInDirEntry
+                0x00104998                fs_getFirstClusterRootDir
+                0x00104ad4                fs_flushFs
+                0x00104aec                fs_umount
+                0x00104a6c                fs_giveFreeClusterHint
+                0x00104a70                fs_getLastCluster
+                0x001048a4                fs_findFirstSectorRootDir
+                0x00104bc0                fs_setFsInfo
+                0x00104a44                fs_getNextFreeCluster
+                0x00104778                fs_verifySanity
+                0x00104b44                fs_getFsInfo
+                0x00104ab4                fs_initClusterChain
+                0x00104c2c                fs_initCurrentDir
+                0x00104afc                fs_clearCluster
+                0x001048ec                fs_isValidFat
+ .text          0x00104df4      0x788 ../../\libefsl.a(fat.o)
+                0x00105200                fat_getNextClusterChain
+                0x00105114                fat_setNextClusterAddressWBuf
+                0x00104df4                fat_getSectorAddressFatEntry
+                0x0010507c                fat_getNextClusterAddressWBuf
+                0x001052a4                fat_LogicToDiscCluster
+                0x00104ef4                fat_setNextClusterAddress
+                0x001053d4                fat_countFreeClusters
+                0x00104e2c                fat_getNextClusterAddress
+                0x0010538c                fat_DiscToLogicCluster
+                0x00105010                fat_isEocMarker
+                0x00105400                fat_allocClusterChain
+                0x0010504c                fat_giveEocMarker
+                0x0010534c                fat_countClustersInChain
+                0x001052fc                fat_unlinkClusterChain
+ .text          0x0010557c      0x680 ../../\libefsl.a(file.o)
+                0x001059c8                file_write
+                0x00105650                file_normalToFatName
+                0x001056f4                file_requiredCluster
+                0x0010557c                file_getAttr
+                0x001055f8                file_validateChar
+                0x00105a50                file_fopen
+                0x00105864                file_read
+                0x00105760                file_fread
+                0x001055d4                file_setAttr
+                0x001059e4                file_fclose
+                0x00105594                file_setpos
+                0x001055a8                file_initFile
+                0x00105880                file_fwrite
+ .text          0x00105bfc      0x41c ../../\libefsl.a(dir.o)
+                0x00105d0c                dir_updateDirectoryEntry
+                0x00105e1c                dir_findinCluster
+                0x00105f1c                dir_findinDir
+                0x00105c9c                dir_setFirstCluster
+                0x00105df8                dir_findinBuf
+                0x00105fd8                dir_addCluster
+                0x00105ea0                dir_findinRootArea
+                0x00105c2c                dir_createDirectoryEntry
+                0x00105c5c                dir_createDefaultEntry
+                0x00105d40                dir_findFileinBuf
+                0x00105cd8                dir_setFileSize
+                0x00105f80                dir_getFatFileName
+                0x00105bfc                dir_getFileStructure
+                0x00105da8                dir_findFreeEntryinBuf
+ .text          0x00106018      0xa74 ../../\libefsl.a(ioman.o)
+                0x00106404                ioman_putSectorInCache
+                0x001064b8                ioman_flushRange
+                0x001062d4                ioman_getPtr
+                0x00106268                ioman_push
+                0x001063d4                ioman_findFreeSpot
+                0x001060fc                ioman_getUseCnt
+                0x0010699c                ioman_printStatus
+                0x00106454                ioman_flushSector
+                0x0010631c                ioman_readSector
+                0x0010673c                ioman_findUnusedSpot
+                0x00106820                ioman_getSector
+                0x00106394                ioman_findSectorInCache
+                0x001066a0                ioman_findOverallocableSpot
+                0x0010601c                ioman_reset
+                0x001061bc                ioman_decRefCnt
+                0x001062f0                ioman_getBp
+                0x0010613c                ioman_decUseCnt
+                0x00106018                ioman_getBuffer
+                0x00106340                ioman_writeSector
+                0x0010692c                ioman_releaseSector
+                0x001065f8                ioman_directSectorWrite
+                0x00106a70                ioman_init
+                0x00106538                ioman_flushAll
+                0x00106198                ioman_incRefCnt
+                0x00106088                ioman_setAttr
+                0x0010658c                ioman_directSectorRead
+                0x001061fc                ioman_pop
+                0x001060cc                ioman_getAttr
+                0x00106160                ioman_resetUseCnt
+                0x0010617c                ioman_getRefCnt
+                0x001061e0                ioman_resetRefCnt
+                0x00106118                ioman_incUseCnt
+                0x00106364                ioman_resetCacheItem
+ .text          0x00106a8c      0x364 ../../\libefsl.a(ui.o)
+                0x00106bc0                rmfile
+                0x00106a8c                listFiles
+                0x00106c3c                mkdir
+ .text          0x00106df0       0x88 ../../\libefsl.a(extract.o)
+                0x00106e34                ex_getPartitionField
+                0x00106e08                ex_getb16
+                0x00106e20                ex_setb32
+                0x00106df0                ex_getb32
+                0x00106e74                ex_setPartitionField
+                0x00106e14                ex_setb16
+ .text          0x00106e78      0x1d8 ../../\libefsl.a(ls.o)
+                0x00106f20                ls_getRootAreaEntry
+                0x00106ee4                ls_fileEntryToDirListEntry
+                0x00106ff4                ls_getDirEntry
+                0x00106f7c                ls_getRealDirEntry
+                0x00107018                ls_getNext
+                0x00106ec4                ls_isValidFileEntry
+                0x00106e78                ls_openDir
+ .text          0x00107050      0x198 ../../\libefsl.a(efsl_dbg_printf_arm.o)
+                0x00107050                efsl_debug_devopen_arm
+                0x00107084                efsl_debug_printf_arm
+ .text          0x001071e8      0x160 ../../\libefsl.a(at91_spi.o)
+                0x00107234                if_spiInit
+                0x00107344                if_setPos
+                0x00107210                if_spiSend
+                0x00107334                if_writeBuf
+                0x00107320                if_readBuf
+                0x001071e8                if_spiSetSpeed
+                0x001072a8                if_initInterface
+ .text          0x00107348       0x74 ../../\libefsl.a(plibc.o)
+                0x001073a4                memSet
+                0x00107390                memClr
+                0x00107370                memCpy
+                0x00107348                strMatch
+ .text          0x001073bc        0xc ../../\libefsl.a(time.o)
+                0x001073bc                fs_makeDate
+                0x001073c0                fs_makeTime
+                0x001073c4                fs_hasTimeSupport
+ .text          0x001073c8      0x424 ../../\libefsl.a(sd.o)
+                0x0010773c                sd_getDriveSize
+                0x001076b0                sd_readSector
+                0x001073c8                sd_Resp8bError
+                0x00107460                sd_Command
+                0x0010743c                sd_Resp8b
+                0x0010764c                sd_writeSector
+                0x00107568                sd_Resp16b
+                0x0010758c                sd_State
+                0x001074d0                sd_Init
+ .text          0x001077ec       0xa4 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_divsi3.o)
+                0x001077ec                __divsi3
+                0x00107880                __aeabi_idivmod
+ .text          0x00107890       0xd8 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_modsi3.o)
+                0x00107890                __modsi3
+ *(.gnu.linkonce.t.*)
+ *(.glue_7)
+ *(.glue_7t)
+ *(.gcc_except_table)
+ *(.rodata)
+ .rodata        0x00107968        0x4 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(impure.o)
+                0x00107968                _global_impure_ptr
+ .rodata        0x0010796c      0x184 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o)
+ .rodata        0x00107af0      0x340 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o)
+ .rodata        0x00107e30      0x101 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(ctype_.o)
+                0x00107e30                _ctype_
+ *(.rodata.*)
+ *fill*         0x00107f31        0x3 00
+ .rodata.str1.4
+                0x00107f34      0x4b8 main.o
+                                0x4d4 (size before relaxing)
+ .rodata.main   0x001083ec       0x24 main.o
+ .rodata.str1.4
+                0x00108410        0x2 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(impure.o)
+                                  0x4 (size before relaxing)
+ *fill*         0x00108412        0x2 00
+ .rodata.str1.4
+                0x00108414       0x4a c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o)
+                                 0x4c (size before relaxing)
+ *fill*         0x0010845e        0x2 00
+ .rodata.str1.4
+                0x00108460       0x1e c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wctomb_r.o)
+                                 0x20 (size before relaxing)
+ *fill*         0x0010847e        0x2 00
+ .rodata.str1.4
+                0x00108480        0xf c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(locale.o)
+                                 0x18 (size before relaxing)
+ .rodata.str1.4
+                0x0010848f        0x0 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mbrtowc.o)
+                                  0x4 (size before relaxing)
+ *fill*         0x0010848f        0x1 00
+ .rodata.str1.4
+                0x00108490       0x3e ../../\libefsl.a(fat.o)
+                                 0x40 (size before relaxing)
+ *fill*         0x001084ce        0x2 00
+ .rodata.str1.4
+                0x001084d0       0xa3 ../../\libefsl.a(ioman.o)
+                                 0xa4 (size before relaxing)
+ *fill*         0x00108573        0x1 00
+ .rodata.str1.4
+                0x00108574       0x54 ../../\libefsl.a(ui.o)
+ .rodata.str1.4
+                0x001085c8       0x86 ../../\libefsl.a(at91_spi.o)
+                                 0x88 (size before relaxing)
+ *fill*         0x0010864e        0x2 00
+ .rodata.str1.4
+                0x00108650      0x268 ../../\libefsl.a(sd.o)
+                                0x26c (size before relaxing)
+ *(.gnu.linkonce.r.*)
+                0x001088b8                . = ALIGN (0x4)
+                0x001088b8                . = ALIGN (0x4)
+
+.ctors          0x001088b8        0x0
+                0x001088b8                PROVIDE (__ctors_start__, .)
+ *(SORT(.ctors.*))
+ *(.ctors)
+                0x001088b8                PROVIDE (__ctors_end__, .)
+
+.dtors          0x001088b8        0x0
+                0x001088b8                PROVIDE (__dtors_start__, .)
+ *(SORT(.dtors.*))
+ *(.dtors)
+                0x001088b8                PROVIDE (__dtors_end__, .)
+                0x001088b8                . = ALIGN (0x4)
+                0x001088b8                _etext = .
+                0x001088b8                PROVIDE (etext, .)
+
+.data           0x00200000      0xa04 load address 0x001088b8
+                0x00200000                _data = .
+ *(.vectmapped)
+ .vectmapped    0x00200000       0x68 common/Cstartup.o
+                0x00200068                . = ALIGN (0x4)
+ *(.fastrun .fastrun.*)
+ .fastrun       0x00200068       0x60 common/Cstartup.o
+                0x00200068                IRQ_Handler_Entry
+                0x002000b8                AT91F_Default_FIQ_handler
+                0x002000bc                AT91F_Default_IRQ_handler
+                0x002000c0                AT91F_Spurious_handler
+ .fastrun       0x002000c8      0x100 common/swi_handler.o
+                0x002000c8                SoftwareInterruptASM
+                0x002001c8                . = ALIGN (0x4)
+                0x002001c8                . = ALIGN (0x4)
+ *(.data)
+ .data          0x002001c8      0x404 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(impure.o)
+                0x002005c8                _impure_ptr
+ .data          0x002005cc      0x410 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mallocr.o)
+                0x002005cc                __malloc_sbrk_base
+                0x002005d4                __malloc_av_
+                0x002005d0                __malloc_trim_threshold
+ .data          0x002009dc        0x4 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(ctype_.o)
+                0x002009dc                __ctype_ptr
+ .data          0x002009e0       0x14 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(locale.o)
+                0x002009ec                __mb_cur_max
+                0x002009e0                __lc_ctype
+ *(.data.*)
+ .data.LogFileName
+                0x002009f4       0x10 main.o
+ *(.gnu.linkonce.d.*)
+                0x00200a04                . = ALIGN (0x4)
+                0x00200a04                . = ALIGN (0x4)
+                0x00200a04                _edata = .
+                0x00200a04                PROVIDE (edata, .)
+
+.bss            0x00200a04     0x1084
+                0x00200a04                __bss_start = .
+                0x00200a04                __bss_start__ = .
+ *(.bss)
+ .bss           0x00200a04       0x34 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mallocr.o)
+                0x00200a34                __malloc_top_pad
+                0x00200a30                __malloc_max_sbrked_mem
+                0x00200a04                __malloc_current_mallinfo
+                0x00200a2c                __malloc_max_total_mem
+ .bss           0x00200a38        0x4 ../../\libefsl.a(efsl_dbg_printf_arm.o)
+ *(.bss.*)
+ .bss.heap_ptr  0x00200a3c        0x4 syscalls.o
+ .bss.cnt.3144  0x00200a40        0x4 systime.o
+ *(.gnu.linkonce.b.*)
+ *(COMMON)
+ COMMON         0x00200a44     0x103e main.o
+                0x00200a44                list
+                0x00200a78                efs
+                0x002017dc                filer
+                0x0020182c                buf
+                0x00201a30                filew
+                0x00201a80                e
+ *fill*         0x00201a82        0x2 00
+ COMMON         0x00201a84        0x4 systime.o
+                0x00201a84                systime_value
+                0x00201a88                . = ALIGN (0x4)
+                0x00201a88                . = ALIGN (0x4)
+                0x00201a88                __bss_end__ = .
+                0x00201a88                _end = .
+                0x00201a88                PROVIDE (end, .)
+
+.stab
+ *(.stab)
+
+.stabstr
+ *(.stabstr)
+
+.stab.excl
+ *(.stab.excl)
+
+.stab.exclstr
+ *(.stab.exclstr)
+
+.stab.index
+ *(.stab.index)
+
+.stab.indexstr
+ *(.stab.indexstr)
+
+.comment        0x00000000      0x654
+ *(.comment)
+ .comment       0x00000000       0x1b common/Cstartup_SAM7.o
+ .comment       0x0000001b       0x1b main.o
+ .comment       0x00000036       0x1b dbgu.o
+ .comment       0x00000051       0x1b syscalls.o
+ .comment       0x0000006c       0x1b swi_handler_user.o
+ .comment       0x00000087       0x1b systime.o
+ .comment       0x000000a2       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fflush.o)
+ .comment       0x000000bd       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+ .comment       0x000000d8       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fwalk.o)
+ .comment       0x000000f3       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(impure.o)
+ .comment       0x0000010e       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(iprintf.o)
+ .comment       0x00000129       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mallocr.o)
+ .comment       0x00000144       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(memset.o)
+ .comment       0x0000015f       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mlock.o)
+ .comment       0x0000017a       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(siscanf.o)
+ .comment       0x00000195       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(stdio.o)
+ .comment       0x000001b0       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strcpy.o)
+ .comment       0x000001cb       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strlen.o)
+ .comment       0x000001e6       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o)
+ .comment       0x00000201       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o)
+ .comment       0x0000021c       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wcrtomb.o)
+ .comment       0x00000237       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wcsrtombs.o)
+ .comment       0x00000252       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wctomb_r.o)
+ .comment       0x0000026d       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wsetup.o)
+ .comment       0x00000288       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(ctype_.o)
+ .comment       0x000002a3       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fclose.o)
+ .comment       0x000002be       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fread.o)
+ .comment       0x000002d9       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(freer.o)
+ .comment       0x000002f4       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fvwrite.o)
+ .comment       0x0000030f       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(iswspace.o)
+ .comment       0x0000032a       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(locale.o)
+ .comment       0x00000345       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(makebuf.o)
+ .comment       0x00000360       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mbrtowc.o)
+ .comment       0x0000037b       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mbtowc_r.o)
+ .comment       0x00000396       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(memchr.o)
+ .comment       0x000003b1       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(memcpy.o)
+ .comment       0x000003cc       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(memmove.o)
+ .comment       0x000003e7       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(reallocr.o)
+ .comment       0x00000402       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(refill.o)
+ .comment       0x0000041d       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(sccl.o)
+ .comment       0x00000438       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strcmp.o)
+ .comment       0x00000453       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+ .comment       0x0000046e       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strtoul.o)
+ .comment       0x00000489       0x1b c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(ungetc.o)
+ .comment       0x000004a4       0x1b ../../\libefsl.a(efs.o)
+ .comment       0x000004bf       0x1b ../../\libefsl.a(disc.o)
+ .comment       0x000004da       0x1b ../../\libefsl.a(partition.o)
+ .comment       0x000004f5       0x1b ../../\libefsl.a(fs.o)
+ .comment       0x00000510       0x1b ../../\libefsl.a(fat.o)
+ .comment       0x0000052b       0x1b ../../\libefsl.a(file.o)
+ .comment       0x00000546       0x1b ../../\libefsl.a(dir.o)
+ .comment       0x00000561       0x1b ../../\libefsl.a(ioman.o)
+ .comment       0x0000057c       0x1b ../../\libefsl.a(ui.o)
+ .comment       0x00000597       0x1b ../../\libefsl.a(extract.o)
+ .comment       0x000005b2       0x1b ../../\libefsl.a(ls.o)
+ .comment       0x000005cd       0x1b ../../\libefsl.a(efsl_dbg_printf_arm.o)
+ .comment       0x000005e8       0x1b ../../\libefsl.a(at91_spi.o)
+ .comment       0x00000603       0x1b ../../\libefsl.a(plibc.o)
+ .comment       0x0000061e       0x1b ../../\libefsl.a(time.o)
+ .comment       0x00000639       0x1b ../../\libefsl.a(sd.o)
+
+.debug
+ *(.debug)
+
+.line
+ *(.line)
+
+.debug_srcinfo
+ *(.debug_srcinfo)
+
+.debug_sfnames
+ *(.debug_sfnames)
+
+.debug_aranges  0x00000000      0x448
+ *(.debug_aranges)
+ .debug_aranges
+                0x00000000       0x30 common/Cstartup.o
+ .debug_aranges
+                0x00000030       0x20 common/swi_handler.o
+ .debug_aranges
+                0x00000050       0x28 common/Cstartup_SAM7.o
+ .debug_aranges
+                0x00000078       0x30 main.o
+ .debug_aranges
+                0x000000a8       0x48 dbgu.o
+ .debug_aranges
+                0x000000f0       0x58 syscalls.o
+ .debug_aranges
+                0x00000148       0x28 swi_handler_user.o
+ .debug_aranges
+                0x00000170       0x38 systime.o
+ .debug_aranges
+                0x000001a8       0x20 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_udivsi3.o)
+ .debug_aranges
+                0x000001c8       0x20 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_umodsi3.o)
+ .debug_aranges
+                0x000001e8       0x20 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_dvmd_tls.o)
+ .debug_aranges
+                0x00000208       0x20 ../../\libefsl.a(efs.o)
+ .debug_aranges
+                0x00000228       0x20 ../../\libefsl.a(disc.o)
+ .debug_aranges
+                0x00000248       0x20 ../../\libefsl.a(partition.o)
+ .debug_aranges
+                0x00000268       0x20 ../../\libefsl.a(fs.o)
+ .debug_aranges
+                0x00000288       0x20 ../../\libefsl.a(fat.o)
+ .debug_aranges
+                0x000002a8       0x20 ../../\libefsl.a(file.o)
+ .debug_aranges
+                0x000002c8       0x20 ../../\libefsl.a(dir.o)
+ .debug_aranges
+                0x000002e8       0x20 ../../\libefsl.a(ioman.o)
+ .debug_aranges
+                0x00000308       0x20 ../../\libefsl.a(ui.o)
+ .debug_aranges
+                0x00000328       0x20 ../../\libefsl.a(extract.o)
+ .debug_aranges
+                0x00000348       0x20 ../../\libefsl.a(ls.o)
+ .debug_aranges
+                0x00000368       0x20 ../../\libefsl.a(efsl_dbg_printf_arm.o)
+ .debug_aranges
+                0x00000388       0x20 ../../\libefsl.a(at91_spi.o)
+ .debug_aranges
+                0x000003a8       0x20 ../../\libefsl.a(plibc.o)
+ .debug_aranges
+                0x000003c8       0x20 ../../\libefsl.a(time.o)
+ .debug_aranges
+                0x000003e8       0x20 ../../\libefsl.a(sd.o)
+ .debug_aranges
+                0x00000408       0x20 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_divsi3.o)
+ .debug_aranges
+                0x00000428       0x20 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_modsi3.o)
+
+.debug_pubnames
+                0x00000000      0xf1f
+ *(.debug_pubnames)
+ .debug_pubnames
+                0x00000000       0x29 common/Cstartup_SAM7.o
+ .debug_pubnames
+                0x00000029       0x5b main.o
+ .debug_pubnames
+                0x00000084       0x76 dbgu.o
+ .debug_pubnames
+                0x000000fa       0x69 syscalls.o
+ .debug_pubnames
+                0x00000163       0x27 swi_handler_user.o
+ .debug_pubnames
+                0x0000018a       0x55 systime.o
+ .debug_pubnames
+                0x000001df       0x1f ../../\libefsl.a(efs.o)
+ .debug_pubnames
+                0x000001fe       0x35 ../../\libefsl.a(disc.o)
+ .debug_pubnames
+                0x00000233       0xdd ../../\libefsl.a(partition.o)
+ .debug_pubnames
+                0x00000310      0x205 ../../\libefsl.a(fs.o)
+ .debug_pubnames
+                0x00000515      0x19b ../../\libefsl.a(fat.o)
+ .debug_pubnames
+                0x000006b0       0xf9 ../../\libefsl.a(file.o)
+ .debug_pubnames
+                0x000007a9      0x158 ../../\libefsl.a(dir.o)
+ .debug_pubnames
+                0x00000901      0x2cd ../../\libefsl.a(ioman.o)
+ .debug_pubnames
+                0x00000bce       0x35 ../../\libefsl.a(ui.o)
+ .debug_pubnames
+                0x00000c03       0x7c ../../\libefsl.a(extract.o)
+ .debug_pubnames
+                0x00000c7f       0xa9 ../../\libefsl.a(ls.o)
+ .debug_pubnames
+                0x00000d28       0x47 ../../\libefsl.a(efsl_dbg_printf_arm.o)
+ .debug_pubnames
+                0x00000d6f       0x85 ../../\libefsl.a(at91_spi.o)
+ .debug_pubnames
+                0x00000df4       0x40 ../../\libefsl.a(plibc.o)
+ .debug_pubnames
+                0x00000e34       0x48 ../../\libefsl.a(time.o)
+ .debug_pubnames
+                0x00000e7c       0xa3 ../../\libefsl.a(sd.o)
+
+.debug_info     0x00000000     0xab88
+ *(.debug_info .gnu.linkonce.wi.*)
+ .debug_info    0x00000000       0x82 common/Cstartup.o
+ .debug_info    0x00000082       0x8d common/swi_handler.o
+ .debug_info    0x0000010f      0x201 common/Cstartup_SAM7.o
+ .debug_info    0x00000310     0x18cf main.o
+ .debug_info    0x00001bdf      0xb83 dbgu.o
+ .debug_info    0x00002762      0xfd4 syscalls.o
+ .debug_info    0x00003736       0xcc swi_handler_user.o
+ .debug_info    0x00003802      0x305 systime.o
+ .debug_info    0x00003b07       0x73 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_udivsi3.o)
+ .debug_info    0x00003b7a       0x73 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_umodsi3.o)
+ .debug_info    0x00003bed       0x73 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_dvmd_tls.o)
+ .debug_info    0x00003c60      0x527 ../../\libefsl.a(efs.o)
+ .debug_info    0x00004187      0x359 ../../\libefsl.a(disc.o)
+ .debug_info    0x000044e0      0x5fb ../../\libefsl.a(partition.o)
+ .debug_info    0x00004adb      0xc94 ../../\libefsl.a(fs.o)
+ .debug_info    0x0000576f      0xb3c ../../\libefsl.a(fat.o)
+ .debug_info    0x000062ab      0xc76 ../../\libefsl.a(file.o)
+ .debug_info    0x00006f21      0xbbc ../../\libefsl.a(dir.o)
+ .debug_info    0x00007add      0xc85 ../../\libefsl.a(ioman.o)
+ .debug_info    0x00008762      0x87a ../../\libefsl.a(ui.o)
+ .debug_info    0x00008fdc      0x281 ../../\libefsl.a(extract.o)
+ .debug_info    0x0000925d      0x79f ../../\libefsl.a(ls.o)
+ .debug_info    0x000099fc      0x203 ../../\libefsl.a(efsl_dbg_printf_arm.o)
+ .debug_info    0x00009bff      0x80c ../../\libefsl.a(at91_spi.o)
+ .debug_info    0x0000a40b      0x1a4 ../../\libefsl.a(plibc.o)
+ .debug_info    0x0000a5af       0xbc ../../\libefsl.a(time.o)
+ .debug_info    0x0000a66b      0x437 ../../\libefsl.a(sd.o)
+ .debug_info    0x0000aaa2       0x73 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_divsi3.o)
+ .debug_info    0x0000ab15       0x73 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_modsi3.o)
+
+.debug_abbrev   0x00000000     0x1faa
+ *(.debug_abbrev)
+ .debug_abbrev  0x00000000       0x10 common/Cstartup.o
+ .debug_abbrev  0x00000010       0x14 common/swi_handler.o
+ .debug_abbrev  0x00000024       0xa6 common/Cstartup_SAM7.o
+ .debug_abbrev  0x000000ca      0x295 main.o
+ .debug_abbrev  0x0000035f      0x1fb dbgu.o
+ .debug_abbrev  0x0000055a      0x25b syscalls.o
+ .debug_abbrev  0x000007b5       0x68 swi_handler_user.o
+ .debug_abbrev  0x0000081d      0x17b systime.o
+ .debug_abbrev  0x00000998       0x14 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_udivsi3.o)
+ .debug_abbrev  0x000009ac       0x14 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_umodsi3.o)
+ .debug_abbrev  0x000009c0       0x14 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_dvmd_tls.o)
+ .debug_abbrev  0x000009d4       0xb4 ../../\libefsl.a(efs.o)
+ .debug_abbrev  0x00000a88       0xd4 ../../\libefsl.a(disc.o)
+ .debug_abbrev  0x00000b5c      0x144 ../../\libefsl.a(partition.o)
+ .debug_abbrev  0x00000ca0      0x21a ../../\libefsl.a(fs.o)
+ .debug_abbrev  0x00000eba      0x24d ../../\libefsl.a(fat.o)
+ .debug_abbrev  0x00001107      0x244 ../../\libefsl.a(file.o)
+ .debug_abbrev  0x0000134b      0x1a8 ../../\libefsl.a(dir.o)
+ .debug_abbrev  0x000014f3      0x238 ../../\libefsl.a(ioman.o)
+ .debug_abbrev  0x0000172b      0x12c ../../\libefsl.a(ui.o)
+ .debug_abbrev  0x00001857       0xe6 ../../\libefsl.a(extract.o)
+ .debug_abbrev  0x0000193d      0x128 ../../\libefsl.a(ls.o)
+ .debug_abbrev  0x00001a65      0x135 ../../\libefsl.a(efsl_dbg_printf_arm.o)
+ .debug_abbrev  0x00001b9a      0x168 ../../\libefsl.a(at91_spi.o)
+ .debug_abbrev  0x00001d02       0xbd ../../\libefsl.a(plibc.o)
+ .debug_abbrev  0x00001dbf       0x43 ../../\libefsl.a(time.o)
+ .debug_abbrev  0x00001e02      0x180 ../../\libefsl.a(sd.o)
+ .debug_abbrev  0x00001f82       0x14 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_divsi3.o)
+ .debug_abbrev  0x00001f96       0x14 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_modsi3.o)
+
+.debug_line     0x00000000     0x1bb2
+ *(.debug_line)
+ .debug_line    0x00000000       0xd5 common/Cstartup.o
+ .debug_line    0x000000d5       0x7e common/swi_handler.o
+ .debug_line    0x00000153       0x74 common/Cstartup_SAM7.o
+ .debug_line    0x000001c7      0x25c main.o
+ .debug_line    0x00000423      0x154 dbgu.o
+ .debug_line    0x00000577      0x22c syscalls.o
+ .debug_line    0x000007a3       0x43 swi_handler_user.o
+ .debug_line    0x000007e6       0xa1 systime.o
+ .debug_line    0x00000887       0x76 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_udivsi3.o)
+ .debug_line    0x000008fd       0x6e c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_umodsi3.o)
+ .debug_line    0x0000096b       0x60 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_dvmd_tls.o)
+ .debug_line    0x000009cb       0xa5 ../../\libefsl.a(efs.o)
+ .debug_line    0x00000a70       0x88 ../../\libefsl.a(disc.o)
+ .debug_line    0x00000af8       0xdf ../../\libefsl.a(partition.o)
+ .debug_line    0x00000bd7      0x1c0 ../../\libefsl.a(fs.o)
+ .debug_line    0x00000d97      0x1c2 ../../\libefsl.a(fat.o)
+ .debug_line    0x00000f59      0x1c7 ../../\libefsl.a(file.o)
+ .debug_line    0x00001120      0x14b ../../\libefsl.a(dir.o)
+ .debug_line    0x0000126b      0x247 ../../\libefsl.a(ioman.o)
+ .debug_line    0x000014b2      0x121 ../../\libefsl.a(ui.o)
+ .debug_line    0x000015d3       0x7f ../../\libefsl.a(extract.o)
+ .debug_line    0x00001652       0xe1 ../../\libefsl.a(ls.o)
+ .debug_line    0x00001733       0xc6 ../../\libefsl.a(efsl_dbg_printf_arm.o)
+ .debug_line    0x000017f9       0xea ../../\libefsl.a(at91_spi.o)
+ .debug_line    0x000018e3       0x5c ../../\libefsl.a(plibc.o)
+ .debug_line    0x0000193f       0x52 ../../\libefsl.a(time.o)
+ .debug_line    0x00001991      0x128 ../../\libefsl.a(sd.o)
+ .debug_line    0x00001ab9       0x82 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_divsi3.o)
+ .debug_line    0x00001b3b       0x77 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_modsi3.o)
+
+.debug_frame    0x00000000     0x11e0
+ *(.debug_frame)
+ .debug_frame   0x00000000       0x20 common/Cstartup_SAM7.o
+ .debug_frame   0x00000020       0x4c main.o
+ .debug_frame   0x0000006c       0x78 dbgu.o
+ .debug_frame   0x000000e4       0x8c syscalls.o
+ .debug_frame   0x00000170       0x20 swi_handler_user.o
+ .debug_frame   0x00000190       0x4c systime.o
+ .debug_frame   0x000001dc       0x30 ../../\libefsl.a(efs.o)
+ .debug_frame   0x0000020c       0x44 ../../\libefsl.a(disc.o)
+ .debug_frame   0x00000250      0x10c ../../\libefsl.a(partition.o)
+ .debug_frame   0x0000035c      0x24c ../../\libefsl.a(fs.o)
+ .debug_frame   0x000005a8      0x1a0 ../../\libefsl.a(fat.o)
+ .debug_frame   0x00000748      0x150 ../../\libefsl.a(file.o)
+ .debug_frame   0x00000898      0x1b4 ../../\libefsl.a(dir.o)
+ .debug_frame   0x00000a4c      0x32c ../../\libefsl.a(ioman.o)
+ .debug_frame   0x00000d78       0x74 ../../\libefsl.a(ui.o)
+ .debug_frame   0x00000dec       0x7c ../../\libefsl.a(extract.o)
+ .debug_frame   0x00000e68       0xc0 ../../\libefsl.a(ls.o)
+ .debug_frame   0x00000f28       0x5c ../../\libefsl.a(efsl_dbg_printf_arm.o)
+ .debug_frame   0x00000f84       0xa8 ../../\libefsl.a(at91_spi.o)
+ .debug_frame   0x0000102c       0x64 ../../\libefsl.a(plibc.o)
+ .debug_frame   0x00001090       0x40 ../../\libefsl.a(time.o)
+ .debug_frame   0x000010d0      0x110 ../../\libefsl.a(sd.o)
+
+.debug_str      0x00000000     0x1f30
+ *(.debug_str)
+ .debug_str     0x00000000      0x15d common/Cstartup_SAM7.o
+                                0x17c (size before relaxing)
+ .debug_str     0x0000015d      0x8cf main.o
+                                0xb74 (size before relaxing)
+ .debug_str     0x00000a2c      0x381 dbgu.o
+                                0x5d2 (size before relaxing)
+ .debug_str     0x00000dad      0x142 syscalls.o
+                                0x718 (size before relaxing)
+ .debug_str     0x00000eef       0x3b swi_handler_user.o
+                                0x129 (size before relaxing)
+ .debug_str     0x00000f2a      0x106 systime.o
+                                0x1b5 (size before relaxing)
+ .debug_str     0x00001030       0x58 ../../\libefsl.a(efs.o)
+                                0x34c (size before relaxing)
+ .debug_str     0x00001088       0x26 ../../\libefsl.a(disc.o)
+                                0x1ca (size before relaxing)
+ .debug_str     0x000010ae       0xd0 ../../\libefsl.a(partition.o)
+                                0x2a7 (size before relaxing)
+ .debug_str     0x0000117e      0x21f ../../\libefsl.a(fs.o)
+                                0x671 (size before relaxing)
+ .debug_str     0x0000139d      0x1da ../../\libefsl.a(fat.o)
+                                0x562 (size before relaxing)
+ .debug_str     0x00001577      0x14b ../../\libefsl.a(file.o)
+                                0x5bf (size before relaxing)
+ .debug_str     0x000016c2      0x165 ../../\libefsl.a(dir.o)
+                                0x5d0 (size before relaxing)
+ .debug_str     0x00001827      0x27c ../../\libefsl.a(ioman.o)
+                                0x3f5 (size before relaxing)
+ .debug_str     0x00001aa3       0x5f ../../\libefsl.a(ui.o)
+                                0x4e3 (size before relaxing)
+ .debug_str     0x00001b02       0x60 ../../\libefsl.a(extract.o)
+                                0x16d (size before relaxing)
+ .debug_str     0x00001b62       0x8a ../../\libefsl.a(ls.o)
+                                0x46d (size before relaxing)
+ .debug_str     0x00001bec       0xc9 ../../\libefsl.a(efsl_dbg_printf_arm.o)
+                                0x1a2 (size before relaxing)
+ .debug_str     0x00001cb5      0x139 ../../\libefsl.a(at91_spi.o)
+                                0x428 (size before relaxing)
+ .debug_str     0x00001dee       0x35 ../../\libefsl.a(plibc.o)
+                                0x10c (size before relaxing)
+ .debug_str     0x00001e23       0x35 ../../\libefsl.a(time.o)
+                                 0xea (size before relaxing)
+ .debug_str     0x00001e58       0xd8 ../../\libefsl.a(sd.o)
+                                0x1e9 (size before relaxing)
+
+.debug_loc      0x00000000     0x44d0
+ *(.debug_loc)
+ .debug_loc     0x00000000      0x2a6 main.o
+ .debug_loc     0x000002a6       0xbf dbgu.o
+ .debug_loc     0x00000365      0x144 syscalls.o
+ .debug_loc     0x000004a9       0x13 swi_handler_user.o
+ .debug_loc     0x000004bc       0x3f systime.o
+ .debug_loc     0x000004fb       0x31 ../../\libefsl.a(efs.o)
+ .debug_loc     0x0000052c       0x57 ../../\libefsl.a(disc.o)
+ .debug_loc     0x00000583      0x236 ../../\libefsl.a(partition.o)
+ .debug_loc     0x000007b9      0x6a7 ../../\libefsl.a(fs.o)
+ .debug_loc     0x00000e60      0xa70 ../../\libefsl.a(fat.o)
+ .debug_loc     0x000018d0      0x8d3 ../../\libefsl.a(file.o)
+ .debug_loc     0x000021a3      0x8d4 ../../\libefsl.a(dir.o)
+ .debug_loc     0x00002a77      0xc02 ../../\libefsl.a(ioman.o)
+ .debug_loc     0x00003679      0x28f ../../\libefsl.a(ui.o)
+ .debug_loc     0x00003908       0xb6 ../../\libefsl.a(extract.o)
+ .debug_loc     0x000039be      0x1f4 ../../\libefsl.a(ls.o)
+ .debug_loc     0x00003bb2      0x254 ../../\libefsl.a(efsl_dbg_printf_arm.o)
+ .debug_loc     0x00003e06      0x1a3 ../../\libefsl.a(at91_spi.o)
+ .debug_loc     0x00003fa9       0xcf ../../\libefsl.a(plibc.o)
+ .debug_loc     0x00004078      0x458 ../../\libefsl.a(sd.o)
+
+.debug_macinfo
+ *(.debug_macinfo)
+
+.debug_weaknames
+ *(.debug_weaknames)
+
+.debug_funcnames
+ *(.debug_funcnames)
+
+.debug_typenames
+ *(.debug_typenames)
+
+.debug_varnames
+ *(.debug_varnames)
+OUTPUT(main.elf elf32-littlearm)
+
+.debug_ranges   0x00000000       0x18
+ .debug_ranges  0x00000000       0x18 main.o
+
+Cross Reference Table
+
+Symbol                                            File
+AT91F_DBGU_Init                                   dbgu.o
+                                                  main.o
+AT91F_DBGU_Printk                                 dbgu.o
+                                                  main.o
+AT91F_DBGU_putc                                   dbgu.o
+                                                  main.o
+AT91F_DBGU_scanf                                  dbgu.o
+                                                  main.o
+AT91F_Default_FIQ_handler                         common/Cstartup.o
+                                                  common/Cstartup_SAM7.o
+AT91F_Default_IRQ_handler                         common/Cstartup.o
+                                                  common/Cstartup_SAM7.o
+AT91F_LowLevelInit                                common/Cstartup_SAM7.o
+                                                  common/Cstartup.o
+AT91F_Spurious_handler                            common/Cstartup.o
+                                                  common/Cstartup_SAM7.o
+AT91F_US_Get                                      dbgu.o
+IRQ_Handler_Entry                                 common/Cstartup.o
+SWI_Handler_User                                  swi_handler_user.o
+                                                  common/swi_handler.o
+SoftwareInterruptASM                              common/swi_handler.o
+                                                  common/Cstartup.o
+_PathLocale                                       c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(locale.o)
+__FIRST_IN_RAM                                    common/Cstartup.o
+__TOP_STACK                                       common/Cstartup.o
+__aeabi_idiv0                                     c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_dvmd_tls.o)
+__aeabi_idivmod                                   c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_divsi3.o)
+__aeabi_ldiv0                                     c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_dvmd_tls.o)
+__aeabi_uidivmod                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_udivsi3.o)
+__bss_end__                                       common/Cstartup.o
+__bss_start__                                     common/Cstartup.o
+__ctors_end__                                     common/Cstartup.o
+__ctors_start__                                   common/Cstartup.o
+__ctype_ptr                                       c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(ctype_.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strtoul.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(iswspace.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o)
+__div0                                            c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_dvmd_tls.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_modsi3.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_divsi3.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_umodsi3.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_udivsi3.o)
+__divsi3                                          c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_divsi3.o)
+                                                  ../../\libefsl.a(ls.o)
+                                                  ../../\libefsl.a(fs.o)
+__fp_lock_all                                     c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+__fp_unlock_all                                   c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+__lc_ctype                                        c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(locale.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wctomb_r.o)
+__locale_charset                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(locale.o)
+__malloc_av_                                      c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mallocr.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(reallocr.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(freer.o)
+__malloc_current_mallinfo                         c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mallocr.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(freer.o)
+__malloc_lock                                     c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mlock.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(reallocr.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(freer.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mallocr.o)
+__malloc_max_sbrked_mem                           c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mallocr.o)
+__malloc_max_total_mem                            c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mallocr.o)
+__malloc_sbrk_base                                c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mallocr.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(freer.o)
+__malloc_top_pad                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mallocr.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(freer.o)
+__malloc_trim_threshold                           c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mallocr.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(freer.o)
+__malloc_unlock                                   c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mlock.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(reallocr.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(freer.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mallocr.o)
+__mb_cur_max                                      c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(locale.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o)
+__mlocale_changed                                 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(locale.o)
+__modsi3                                          c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_modsi3.o)
+                                                  ../../\libefsl.a(ls.o)
+__nlocale_changed                                 c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(locale.o)
+__sccl                                            c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(sccl.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o)
+__sclose                                          c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(stdio.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+__sfmoreglue                                      c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+__sfp                                             c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+__sfp_lock_acquire                                c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fclose.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fwalk.o)
+__sfp_lock_release                                c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fclose.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fwalk.o)
+__sfvwrite                                        c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fvwrite.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o)
+__sinit                                           c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(ungetc.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(refill.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fread.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fclose.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wsetup.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fflush.o)
+__sinit_lock_acquire                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+__sinit_lock_release                              c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+__smakebuf                                        c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(makebuf.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(refill.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wsetup.o)
+__sread                                           c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(stdio.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+__srefill                                         c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(refill.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fread.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o)
+__sseek                                           c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(stdio.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(makebuf.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+__submore                                         c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(ungetc.o)
+__svfiscanf                                       c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o)
+__svfiscanf_r                                     c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(siscanf.o)
+__swrite                                          c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(stdio.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+__swsetup                                         c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wsetup.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fvwrite.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o)
+__udivsi3                                         c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_udivsi3.o)
+                                                  ../../\libefsl.a(efsl_dbg_printf_arm.o)
+                                                  ../../\libefsl.a(ioman.o)
+                                                  ../../\libefsl.a(file.o)
+                                                  ../../\libefsl.a(fs.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strtoul.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fread.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o)
+                                                  main.o
+__umodsi3                                         c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/thumb/interwork\libgcc.a(_umodsi3.o)
+                                                  ../../\libefsl.a(efsl_dbg_printf_arm.o)
+                                                  ../../\libefsl.a(file.o)
+                                                  ../../\libefsl.a(fs.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strtoul.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o)
+_cleanup                                          c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+_cleanup_r                                        c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(makebuf.o)
+_close_r                                          syscalls.o
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(stdio.o)
+_ctype_                                           c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(ctype_.o)
+_data                                             common/Cstartup.o
+_edata                                            common/Cstartup.o
+_etext                                            common/Cstartup.o
+_fclose_r                                         c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fclose.o)
+_free_r                                           c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(freer.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(refill.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(reallocr.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fvwrite.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fread.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fclose.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wsetup.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mallocr.o)
+_fstat_r                                          syscalls.o
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(makebuf.o)
+_fwalk                                            c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fwalk.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(refill.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fflush.o)
+_fwalk_reent                                      c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fwalk.o)
+_global_impure_ptr                                c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(impure.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(refill.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fflush.o)
+_impure_ptr                                       c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(impure.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(ungetc.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strtoul.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(refill.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mbrtowc.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(makebuf.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(locale.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fvwrite.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fread.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fclose.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wsetup.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wcsrtombs.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wcrtomb.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(stdio.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(siscanf.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(iprintf.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fflush.o)
+                                                  main.o
+_iprintf_r                                        c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(iprintf.o)
+_localeconv_r                                     c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(locale.o)
+_lseek_r                                          syscalls.o
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(stdio.o)
+_malloc_r                                         c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mallocr.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(ungetc.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(reallocr.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(makebuf.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+_malloc_trim_r                                    c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(freer.o)
+_mbrtowc_r                                        c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mbrtowc.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o)
+_mbtowc_r                                         c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mbtowc_r.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mbrtowc.o)
+_read_r                                           syscalls.o
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(stdio.o)
+_realloc_r                                        c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(reallocr.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(ungetc.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fvwrite.o)
+_sbrk_r                                           syscalls.o
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(freer.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mallocr.o)
+_setlocale_r                                      c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(locale.o)
+_siscanf_r                                        c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(siscanf.o)
+_startup                                          common/Cstartup.o
+_strtol_r                                         c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o)
+_strtoul_r                                        c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strtoul.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o)
+_ungetc_r                                         c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(ungetc.o)
+_vfiprintf_r                                      c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(iprintf.o)
+_vfiscanf_r                                       c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o)
+_wcrtomb_r                                        c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wcrtomb.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wcsrtombs.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o)
+_wcsrtombs_r                                      c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wcsrtombs.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o)
+_wctomb_r                                         c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wctomb_r.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wcrtomb.o)
+_write_r                                          syscalls.o
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(stdio.o)
+buf                                               main.o
+dir_addCluster                                    ../../\libefsl.a(dir.o)
+                                                  ../../\libefsl.a(fs.o)
+dir_createDefaultEntry                            ../../\libefsl.a(dir.o)
+                                                  ../../\libefsl.a(file.o)
+dir_createDirectoryEntry                          ../../\libefsl.a(dir.o)
+                                                  ../../\libefsl.a(file.o)
+dir_findFileinBuf                                 ../../\libefsl.a(dir.o)
+dir_findFreeEntryinBuf                            ../../\libefsl.a(dir.o)
+dir_findinBuf                                     ../../\libefsl.a(dir.o)
+dir_findinCluster                                 ../../\libefsl.a(dir.o)
+dir_findinDir                                     ../../\libefsl.a(dir.o)
+                                                  ../../\libefsl.a(fs.o)
+dir_findinRootArea                                ../../\libefsl.a(dir.o)
+dir_getFatFileName                                ../../\libefsl.a(dir.o)
+                                                  ../../\libefsl.a(ui.o)
+                                                  ../../\libefsl.a(file.o)
+                                                  ../../\libefsl.a(fs.o)
+dir_getFileStructure                              ../../\libefsl.a(dir.o)
+                                                  ../../\libefsl.a(file.o)
+dir_setFileSize                                   ../../\libefsl.a(dir.o)
+                                                  ../../\libefsl.a(file.o)
+dir_setFirstCluster                               ../../\libefsl.a(dir.o)
+                                                  ../../\libefsl.a(file.o)
+dir_updateDirectoryEntry                          ../../\libefsl.a(dir.o)
+                                                  ../../\libefsl.a(file.o)
+disc_initDisc                                     ../../\libefsl.a(disc.o)
+                                                  ../../\libefsl.a(efs.o)
+disc_loadMBR                                      ../../\libefsl.a(disc.o)
+e                                                 main.o
+efs                                               main.o
+efs_init                                          ../../\libefsl.a(efs.o)
+                                                  main.o
+efsl_debug_devopen_arm                            ../../\libefsl.a(efsl_dbg_printf_arm.o)
+                                                  main.o
+efsl_debug_printf_arm                             ../../\libefsl.a(efsl_dbg_printf_arm.o)
+                                                  ../../\libefsl.a(sd.o)
+                                                  ../../\libefsl.a(at91_spi.o)
+                                                  ../../\libefsl.a(ui.o)
+                                                  ../../\libefsl.a(ioman.o)
+                                                  ../../\libefsl.a(fat.o)
+end                                               syscalls.o
+ex_getPartitionField                              ../../\libefsl.a(extract.o)
+                                                  ../../\libefsl.a(disc.o)
+ex_getb16                                         ../../\libefsl.a(extract.o)
+                                                  ../../\libefsl.a(ui.o)
+                                                  ../../\libefsl.a(fat.o)
+                                                  ../../\libefsl.a(fs.o)
+ex_getb32                                         ../../\libefsl.a(extract.o)
+                                                  ../../\libefsl.a(ls.o)
+                                                  ../../\libefsl.a(fat.o)
+                                                  ../../\libefsl.a(fs.o)
+ex_setPartitionField                              ../../\libefsl.a(extract.o)
+ex_setb16                                         ../../\libefsl.a(extract.o)
+                                                  ../../\libefsl.a(fat.o)
+ex_setb32                                         ../../\libefsl.a(extract.o)
+                                                  ../../\libefsl.a(fat.o)
+                                                  ../../\libefsl.a(fs.o)
+exit                                              common/Cstartup.o
+fat_DiscToLogicCluster                            ../../\libefsl.a(fat.o)
+fat_LogicToDiscCluster                            ../../\libefsl.a(fat.o)
+                                                  ../../\libefsl.a(ls.o)
+                                                  ../../\libefsl.a(dir.o)
+                                                  ../../\libefsl.a(file.o)
+fat_allocClusterChain                             ../../\libefsl.a(fat.o)
+                                                  ../../\libefsl.a(dir.o)
+                                                  ../../\libefsl.a(file.o)
+fat_countClustersInChain                          ../../\libefsl.a(fat.o)
+                                                  ../../\libefsl.a(file.o)
+fat_countFreeClusters                             ../../\libefsl.a(fat.o)
+                                                  ../../\libefsl.a(fs.o)
+fat_getNextClusterAddress                         ../../\libefsl.a(fat.o)
+                                                  ../../\libefsl.a(fs.o)
+fat_getNextClusterAddressWBuf                     ../../\libefsl.a(fat.o)
+fat_getNextClusterChain                           ../../\libefsl.a(fat.o)
+                                                  ../../\libefsl.a(fs.o)
+fat_getSectorAddressFatEntry                      ../../\libefsl.a(fat.o)
+fat_giveEocMarker                                 ../../\libefsl.a(fat.o)
+                                                  ../../\libefsl.a(ui.o)
+                                                  ../../\libefsl.a(file.o)
+fat_isEocMarker                                   ../../\libefsl.a(fat.o)
+fat_setNextClusterAddress                         ../../\libefsl.a(fat.o)
+                                                  ../../\libefsl.a(ui.o)
+                                                  ../../\libefsl.a(file.o)
+fat_setNextClusterAddressWBuf                     ../../\libefsl.a(fat.o)
+fat_unlinkClusterChain                            ../../\libefsl.a(fat.o)
+                                                  ../../\libefsl.a(ui.o)
+fclose                                            c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fclose.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+fflush                                            c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fflush.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(ungetc.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(refill.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fvwrite.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fclose.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o)
+                                                  main.o
+file_fclose                                       ../../\libefsl.a(file.o)
+                                                  main.o
+file_fopen                                        ../../\libefsl.a(file.o)
+                                                  main.o
+file_fread                                        ../../\libefsl.a(file.o)
+                                                  ../../\libefsl.a(ui.o)
+file_fwrite                                       ../../\libefsl.a(file.o)
+file_getAttr                                      ../../\libefsl.a(file.o)
+file_initFile                                     ../../\libefsl.a(file.o)
+file_normalToFatName                              ../../\libefsl.a(file.o)
+                                                  ../../\libefsl.a(dir.o)
+                                                  ../../\libefsl.a(fs.o)
+file_read                                         ../../\libefsl.a(file.o)
+                                                  main.o
+file_requiredCluster                              ../../\libefsl.a(file.o)
+file_setAttr                                      ../../\libefsl.a(file.o)
+file_setpos                                       ../../\libefsl.a(file.o)
+file_validateChar                                 ../../\libefsl.a(file.o)
+file_write                                        ../../\libefsl.a(file.o)
+                                                  main.o
+filer                                             main.o
+filew                                             main.o
+fread                                             c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fread.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o)
+fs_clearCluster                                   ../../\libefsl.a(fs.o)
+                                                  ../../\libefsl.a(ui.o)
+                                                  ../../\libefsl.a(dir.o)
+fs_clusterToSector                                ../../\libefsl.a(fs.o)
+                                                  ../../\libefsl.a(ls.o)
+                                                  ../../\libefsl.a(ui.o)
+                                                  ../../\libefsl.a(dir.o)
+                                                  ../../\libefsl.a(file.o)
+fs_countDataSectors                               ../../\libefsl.a(fs.o)
+fs_determineFatType                               ../../\libefsl.a(fs.o)
+fs_findFile                                       ../../\libefsl.a(fs.o)
+                                                  ../../\libefsl.a(ls.o)
+                                                  ../../\libefsl.a(ui.o)
+                                                  ../../\libefsl.a(file.o)
+fs_findFirstSectorRootDir                         ../../\libefsl.a(fs.o)
+fs_findFreeFile                                   ../../\libefsl.a(fs.o)
+                                                  ../../\libefsl.a(ui.o)
+                                                  ../../\libefsl.a(file.o)
+fs_flushFs                                        ../../\libefsl.a(fs.o)
+                                                  main.o
+fs_getFirstClusterRootDir                         ../../\libefsl.a(fs.o)
+fs_getFsInfo                                      ../../\libefsl.a(fs.o)
+fs_getLastCluster                                 ../../\libefsl.a(fs.o)
+                                                  ../../\libefsl.a(dir.o)
+                                                  ../../\libefsl.a(fat.o)
+fs_getNextFreeCluster                             ../../\libefsl.a(fs.o)
+                                                  ../../\libefsl.a(ui.o)
+                                                  ../../\libefsl.a(file.o)
+fs_giveFreeClusterHint                            ../../\libefsl.a(fs.o)
+                                                  ../../\libefsl.a(ui.o)
+                                                  ../../\libefsl.a(file.o)
+fs_hasTimeSupport                                 ../../\libefsl.a(time.o)
+                                                  ../../\libefsl.a(file.o)
+fs_initClusterChain                               ../../\libefsl.a(fs.o)
+                                                  ../../\libefsl.a(ls.o)
+                                                  ../../\libefsl.a(dir.o)
+                                                  ../../\libefsl.a(file.o)
+fs_initCurrentDir                                 ../../\libefsl.a(fs.o)
+fs_initFs                                         ../../\libefsl.a(fs.o)
+                                                  ../../\libefsl.a(efs.o)
+fs_isValidFat                                     ../../\libefsl.a(fs.o)
+fs_loadVolumeId                                   ../../\libefsl.a(fs.o)
+fs_makeDate                                       ../../\libefsl.a(time.o)
+fs_makeTime                                       ../../\libefsl.a(time.o)
+fs_sectorToCluster                                ../../\libefsl.a(fs.o)
+fs_setFirstClusterInDirEntry                      ../../\libefsl.a(fs.o)
+                                                  ../../\libefsl.a(file.o)
+fs_setFsInfo                                      ../../\libefsl.a(fs.o)
+fs_umount                                         ../../\libefsl.a(fs.o)
+                                                  main.o
+fs_verifySanity                                   ../../\libefsl.a(fs.o)
+if_initInterface                                  ../../\libefsl.a(at91_spi.o)
+                                                  ../../\libefsl.a(efs.o)
+if_readBuf                                        ../../\libefsl.a(at91_spi.o)
+                                                  ../../\libefsl.a(ioman.o)
+                                                  ../../\libefsl.a(partition.o)
+if_setPos                                         ../../\libefsl.a(at91_spi.o)
+if_spiInit                                        ../../\libefsl.a(at91_spi.o)
+if_spiSend                                        ../../\libefsl.a(at91_spi.o)
+                                                  ../../\libefsl.a(sd.o)
+if_spiSetSpeed                                    ../../\libefsl.a(at91_spi.o)
+if_writeBuf                                       ../../\libefsl.a(at91_spi.o)
+                                                  ../../\libefsl.a(ioman.o)
+                                                  ../../\libefsl.a(partition.o)
+initcard                                          main.o
+ioman_decRefCnt                                   ../../\libefsl.a(ioman.o)
+ioman_decUseCnt                                   ../../\libefsl.a(ioman.o)
+ioman_directSectorRead                            ../../\libefsl.a(ioman.o)
+                                                  ../../\libefsl.a(partition.o)
+ioman_directSectorWrite                           ../../\libefsl.a(ioman.o)
+                                                  ../../\libefsl.a(partition.o)
+ioman_findFreeSpot                                ../../\libefsl.a(ioman.o)
+ioman_findOverallocableSpot                       ../../\libefsl.a(ioman.o)
+ioman_findSectorInCache                           ../../\libefsl.a(ioman.o)
+ioman_findUnusedSpot                              ../../\libefsl.a(ioman.o)
+ioman_flushAll                                    ../../\libefsl.a(ioman.o)
+ioman_flushRange                                  ../../\libefsl.a(ioman.o)
+                                                  ../../\libefsl.a(partition.o)
+ioman_flushSector                                 ../../\libefsl.a(ioman.o)
+ioman_getAttr                                     ../../\libefsl.a(ioman.o)
+ioman_getBp                                       ../../\libefsl.a(ioman.o)
+ioman_getBuffer                                   ../../\libefsl.a(ioman.o)
+ioman_getPtr                                      ../../\libefsl.a(ioman.o)
+ioman_getRefCnt                                   ../../\libefsl.a(ioman.o)
+ioman_getSector                                   ../../\libefsl.a(ioman.o)
+                                                  ../../\libefsl.a(partition.o)
+                                                  ../../\libefsl.a(disc.o)
+ioman_getUseCnt                                   ../../\libefsl.a(ioman.o)
+ioman_incRefCnt                                   ../../\libefsl.a(ioman.o)
+ioman_incUseCnt                                   ../../\libefsl.a(ioman.o)
+ioman_init                                        ../../\libefsl.a(ioman.o)
+                                                  ../../\libefsl.a(efs.o)
+ioman_pop                                         ../../\libefsl.a(ioman.o)
+ioman_printStatus                                 ../../\libefsl.a(ioman.o)
+ioman_push                                        ../../\libefsl.a(ioman.o)
+ioman_putSectorInCache                            ../../\libefsl.a(ioman.o)
+ioman_readSector                                  ../../\libefsl.a(ioman.o)
+ioman_releaseSector                               ../../\libefsl.a(ioman.o)
+                                                  ../../\libefsl.a(partition.o)
+                                                  ../../\libefsl.a(disc.o)
+ioman_reset                                       ../../\libefsl.a(ioman.o)
+ioman_resetCacheItem                              ../../\libefsl.a(ioman.o)
+ioman_resetRefCnt                                 ../../\libefsl.a(ioman.o)
+ioman_resetUseCnt                                 ../../\libefsl.a(ioman.o)
+ioman_setAttr                                     ../../\libefsl.a(ioman.o)
+ioman_writeSector                                 ../../\libefsl.a(ioman.o)
+iprintf                                           c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(iprintf.o)
+                                                  main.o
+isatty                                            syscalls.o
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(makebuf.o)
+iswspace                                          c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(iswspace.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o)
+list                                              main.o
+listFiles                                         ../../\libefsl.a(ui.o)
+localeconv                                        c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(locale.o)
+ls_fileEntryToDirListEntry                        ../../\libefsl.a(ls.o)
+ls_getDirEntry                                    ../../\libefsl.a(ls.o)
+ls_getNext                                        ../../\libefsl.a(ls.o)
+                                                  main.o
+ls_getRealDirEntry                                ../../\libefsl.a(ls.o)
+ls_getRootAreaEntry                               ../../\libefsl.a(ls.o)
+ls_isValidFileEntry                               ../../\libefsl.a(ls.o)
+ls_openDir                                        ../../\libefsl.a(ls.o)
+                                                  main.o
+main                                              main.o
+                                                  common/Cstartup.o
+mbrtowc                                           c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(mbrtowc.o)
+memClr                                            ../../\libefsl.a(plibc.o)
+                                                  ../../\libefsl.a(ls.o)
+                                                  ../../\libefsl.a(ui.o)
+                                                  ../../\libefsl.a(ioman.o)
+                                                  ../../\libefsl.a(dir.o)
+                                                  ../../\libefsl.a(file.o)
+                                                  ../../\libefsl.a(fs.o)
+memCpy                                            ../../\libefsl.a(plibc.o)
+                                                  ../../\libefsl.a(ls.o)
+                                                  ../../\libefsl.a(ui.o)
+                                                  ../../\libefsl.a(ioman.o)
+                                                  ../../\libefsl.a(dir.o)
+                                                  ../../\libefsl.a(file.o)
+memSet                                            ../../\libefsl.a(plibc.o)
+memchr                                            c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(memchr.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fvwrite.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o)
+memcpy                                            c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(memcpy.o)
+                                                  ../../\libefsl.a(ui.o)
+                                                  ../../\libefsl.a(dir.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(ungetc.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fread.o)
+memmove                                           c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(memmove.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(reallocr.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(fvwrite.o)
+memset                                            c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(memset.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(findfp.o)
+mkdir                                             ../../\libefsl.a(ui.o)
+part_directSectorRead                             ../../\libefsl.a(partition.o)
+                                                  ../../\libefsl.a(file.o)
+part_directSectorWrite                            ../../\libefsl.a(partition.o)
+                                                  ../../\libefsl.a(file.o)
+part_flushPart                                    ../../\libefsl.a(partition.o)
+                                                  ../../\libefsl.a(fs.o)
+part_getRealLBA                                   ../../\libefsl.a(partition.o)
+part_getSect                                      ../../\libefsl.a(partition.o)
+                                                  ../../\libefsl.a(ls.o)
+                                                  ../../\libefsl.a(ui.o)
+                                                  ../../\libefsl.a(dir.o)
+                                                  ../../\libefsl.a(file.o)
+                                                  ../../\libefsl.a(fat.o)
+                                                  ../../\libefsl.a(fs.o)
+part_initPartition                                ../../\libefsl.a(partition.o)
+                                                  ../../\libefsl.a(efs.o)
+part_isFatPart                                    ../../\libefsl.a(partition.o)
+part_readBuf                                      ../../\libefsl.a(partition.o)
+                                                  ../../\libefsl.a(ui.o)
+part_relSect                                      ../../\libefsl.a(partition.o)
+                                                  ../../\libefsl.a(ls.o)
+                                                  ../../\libefsl.a(ui.o)
+                                                  ../../\libefsl.a(dir.o)
+                                                  ../../\libefsl.a(file.o)
+                                                  ../../\libefsl.a(fat.o)
+                                                  ../../\libefsl.a(fs.o)
+part_writeBuf                                     ../../\libefsl.a(partition.o)
+rmfile                                            ../../\libefsl.a(ui.o)
+                                                  main.o
+sd_Command                                        ../../\libefsl.a(sd.o)
+sd_Init                                           ../../\libefsl.a(sd.o)
+                                                  ../../\libefsl.a(at91_spi.o)
+sd_Resp16b                                        ../../\libefsl.a(sd.o)
+sd_Resp8b                                         ../../\libefsl.a(sd.o)
+sd_Resp8bError                                    ../../\libefsl.a(sd.o)
+sd_State                                          ../../\libefsl.a(sd.o)
+                                                  ../../\libefsl.a(at91_spi.o)
+sd_getDriveSize                                   ../../\libefsl.a(sd.o)
+                                                  ../../\libefsl.a(at91_spi.o)
+sd_readSector                                     ../../\libefsl.a(sd.o)
+                                                  ../../\libefsl.a(at91_spi.o)
+sd_writeSector                                    ../../\libefsl.a(sd.o)
+                                                  ../../\libefsl.a(at91_spi.o)
+setlocale                                         c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(locale.o)
+siscanf                                           c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(siscanf.o)
+                                                  dbgu.o
+strMatch                                          ../../\libefsl.a(plibc.o)
+                                                  ../../\libefsl.a(dir.o)
+strcmp                                            c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strcmp.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(locale.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wctomb_r.o)
+strcpy                                            c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strcpy.o)
+                                                  main.o
+strlen                                            c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strlen.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wctomb_r.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(siscanf.o)
+                                                  main.o
+strtol                                            c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strtol.o)
+strtoul                                           c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(strtoul.o)
+systime_get                                       systime.o
+                                                  main.o
+systime_init                                      systime.o
+                                                  main.o
+systime_isr                                       systime.o
+systime_value                                     systime.o
+ungetc                                            c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(ungetc.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o)
+vfiprintf                                         c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiprintf.o)
+                                                  c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(iprintf.o)
+vfiscanf                                          c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(vfiscanf.o)
+wcrtomb                                           c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wcrtomb.o)
+wcsrtombs                                         c:/winarm/bin/../lib/gcc/arm-elf/4.0.2/../../../../arm-elf/lib/thumb/interwork\libc.a(wcsrtombs.o)

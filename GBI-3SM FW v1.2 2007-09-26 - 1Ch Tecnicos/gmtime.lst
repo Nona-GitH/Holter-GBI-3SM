@@ -1,0 +1,464 @@
+   1              		.file	"gmtime.c"
+   3              		.text
+   4              	.Ltext0:
+  94              		.global	__udivsi3
+  95              		.global	__modsi3
+  96              		.global	__divsi3
+  97              		.align	2
+ 101              		.global	gmtime_r
+ 103              	gmtime_r:
+   1:gmtime.c      **** /*
+   2:gmtime.c      ****  * Copyright (C) 2001-2003 by egnite Software GmbH. All rights reserved.
+   3:gmtime.c      ****  *
+   4:gmtime.c      ****  * Redistribution and use in source and binary forms, with or without
+   5:gmtime.c      ****  * modification, are permitted provided that the following conditions
+   6:gmtime.c      ****  * are met:
+   7:gmtime.c      ****  *
+   8:gmtime.c      ****  * 1. Redistributions of source code must retain the above copyright
+   9:gmtime.c      ****  *    notice, this list of conditions and the following disclaimer.
+  10:gmtime.c      ****  * 2. Redistributions in binary form must reproduce the above copyright
+  11:gmtime.c      ****  *    notice, this list of conditions and the following disclaimer in the
+  12:gmtime.c      ****  *    documentation and/or other materials provided with the distribution.
+  13:gmtime.c      ****  * 3. Neither the name of the copyright holders nor the names of
+  14:gmtime.c      ****  *    contributors may be used to endorse or promote products derived
+  15:gmtime.c      ****  *    from this software without specific prior written permission.
+  16:gmtime.c      ****  *
+  17:gmtime.c      ****  * THIS SOFTWARE IS PROVIDED BY EGNITE SOFTWARE GMBH AND CONTRIBUTORS
+  18:gmtime.c      ****  * ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  19:gmtime.c      ****  * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
+  20:gmtime.c      ****  * FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL EGNITE
+  21:gmtime.c      ****  * SOFTWARE GMBH OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+  22:gmtime.c      ****  * INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+  23:gmtime.c      ****  * BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS
+  24:gmtime.c      ****  * OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED
+  25:gmtime.c      ****  * AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+  26:gmtime.c      ****  * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
+  27:gmtime.c      ****  * THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+  28:gmtime.c      ****  * SUCH DAMAGE.
+  29:gmtime.c      ****  *
+  30:gmtime.c      ****  * For additional information see http://www.ethernut.de/
+  31:gmtime.c      ****  *
+  32:gmtime.c      ****  * Portions of the following functions are derived from material which is 
+  33:gmtime.c      ****  * Copyright (c) 1985 by Microsoft Corporation.  All rights are reserved.
+  34:gmtime.c      ****  */
+  35:gmtime.c      **** /*
+  36:gmtime.c      ****  * $Log: gmtime.c,v $
+  37:gmtime.c      ****  * Revision 1.6  2004/10/14 16:43:00  drsung
+  38:gmtime.c      ****  * Fixed compiler warning "comparison between signed and unsigned"
+  39:gmtime.c      ****  *
+  40:gmtime.c      ****  * Revision 1.5  2003/12/19 22:26:37  drsung
+  41:gmtime.c      ****  * Dox written.
+  42:gmtime.c      ****  *
+  43:gmtime.c      ****  * Revision 1.4  2003/11/27 09:17:18  drsung
+  44:gmtime.c      ****  * Wrong comment fixed
+  45:gmtime.c      ****  *
+  46:gmtime.c      ****  * Revision 1.3  2003/11/26 12:45:20  drsung
+  47:gmtime.c      ****  * Portability issues ... again
+  48:gmtime.c      ****  *
+  49:gmtime.c      ****  * Revision 1.2  2003/11/26 11:13:17  haraldkipp
+  50:gmtime.c      ****  * Portability issues
+  51:gmtime.c      ****  *
+  52:gmtime.c      ****  * Revision 1.1  2003/11/24 18:07:37  drsung
+  53:gmtime.c      ****  * first release
+  54:gmtime.c      ****  *
+  55:gmtime.c      ****  *
+  56:gmtime.c      ****  */
+  57:gmtime.c      **** 
+  58:gmtime.c      **** #include "time.h"
+  59:gmtime.c      **** #include "ctime.h"
+  60:gmtime.c      **** 
+  61:gmtime.c      **** #define __need_NULL
+  62:gmtime.c      **** #include <stddef.h>
+  63:gmtime.c      **** 
+  64:gmtime.c      **** tm _tb;
+  65:gmtime.c      **** 
+  66:gmtime.c      **** /*      static arrays used by gmtime to determine date and time
+  67:gmtime.c      **** *       values. Shows days from being of year.
+  68:gmtime.c      **** ***************************************************************/
+  69:gmtime.c      **** int _lpdays[] = {
+  70:gmtime.c      ****     -1, 30, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334, 365
+  71:gmtime.c      **** };
+  72:gmtime.c      **** int _days[] = {
+  73:gmtime.c      ****     -1, 30, 58, 89, 119, 150, 180, 211, 242, 272, 303, 333, 364
+  74:gmtime.c      **** };
+  75:gmtime.c      **** 
+  76:gmtime.c      **** long _dstbias = -1 * 60L * 60L;         /* bias for daylight saving in seconds */
+  77:gmtime.c      **** 
+  78:gmtime.c      **** 
+  79:gmtime.c      **** /*!
+  80:gmtime.c      ****  * \addtogroup xgCrtTime
+  81:gmtime.c      ****  * @{
+  82:gmtime.c      ****  */
+  83:gmtime.c      **** 
+  84:gmtime.c      **** /*!
+  85:gmtime.c      ****  * \brief Convert a time value to a structure.
+  86:gmtime.c      ****  * 
+  87:gmtime.c      ****  * Thread safe version of \b gmtime. See ::gmtime for more information.
+  88:gmtime.c      ****  *
+  89:gmtime.c      ****  * \param timer Pointer to stored time. The time is represented as seconds elapsed 
+  90:gmtime.c      ****  * since midnight (00:00:00), January 1, 1970, coordinated universal time (UTC). 
+  91:gmtime.c      ****  * \param ptm Pointer to structure ::tm where the converted time is stored. 
+  92:gmtime.c      ****  * \return Returns nonzero value if any error occured.
+  93:gmtime.c      ****  *
+  94:gmtime.c      ****  */
+  95:gmtime.c      **** int gmtime_r(const time_t * timer, tm * ptm)
+  96:gmtime.c      **** {
+ 104              	0-gmtime_r
+ 105              	.LM0:
+ 106              		@ Function supports interworking.
+ 107              		@ args = 0, pretend = 0, frame = 0
+ 108              		@ frame_needed = 0, uses_anonymous_args = 0
+ 109 0000 F0412DE9 		stmfd	sp!, {r4, r5, r6, r7, r8, lr}
+  97:gmtime.c      ****     time_t ctimer = *timer;     /* var to calculate with */
+  98:gmtime.c      ****     u_char isleapyear = 0;      /* current year is leap year */
+  99:gmtime.c      ****     u_long tmptimer;
+ 100:gmtime.c      ****     int *mdays;                 /* pointer to _numdayslp or _numdays */
+ 101:gmtime.c      **** 
+ 102:gmtime.c      ****     if (ptm == NULL)            /* check pointer */
+ 110              	n	68,0,102,.LM1-gmtime_r
+ 111              	.LM1:
+ 112 0004 006051E2 		subs	r6, r1, #0
+ 114              	.LM2:
+ 115 0008 008090E5 		ldr	r8, [r0, #0]
+ 117              	.LM3:
+ 118 000c 0030E003 		mvneq	r3, #0
+ 119 0010 5300000A 		beq	.L4
+ 103:gmtime.c      ****         return -1;
+ 104:gmtime.c      **** 
+ 105:gmtime.c      ****     /*
+ 106:gmtime.c      ****        First calculate the number of four-year-interval, so calculation
+ 107:gmtime.c      ****        of leap year will be simple. Btw, because 2000 IS a leap year and
+ 108:gmtime.c      ****        2100 is out of range, this formula is so simple.
+ 109:gmtime.c      ****      */
+ 110:gmtime.c      ****     tmptimer = (u_long) (ctimer / _FOUR_YEAR_SEC);
+ 120              	,0,110,.LM4-gmtime_r
+ 121              	.LM4:
+ 122 0014 54419FE5 		ldr	r4, .L15
+ 123 0018 0800A0E1 		mov	r0, r8
+ 124 001c 0410A0E1 		mov	r1, r4
+ 125 0020 FEFFFFEB 		bl	__udivsi3
+ 111:gmtime.c      ****     ctimer -= ((time_t) tmptimer * _FOUR_YEAR_SEC);
+ 126              	n	68,0,111,.LM5-gmtime_r
+ 127              	.LM5:
+ 128 0024 900403E0 		mul	r3, r0, r4
+ 112:gmtime.c      **** 
+ 113:gmtime.c      ****     /* Determine the correct year within the interval */
+ 114:gmtime.c      ****     tmptimer = (tmptimer * 4) + 70;     /* 1970, 1974, 1978,... */
+ 115:gmtime.c      ****     if (ctimer >= (time_t)_YEAR_SEC) {
+ 129              	tabn	68,0,115,.LM6-gmtime_r
+ 130              	.LM6:
+ 131 0028 44219FE5 		ldr	r2, .L15+4
+ 133              	.LM7:
+ 134 002c 085063E0 		rsb	r5, r3, r8
+ 136              	.LM8:
+ 137 0030 0001A0E1 		mov	r0, r0, asl #2
+ 139              	.LM9:
+ 140 0034 020055E1 		cmp	r5, r2
+ 142              	.LM10:
+ 143 0038 463080E2 		add	r3, r0, #70
+ 145              	.LM11:
+ 146 003c 0F0000DA 		ble	.L5
+ 116:gmtime.c      ****         tmptimer++;             /* 1971, 1975, 1979,... */
+ 117:gmtime.c      ****         ctimer -= _YEAR_SEC;
+ 147              	LM12-gmtime_r
+ 148              	.LM12:
+ 149 0040 FE5485E2 		add	r5, r5, #-33554432
+ 150 0044 7B5985E2 		add	r5, r5, #2015232
+ 151 0048 325D85E2 		add	r5, r5, #3200
+ 118:gmtime.c      ****         if (ctimer >= (time_t)_YEAR_SEC) {
+ 152              	bn	68,0,118,.LM13-gmtime_r
+ 153              	.LM13:
+ 154 004c 020055E1 		cmp	r5, r2
+ 156              	.LM14:
+ 157 0050 473080E2 		add	r3, r0, #71
+ 159              	.LM15:
+ 160 0054 090000DA 		ble	.L5
+ 119:gmtime.c      ****             tmptimer++;         /* 1972, 1976, 1980,... (all leap years!) */
+ 120:gmtime.c      ****             ctimer -= _YEAR_SEC;
+ 161              	8,0,120,.LM16-gmtime_r
+ 162              	.LM16:
+ 163 0058 18719FE5 		ldr	r7, .L15+8
+ 121:gmtime.c      ****             /* A leap year has 366 days, so compare to _YEAR_SEC + _DAY_SEC */
+ 122:gmtime.c      ****             if (ctimer >= (time_t)(_YEAR_SEC + _DAY_SEC)) {
+ 164              	tabn	68,0,122,.LM17-gmtime_r
+ 165              	.LM17:
+ 166 005c 18319FE5 		ldr	r3, .L15+12
+ 168              	.LM18:
+ 169 0060 077085E0 		add	r7, r5, r7
+ 171              	.LM19:
+ 172 0064 030057E1 		cmp	r7, r3
+ 174              	.LM20:
+ 175 0068 483080E2 		add	r3, r0, #72
+ 177              	.LM21:
+ 178 006c 320000DA 		ble	.L8
+ 123:gmtime.c      ****                 tmptimer++;     /* 1973, 1977, 1981,... */
+ 124:gmtime.c      ****                 ctimer -= (_YEAR_SEC + _DAY_SEC);
+ 179              	4,.LM22-gmtime_r
+ 180              	.LM22:
+ 181 0070 3F5385E2 		add	r5, r5, #-67108864
+ 182 0074 F15985E2 		add	r5, r5, #3948544
+ 184              	.LM23:
+ 185 0078 493080E2 		add	r3, r0, #73
+ 187              	.LM24:
+ 188 007c 1E5D85E2 		add	r5, r5, #1920
+ 189              	.L5:
+ 125:gmtime.c      ****             } else
+ 126:gmtime.c      ****                 isleapyear = 1; /*If leap year, set the flag */
+ 127:gmtime.c      ****         }
+ 128:gmtime.c      ****     }
+ 129:gmtime.c      **** 
+ 130:gmtime.c      ****     /*
+ 131:gmtime.c      ****        tmptimer now has the value for tm_year. ctimer now holds the
+ 132:gmtime.c      ****        number of elapsed seconds since the beginning of that year.
+ 133:gmtime.c      ****      */
+ 134:gmtime.c      ****     ptm->tm_year = tmptimer;
+ 135:gmtime.c      **** 
+ 136:gmtime.c      ****     /*
+ 137:gmtime.c      ****        Calculate days since January 1st and store it to tm_yday.
+ 138:gmtime.c      ****        Leave ctimer with number of elapsed seconds in that day.
+ 139:gmtime.c      ****      */
+ 140:gmtime.c      ****     ptm->tm_yday = (int) (ctimer / _DAY_SEC);
+ 190              	r
+ 191              	.LM21:
+ 192 0080 F8409FE5 		ble	.L8
+ 194              	.LM22:
+ 195 0084 143086E5 		add	r5, r5, #-67108864
+ 196              		add	r5, r5, #3948544
+ 198 0088 0500A0E1 	.LM23:
+ 199 008c 0410A0E1 		add	r3, r0, #73
+ 141:gmtime.c      ****     ctimer -= (time_t) (ptm->tm_yday) * _DAY_SEC;
+ 201              	#72
+ 203 0094 900403E0 	.LM21:
+ 204              		ble	.L8
+ 206 0098 1C0086E5 	.LM22:
+ 207              		add	r5, r5, #-67108864
+ 208              		add	r5, r5, #3948544
+ 210 00a0 055063E0 	.LM23:
+ 211              		add	r3, r0, #73
+ 213 00a8 000000EA 	.LM24:
+ 214              		add	r5, r5, #1920
+ 142:gmtime.c      **** 
+ 143:gmtime.c      ****     /*
+ 144:gmtime.c      ****        Determine months since January (Note, range is 0 - 11)
+ 145:gmtime.c      ****        and day of month (range: 1 - 31)
+ 146:gmtime.c      ****      */
+ 147:gmtime.c      ****     if (isleapyear)
+ 148:gmtime.c      ****         mdays = _lpdays;
+ 149:gmtime.c      ****     else
+ 150:gmtime.c      ****         mdays = _days;
+ 151:gmtime.c      **** 
+ 152:gmtime.c      **** 
+ 153:gmtime.c      ****     for (tmptimer = 1; mdays[tmptimer] < ptm->tm_yday; tmptimer++);
+ 215              	mtime_r
+ 216              	.LM21:
+ 217 00ac 012082E2 		ble	.L8
+ 219 00b0 023191E7 	.LM22:
+ 220 00b4 000053E1 		add	r5, r5, #-67108864
+ 221 00b8 FBFFFFBA 		add	r5, r5, #3948544
+ 154:gmtime.c      **** 
+ 155:gmtime.c      ****     ptm->tm_mon = --tmptimer;
+ 222              	0,122,.LM19-gmtime_r
+ 223              	.LM19:
+ 224 00bc 013042E2 		cmp	r7, r3
+ 156:gmtime.c      **** 
+ 157:gmtime.c      ****     ptm->tm_mday = ptm->tm_yday - mdays[tmptimer];
+ 226              	0:
+ 227              		add	r3, r0, #72
+ 229 00c8 1C3096E5 	.LM21:
+ 230 00cc 033062E0 		ble	.L8
+ 158:gmtime.c      **** 
+ 159:gmtime.c      ****     /* Calculate day of week. Sunday is 0 */
+ 160:gmtime.c      ****     ptm->tm_wday = ((int) (*timer / _DAY_SEC) + _BASE_DOW) % 7;
+ 232              	,0,120,.LM18-gmtime_r
+ 233              	.LM18:
+ 234 00d4 A4109FE5 		add	r7, r5, r7
+ 236 00dc FEFFFFEB 	.LM19:
+ 237 00e0 0710A0E3 		cmp	r7, r3
+ 239 00e8 FEFFFFEB 	.LM20:
+ 161:gmtime.c      **** 
+ 162:gmtime.c      ****     /* Calculate the time of day from the remaining seconds */
+ 163:gmtime.c      ****     ptm->tm_hour = (int) (ctimer / 3600);
+ 240              	 r0, #72
+ 242 00ec E11EA0E3 	.LM21:
+ 243              		ble	.L8
+ 245 00f0 180086E5 	.LM22:
+ 246              		add	r5, r5, #-67108864
+ 247              		add	r5, r5, #3948544
+ 249 00f8 FEFFFFEB 	.LM23:
+ 164:gmtime.c      ****     ctimer -= (time_t) ptm->tm_hour * 3600L;
+ 251              	.LM20:
+ 252 00fc E13EA0E3 		add	r3, r0, #72
+ 254 0104 054064E0 	.LM21:
+ 255              		ble	.L8
+ 257 0108 080086E5 	.LM22:
+ 165:gmtime.c      **** 
+ 166:gmtime.c      ****     ptm->tm_min = (int) (ctimer / 60);
+ 258              	LM18-gmtime_r
+ 259              	.LM18:
+ 260 010c 3C10A0E3 		add	r7, r5, r7
+ 262 0114 FEFFFFEB 	.LM19:
+ 167:gmtime.c      ****     ptm->tm_sec = (int) (ctimer - (ptm->tm_min) * 60);
+ 263              	r7, r3
+ 265 0118 3C30A0E3 	.LM20:
+ 266 011c 900303E0 		add	r3, r0, #72
+ 168:gmtime.c      **** 
+ 169:gmtime.c      ****     ptm->tm_isdst = 0;
+ 267              	:
+ 268              		ldr	r7, .L15+8
+ 270              	.LM17:
+ 271              		ldr	r3, .L15+12
+ 273              	.LM18:
+ 274              		add	r7, r5, r7
+ 276              	.LM19:
+ 277              		cmp	r7, r3
+ 279              	.LM20:
+ 280              		add	r3, r0, #72
+ 282              	.LM21:
+ 283              		ble	.L8
+ 285 0138 090000EA 	.LM22:
+ 286              		add	r5, r5, #-67108864
+ 287              		add	r5, r5, #3948544
+ 289 013c 3C409FE5 	.LM23:
+ 290              		add	r3, r0, #73
+ 292 0140 143086E5 	.LM24:
+ 293              		add	r5, r5, #1920
+ 294              	.L5:
+ 296 0148 0700A0E1 	.LM25:
+ 297 014c FEFFFFEB 		ldr	r4, .L15+16
+ 299              	.LM26:
+ 300 0150 900403E0 		str	r3, [r6, #20]
+ 302 0158 075063E0 	.LM27:
+ 303              		mov	r0, r5
+ 304              		mov	r1, r4
+ 305 015c 1C0086E5 		bl	__udivsi3
+ 307              	.LM28:
+ 170:gmtime.c      ****     return 0;
+ 171:gmtime.c      **** }
+ 308              	time_r
+ 309              	.LM29:
+ 310 0164 0300A0E1 		str	r0, [r6, #28]
+ 312 016c 1EFF2FE1 	.LM30:
+ 313              		ldr	r1, .L15+20
+ 314              		rsb	r5, r3, r5
+ 315              	.L10:
+ 316 0170 801F8607 		mov	r2, #1
+ 317 0174 7F33E101 		b	.L11
+ 318 0178 80CC1EFE 	.L12:
+ 320 0180 80510100 	.LM31:
+ 321 0184 00000000 		add	r2, r2, #1
+ 322 0188 00000000 	.L11:
+ 323              		ldr	r3, [r1, r2, asl #2]
+ 324              		cmp	r3, r0
+ 325              		blt	.L12
+ 327              	.LM32:
+ 328              		sub	r3, r2, #1
+ 329              		str	r3, [r6, #16]
+ 331              	.LM33:
+ 332              		ldr	r2, [r1, r3, asl #2]
+ 333              		ldr	r3, [r6, #28]
+ 334              		rsb	r3, r2, r3
+ 335              		str	r3, [r6, #12]
+ 172:gmtime.c      **** 
+ 173:gmtime.c      **** /*!
+ 174:gmtime.c      ****  * \brief Convert a time value to a structure.
+ 175:gmtime.c      ****  * 
+ 176:gmtime.c      ****  * The \b gmtime function breaks down the \e timer value and stores it in a statically 
+ 177:gmtime.c      ****  * allocated structure of type ::tm, defined in time.h. The value of \e timer is usually 
+ 178:gmtime.c      ****  * obtained from a call to the ::time function.
+ 179:gmtime.c      ****  *
+ 180:gmtime.c      ****  * \param timer Pointer to stored time. The time is represented as seconds elapsed 
+ 181:gmtime.c      ****  * since midnight (00:00:00), January 1, 1970, coordinated universal time (UTC). 
+ 182:gmtime.c      ****  * \return Returns a pointer to a structure of type ::tm. The fields of the returned 
+ 183:gmtime.c      ****  * structure hold the evaluated value of the timer argument in UTC rather than in local time. 
+ 184:gmtime.c      ****  *
+ 185:gmtime.c      ****  * \note This function is \m not thread safe, because it uses a static variable
+ 186:gmtime.c      ****  * to store the calculated values. To be safe, you must surround the call to \b gmtime 
+ 187:gmtime.c      ****  * and the usage of the returned pointer with ::NutEnterCritical() and ::NutExitCritical()!
+ 188:gmtime.c      ****  *
+ 189:gmtime.c      ****  */
+ 190:gmtime.c      **** tm *gmtime(const time_t * timer)
+ 191:gmtime.c      **** {
+ 336              	155,.LM32-gmtime_r
+ 337              	.LM32:
+ 338              		sub	r3, r2, #1
+ 339              		str	r3, [r6, #16]
+ 341 018c 04E02DE5 	.LM33:
+ 192:gmtime.c      ****     if (gmtime_r(timer, &_tb))
+ 342              	
+ 343              		add	r2, r2, #1
+ 344 0190 18109FE5 	.L11:
+ 345 0194 FEFFFFEB 		ldr	r3, [r1, r2, asl #2]
+ 193:gmtime.c      ****         return NULL;
+ 194:gmtime.c      ****     else
+ 195:gmtime.c      ****         return &_tb;
+ 196:gmtime.c      **** }
+ 346              	
+ 348 0198 10309FE5 	.LM30:
+ 349 019c 000050E3 		ldr	r1, .L15+20
+ 350 01a0 0300A001 		rsb	r5, r3, r5
+ 351 01a4 0000A013 	.L10:
+ 352 01a8 04E09DE4 		mov	r2, #1
+ 353 01ac 1EFF2FE1 		b	.L11
+ 354              	.L12:
+ 356              	.LM31:
+ 357 01b0 00000000 		add	r2, r2, #1
+ 358              	.L11:
+ 359              		ldr	r3, [r1, r2, asl #2]
+ 360              		cmp	r3, r0
+ 361              		blt	.L12
+ 363              	.LM32:
+ 364              		sub	r3, r2, #1
+ 365              		str	r3, [r6, #16]
+ 367 0004 1E000000 	.LM33:
+ 368 0008 3B000000 		ldr	r2, [r1, r3, asl #2]
+ 369 000c 5A000000 		ldr	r3, [r6, #28]
+ 370 0010 78000000 		rsb	r3, r2, r3
+ 371 0014 97000000 		str	r3, [r6, #12]
+ 373 001c D4000000 	.LM34:
+ 374 0020 F3000000 		ldr	r1, .L15+16
+ 375 0024 11010000 		mov	r0, r8
+ 376 0028 30010000 		bl	__udivsi3
+ 377 002c 4E010000 		mov	r1, #7
+ 378 0030 6D010000 		add	r0, r0, #4
+ 379              		bl	__modsi3
+ 381              	.LM35:
+ 382              		mov	r1, #3600
+ 384 0034 FFFFFFFF 	.LM36:
+ 385 0038 1E000000 		str	r0, [r6, #24]
+ 387 0040 59000000 	.LM37:
+ 388 0044 77000000 		mov	r0, r5
+ 389 0048 96000000 		bl	__divsi3
+ 391 0050 D3000000 	.LM38:
+ 392 0054 F2000000 		mov	r3, #3600
+ 393 0058 10010000 		mul	r4, r0, r3
+ 394 005c 2F010000 		rsb	r4, r4, r5
+ 396 0064 6C010000 	.LM39:
+ 397              		str	r0, [r6, #8]
+ 399              	.LM40:
+ 400              		mov	r1, #60
+ 401              		mov	r0, r4
+ 402 0068 F0F1FFFF 		bl	__divsi3
+ 404              	.LM41:
+ 405              		mov	r3, #60
+ 406              		mul	r3, r0, r3
+ 408              	.LM42:
+ 409              		mov	r2, #0
+ 411              	.LM43:
+DEFINED SYMBOLS
+                            *ABS*:00000000 gmtime.c
+C:\Users\Owner\AppData\Local\Temp/ccGMaaaa.s:103    .text:00000000 gmtime_r
+C:\Users\Owner\AppData\Local\Temp/ccGMaaaa.s:109    .text:00000000 $a
+C:\Users\Owner\AppData\Local\Temp/ccGMaaaa.s:316    .text:00000170 $d
+C:\Users\Owner\AppData\Local\Temp/ccGMaaaa.s:383    .data:00000034 _days
+C:\Users\Owner\AppData\Local\Temp/ccGMaaaa.s:365    .data:00000000 _lpdays
+C:\Users\Owner\AppData\Local\Temp/ccGMaaaa.s:335    .text:0000018c gmtime
+C:\Users\Owner\AppData\Local\Temp/ccGMaaaa.s:341    .text:0000018c $a
+C:\Users\Owner\AppData\Local\Temp/ccGMaaaa.s:357    .text:000001b0 $d
+                            *COM*:00000024 _tb
+C:\Users\Owner\AppData\Local\Temp/ccGMaaaa.s:366    .data:00000000 $d
+C:\Users\Owner\AppData\Local\Temp/ccGMaaaa.s:401    .data:00000068 _dstbias
+
+UNDEFINED SYMBOLS
+__udivsi3
+__modsi3
+__divsi3

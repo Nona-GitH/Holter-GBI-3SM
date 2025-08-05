@@ -1,0 +1,165 @@
+   1              		.file	"Cstartup_SAM7.c"
+   3              		.text
+   4              	.Ltext0:
+  95              		.align	2
+  97              		.global	AT91F_LowLevelInit
+  99              	AT91F_LowLevelInit:
+   1:Cstartup_SAM7.c **** //*----------------------------------------------------------------------------
+   2:Cstartup_SAM7.c **** //*         ATMEL Microcontroller Software Support  -  ROUSSET  -
+   3:Cstartup_SAM7.c **** //*----------------------------------------------------------------------------
+   4:Cstartup_SAM7.c **** //* The software is delivered "AS IS" without warranty or condition of any
+   5:Cstartup_SAM7.c **** //* kind, either express, implied or statutory. This includes without
+   6:Cstartup_SAM7.c **** //* limitation any warranty or condition with respect to merchantability or
+   7:Cstartup_SAM7.c **** //* fitness for any particular purpose, or against the infringements of
+   8:Cstartup_SAM7.c **** //* intellectual property rights of others.
+   9:Cstartup_SAM7.c **** //*----------------------------------------------------------------------------
+  10:Cstartup_SAM7.c **** //* File Name           : Cstartup_SAM7.c
+  11:Cstartup_SAM7.c **** //* Object              : Low level initializations written in C for GCC Tools
+  12:Cstartup_SAM7.c **** //* Creation            : 12/Jun/04
+  13:Cstartup_SAM7.c **** //* 1.2   28/Feb/05 JPP : LIB change AT91C_WDTC_WDDIS & PLL
+  14:Cstartup_SAM7.c **** //* 1.3   21/Mar/05 JPP : Change PLL Wait time
+  15:Cstartup_SAM7.c **** //*----------------------------------------------------------------------------
+  16:Cstartup_SAM7.c **** 
+  17:Cstartup_SAM7.c **** // Include the board file description
+  18:Cstartup_SAM7.c **** #include "Board.h"
+  19:Cstartup_SAM7.c **** 
+  20:Cstartup_SAM7.c **** // The following functions must be write in ARM mode this function called directly
+  21:Cstartup_SAM7.c **** // by exception vector
+  22:Cstartup_SAM7.c **** extern void AT91F_Spurious_handler(void);
+  23:Cstartup_SAM7.c **** extern void AT91F_Default_IRQ_handler(void);
+  24:Cstartup_SAM7.c **** extern void AT91F_Default_FIQ_handler(void);
+  25:Cstartup_SAM7.c **** 
+  26:Cstartup_SAM7.c **** //*----------------------------------------------------------------------------
+  27:Cstartup_SAM7.c **** //* \fn    AT91F_LowLevelInit
+  28:Cstartup_SAM7.c **** //* \brief This function performs very low level HW initialization
+  29:Cstartup_SAM7.c **** //*        this function can be use a Stack, depending the compilation
+  30:Cstartup_SAM7.c **** //*        optimization mode
+  31:Cstartup_SAM7.c **** //*----------------------------------------------------------------------------
+  32:Cstartup_SAM7.c **** void AT91F_LowLevelInit( void)
+  33:Cstartup_SAM7.c **** {
+ 100              	91F_LowLevelInit
+ 101              	.LM0:
+ 102              		@ Function supports interworking.
+ 103              		@ args = 0, pretend = 0, frame = 0
+ 104              		@ frame_needed = 0, uses_anonymous_args = 0
+ 105              		@ link register save eliminated.
+  34:Cstartup_SAM7.c **** 	int            i;
+  35:Cstartup_SAM7.c **** 	AT91PS_PMC     pPMC = AT91C_BASE_PMC;
+  36:Cstartup_SAM7.c ****     //* Set Flash Waite sate
+  37:Cstartup_SAM7.c **** 	//  Single Cycle Access at Up to 30 MHz, or 40
+  38:Cstartup_SAM7.c **** 	   AT91C_BASE_MC->MC_FMR = ((AT91C_MC_FMCN)&(10 <<16)) | AT91C_MC_FWS_0FWS ;//Ciclos en un usec = 
+ 106              	0, frame = 0
+ 107              		@ frame_needed = 0, uses_anonymous_args = 0
+ 108 0000 0A28A0E3 		@ link register save eliminated.
+ 110 0008 9F2003E5 	.LM1:
+  39:Cstartup_SAM7.c **** 
+  40:Cstartup_SAM7.c ****     //* Watchdog Disable
+  41:Cstartup_SAM7.c ****         AT91C_BASE_WDTC->WDTC_WDMR= AT91C_WDTC_WDDIS;
+ 111              	_args = 0
+ 112              		@ link register save eliminated.
+ 114 0010 023C43E2 	.LM1:
+ 115 0014 BB2003E5 		mov	r2, #655360
+  42:Cstartup_SAM7.c **** 
+  43:Cstartup_SAM7.c **** 	// 1 Enabling the Main Oscillator:
+  44:Cstartup_SAM7.c ****         // SCK = 1/32768 = 30.51 uSecond
+  45:Cstartup_SAM7.c ****     	// Start up time = 8 * 6 / SCK = 56 * 30.51 = 1,46484375 ms
+  46:Cstartup_SAM7.c ****        pPMC->PMC_MOR = ( (AT91C_CKGR_OSCOUNT) & (0x06 <<8)) | AT91C_CKGR_MOSCEN ;
+ 116              	register save eliminated.
+ 118 0018 80209FE5 	.LM1:
+ 119 001c 033CE0E3 		mov	r2, #655360
+ 120 0020 DF2003E5 		mvn	r3, #0
+ 121              		str	r2, [r3, #-159]
+ 123              	.LM2:
+ 124              		sub	r2, r2, #622592
+  47:Cstartup_SAM7.c ****         // Wait the startup time
+  48:Cstartup_SAM7.c ****         while(!(pPMC->PMC_SR & AT91C_PMC_MOSCS));
+ 125              		r2, [r3, #-159]
+ 127 0024 032CE0E3 	.LM2:
+ 128 0028 973012E5 		sub	r2, r2, #622592
+ 129 002c 010013E3 		sub	r3, r3, #512
+ 130 0030 FBFFFF0A 		str	r2, [r3, #-187]
+  49:Cstartup_SAM7.c **** 	
+  50:Cstartup_SAM7.c ****  	// 4. Selection of Master Clock and Processor Clock
+  51:Cstartup_SAM7.c **** 	
+  52:Cstartup_SAM7.c **** 	// select the clock divided by 2 (main osc = 18.432MHz, MCK = 9216khz)
+  53:Cstartup_SAM7.c ****  	    pPMC->PMC_MCKR =  AT91C_PMC_PRES_CLK_2 ;
+ 131              	1F_LowLevelInit
+ 132              	.LM2:
+ 133 0034 0430A0E3 		sub	r2, r2, #622592
+ 134 0038 CF3002E5 		sub	r3, r3, #512
+ 135              		str	r2, [r3, #-187]
+  54:Cstartup_SAM7.c ****  	    while(!(pPMC->PMC_SR & AT91C_PMC_MCKRDY));
+ 136              	1F_LowLevelInit
+ 137              	.LM2:
+ 138 003c 032CE0E3 		sub	r2, r2, #622592
+ 139 0040 973012E5 		sub	r3, r3, #512
+ 140 0044 080013E3 		str	r2, [r3, #-187]
+  55:Cstartup_SAM7.c **** 
+  56:Cstartup_SAM7.c ****  	    pPMC->PMC_MCKR |= AT91C_PMC_CSS_MAIN_CLK  ;
+ 142              	2
+ 143              		sub	r3, r3, #512
+ 144 004c CF3012E5 		str	r2, [r3, #-187]
+ 146 0054 CF3002E5 	.LM3:
+ 147              		ldr	r2, .L19
+  57:Cstartup_SAM7.c ****  	    while(!(pPMC->PMC_SR & AT91C_PMC_MCKRDY));
+ 148              	tr	r2, [r3, #-187]
+ 150 0058 033CE0E3 	.LM3:
+ 151 005c 973013E5 		ldr	r2, .L19
+ 152 0060 080013E3 		mvn	r3, #768
+ 153 0064 FBFFFF0A 		str	r2, [r3, #-223]
+  58:Cstartup_SAM7.c **** 
+  59:Cstartup_SAM7.c **** 	// Set up the default interrupts handler vectors
+  60:Cstartup_SAM7.c **** 	AT91C_BASE_AIC->AIC_SVR[0] = (int) AT91F_Default_FIQ_handler ;
+ 154              	M3-AT91F_LowLevelInit
+ 155              	.LM3:
+ 156 0068 34209FE5 		ldr	r2, .L19
+ 157 006c 0F3CE0E3 		mvn	r3, #768
+ 158 0070 7F2003E5 		str	r2, [r3, #-223]
+ 160              	.LM4:
+  61:Cstartup_SAM7.c **** 	for (i=1;i < 31; i++)
+  62:Cstartup_SAM7.c **** 	{
+  63:Cstartup_SAM7.c **** 	    AT91C_BASE_AIC->AIC_SVR[i] = (int) AT91F_Default_IRQ_handler ;
+ 161              	3, #768
+ 162              		str	r2, [r3, #-223]
+ 164 007c 24309FE5 	.LM4:
+ 165              		@ lr needed for prologue
+ 166              	.L2:
+ 168 0084 1F0051E3 	.LM5:
+ 169              		mvn	r2, #768
+ 170              		ldr	r3, [r2, #-151]
+ 171 0088 803F02E5 		tst	r3, #1
+ 172              		beq	.L2
+ 174 008c F9FFFF1A 	.LM6:
+  64:Cstartup_SAM7.c **** 	}
+  65:Cstartup_SAM7.c **** 	AT91C_BASE_AIC->AIC_SPU  = (int) AT91F_Spurious_handler ;
+ 175              	st	r3, #1
+ 176              		beq	.L2
+ 178 0094 0F3CE0E3 	.LM6:
+ 179 0098 352083E5 		mov	r3, #4
+  66:Cstartup_SAM7.c **** 
+  67:Cstartup_SAM7.c **** }
+ 180              	q	.L2
+ 182 009c 1EFF2FE1 	.LM6:
+ 183              		mov	r3, #4
+ 184              		str	r3, [r2, #-207]
+ 185              	.L4:
+ 187 00a4 00000000 	.LM7:
+ 188 00a8 00000000 		mvn	r2, #768
+ 189 00ac 00000000 		ldr	r3, [r2, #-151]
+ 190              		tst	r3, #8
+ 191              		beq	.L4
+ 193              	.LM8:
+ 194              		ldr	r3, [r2, #-207]
+ 195              		orr	r3, r3, #1
+ 196              		str	r3, [r2, #-207]
+ 197              	.L6:
+DEFINED SYMBOLS
+                            *ABS*:00000000 Cstartup_SAM7.c
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccAfaaaa.s:99     .text:00000000 AT91F_LowLevelInit
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccAfaaaa.s:108    .text:00000000 $a
+E:\DOCUME~1\Andrea\CONFIG~1\Temp/ccAfaaaa.s:186    .text:000000a0 $d
+
+UNDEFINED SYMBOLS
+AT91F_Default_FIQ_handler
+AT91F_Default_IRQ_handler
+AT91F_Spurious_handler

@@ -1,0 +1,146 @@
+#define BUFF_WITH		128
+#define BUFF_HEIGTH		64
+
+
+//TEXT & BMP MODES
+#define WM_SOURCE_NEG	0x80
+#define WM_SOURCE_POS	0x00
+#define WM_OP_EQU		0x00
+#define WM_OP_OR		0x01
+#define WM_OP_AND		0x02
+#define WM_OP_XOR		0x03
+
+//TEXT ALIGNMENT
+#define TA_V_TOP		0x00
+#define TA_V_MID		0x01
+#define TA_V_BOT		0x02
+#define TA_H_LEFT		0x00
+#define TA_H_MID		0x10
+#define TA_H_RIGTH		0x20
+
+ =====================================================================================
+|	BASIC LCD FUNCTIONS
+ ======================================================================================
+> void GBUFF_ClrScr(void);
+Clear the LCD Screen
+
+> void GBUFF_FillScr(uint8_t data);
+
+> void GBUFF_IniPutBmp(uint16_t x, uint16_t y, uint16_t w, uint16_t h);
+
+> void GBUFF_PutBmp(const uint8_t *bmp, uint16_t x, uint16_t y, uint16_t w, uint16_t h);
+
+> void GBUFF_PutWin32Bmp(const uint8_t *bmp, uint16_t lx, uint16_t ly);
+Loads a preprocessed image on the LCD starting on pixel lx,ly. The image is an Array
+of numbers such as image[]= {0xff, ....};
+To steps to preprocess the image are the following:
+1) Generate a bmp image using paintbrush.
+2) The image has to be bounded to 128-pixel-wide by 64-pixel-high, and rotated 90 degress
+   counterclockwise. Let us say that the name of the bmp file is TEST.
+3) Generate the number arry using the BIN2C.EXE application in this way:
+   BIN2C <destination file> <source file>
+   BIN2C test.c test.bmp
+4) Assign this number array to an array constant in the program. The include directive
+   can be used. For instance:
+      const uint8_t image2[] =
+	  #include "ecg.c"
+
+> int8_t GBUFF_PutText_xy(char *str, uint16_t x, uint16_t y);
+PUt the text pointed by the "str pointer" on the LCD from the pixel position X,y.
+NOTE: the GBUFF_SetTextAlign function allows different alignment options. The pixels x,y may
+represent left,top (usual alignemnt) or middle/right, middle/bottom
+
+> void GBUFF_SetFont(const uint8_t * pFont);
+Select the font to be used. The argument is a array constant containing the pattern of the
+font used expressed as a sequence of numbers.
+The steps to generate the array constant are the following:
+1) Run the uFontCreator.exe application
+2) By pressing the Set Font select he Font to compress (for instance: Arial 12 Black).
+3) Click on the option Rotated (NT 75xx)
+4) Click on the Create Font button. Within this window, select the C-record type
+   (NOT the uft type). Type in a name (for instance: Fontarial12b) and confirm.
+   The file Fontarial12b.uft will be generated, containing a number array.
+5) Change the extension of this file to *.c (Fontarial12b.c).
+6) Assign the number array to an array constant in the program. The include directive
+   can be used. For instnce
+		const uint8_t font1[]= 
+		#include "Fontarial2b.c"
+
+> void GBUFF_SetWriteMode(uint8_t mode);
+The variable mode allow different modes of typing (normal video, reverse video,
+pixel overimposition, pixel ORing, pixel ANDing and pixel EXORing. Pixel ORing mantains
+previous drawing, pixel anding shows only coincident bits and pixel Exoring reverse the info
+overimposed.
+
+> void GBUFF_FillRec(uint8_t pat, uint16_t x, uint16_t y, uint16_t w, uint16_t h);
+
+> void GBUFF_SetTextAlign(uint8_t align);
+Allows text alignment when usint the GBUFF_PutText_xy function. The alignment may be
+Left-Top (0x00), Right-Bottom (0x22) and other combination Left/Middle/Right with
+Top/Middle/Bottom
+
+
+> void GBUFF_SetTextLimits(uint16_t x0, uint16_t x1);
+Limits the typing to the the borders marked by x0 and x1
+
+> void GBUFF_CopyToDisplay(uint16_t x, uint16_t y, uint16_t w, uint16_t h);
+
+> void GBUFF_ActDisplay(void);
+Loadd the display buffer on the LCD. It should be the final action during a screen preparaton
+
+ =====================================================================================
+|	DRAWING LCD FUNCTIONS
+ =====================================================================================
+> void GBUFF_SetPixel(uint8_t lx, uint8_t ly);
+Places the cursor on the pixel lx,ly
+
+> void GBUFF_Set_xy(uint16_t sx, uint16_t sy);
+Places the cursor on the pixel lx,ly
+
+> void GBUFF_LineTo(int lx, int ly);
+Draws a straight line from the current cursor position to the lx,ly position
+
+> void GBUFF_RectTo(uint8_t lx, uint8_t ly);
+Draws a rectangle from to corner coordinates. The first corner coordinate is the current
+cursor position. The second corner coordinate is lx,ly.
+
+ =========================================================================================
+| VARIABLES STORED IN FLASH MEMORY (NON VOLATILE VARIABLES)
+ =========================================================================================
+To store and retrieve the variable "flash_var", it is possible to do the following:
+
+DEFINITION
+	const int flash_var = 0;
+	//defines a variable INT in FLASH (const attribute) with intial value 0
+	int ram_var;
+	//defines a variable INT in RAM. It must have the same type of the FLASH variable
+Note: the type may also be a Structure
+.
+FLASH TO RAM
+	int * pFlash_var = (int *)&flash_var;
+	//cast a pointer to the FLASH variable
+	ram_var = *pFlash_var;
+	//loads the RAM variable with the contents of the FLASH variable
+Note: Const-Type Flash variables should be accessed by means of a pointer and not directly,
+since the compiler assumes that their did not change, and assigns fixed values during
+compilation time. If the flash variable type is other, then the pFlash_var pointer type
+should be defined in accordance with that
+.
+RAM TO FLASH
+	FLASH_WriteBuff(pFlash_var, &ram_var, sizeof(ram_var));
+Note: The function FLASH_WriteBuff(void *dest, void *src, int len) operates as the standard
+C-function memcpy(...). "dest" has to be a pointer to the flash area, either a const-type
+variable or structure, or an address chosen randomly between 0x100000 and 0x100000+FLASH_SIZE.
+It is preferable to allocate the flash variables at the end of the Flash Area.
+.
+FLASH TO RAM and RAM TO FLASH with explicit indication of position
+	int * pFlash_var = (int *)(FLASH_END + 1 - FLASH_PAGE_SIZE);//casting of pointer
+.
+	int ram_var = *pFlash_var;
+or	
+	memcpy(&ram_var, pFlash_var, sizeof(ram_var));
+.
+	FLASH_WriteBuff(pFlash_var, &ram_var, sizeof(ram_var));
+*/
+
+
